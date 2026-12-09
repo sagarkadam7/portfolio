@@ -162,12 +162,12 @@ const services = [
   },
   {
     index: "02",
-    kicker: "Full-Stack SaaS Development",
-    title: "Complete web apps, built from scratch.",
-    body: "I take care of all of it: the database, the APIs, login, the interface and the deploy.",
-    proof: "Mock Interview AI · Live on Render",
-    proofHref: PROFILE.mockInterviewLive,
-    tools: ["MERN", "JWT auth", "REST APIs", "Render"],
+    kicker: "AI Powered SaaS",
+    title: "AI powered SaaS, from idea to live product.",
+    body: "I build the whole product myself. The database, the APIs, login, the AI features and the screens people use. Then I ship it and keep it running. AED SmartX alone has 10,000+ accounts on it.",
+    proof: "AED SmartX · 10,000+ accounts",
+    proofHref: PROFILE.aedSmartxLive,
+    tools: ["Next.js", "Node APIs", "LLMs & RAG", "SaaS"],
     image: "/img/cap-build.webp",
   },
   {

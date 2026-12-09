@@ -197,6 +197,9 @@ const projects = [
   {
     title: "AED SmartX",
     type: "Live · Marriott, Hyatt, Oberoi",
+    stats: [
+      { value: "10,000+", label: "Accounts registered" },
+    ],
     stack: "Full Stack · Health Tech · SaaS",
     impact:
       "India's premium hotel chains, including Marriott, Hyatt and Oberoi, use it to look after their defibrillators across every site. Inspections, supply and expiry alerts, training certificates and compliance all live in one place.",
@@ -1500,7 +1503,15 @@ function Work() {
                       {project.type}
                     </span>
                   </div>
-                  <h3 className="text-[clamp(28px,3vw,48px)] font-semibold tracking-[-0.035em] leading-[1.02]">{project.title}</h3>
+                  <div className="flex items-end justify-between gap-6">
+                    <h3 className="text-[clamp(28px,3vw,48px)] font-semibold tracking-[-0.035em] leading-[1.02]">{project.title}</h3>
+                    {project.stats?.map((stat) => (
+                      <div key={stat.label} className="shrink-0 text-right">
+                        <div className="text-[clamp(24px,2.2vw,34px)] font-semibold leading-none tracking-[-0.03em]">{stat.value}</div>
+                        <div className="mt-1 text-[11px] font-medium text-bone/55">{stat.label}</div>
+                      </div>
+                    ))}
+                  </div>
                   <p className="mt-4 max-w-xl text-[15px] font-normal leading-snug text-bone/80 md:text-base">
                     {project.impact}
                   </p>

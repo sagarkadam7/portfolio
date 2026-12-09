@@ -957,7 +957,7 @@ function Manifesto() {
 
         <div className="grid gap-10 lg:grid-cols-[0.36fr_1fr] lg:gap-14">
           <figure className="about-portrait m-0 w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px]">
-            <div className="about-portrait-frame aspect-[4/5] overflow-hidden rounded-[22px] border border-black/10 bg-[#f5f5f7]">
+            <div className="about-portrait-frame aspect-[4/5] overflow-hidden rounded-[28px] bg-[#f5f5f7]">
               <img
                 className="about-portrait-img h-full w-full object-cover object-[center_30%]"
                 src="/img/sagar-booth-aed.webp"
@@ -966,6 +966,7 @@ function Manifesto() {
                 decoding="async"
               />
             </div>
+            <figcaption className="mt-4 text-[13px] font-medium text-bone/45">PSP-ASIS Connect Conclave 04, Mumbai</figcaption>
           </figure>
 
           <div className="min-w-0">

@@ -32,7 +32,7 @@ export const KNOWLEDGE = [
     link: { label: "aedsmartx.com", href: "https://aedsmartx.com" },
     keywords:
       "aed smartx marriott hyatt oberoi hotel hotels clients customers who uses platform saas program management defibrillator device devices inspection supplies expiry alerts training certification compliance site portal dashboard health tech product",
-    text: "AED SmartX is Think Health's AED program-management platform, built by Sagar. Organisations track defibrillators across sites, log inspections, get supply and expiry alerts, and manage training certifications and compliance from one web portal. India's premium hotel chains, including Marriott, Hyatt and Oberoi, use it to manage their AEDs. It's live at aedsmartx.com.",
+    text: "AED SmartX is Think Health's AED program-management platform, built by Sagar. Organisations track defibrillators across sites, log inspections, get supply and expiry alerts, and manage training certifications and compliance from one web portal. India's premium hotel chains, including Marriott, Hyatt and Oberoi, use it to manage their AEDs. More than 10,000 accounts are registered on it. It's live at aedsmartx.com.",
   },
   {
     id: "aed-inspect",

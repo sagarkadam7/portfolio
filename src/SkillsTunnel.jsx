@@ -183,8 +183,8 @@ export default function SkillsTunnel({ groups, renderLogo, onJump }) {
                   </div>
                 </div>
 
-                <div className="st-art" aria-hidden="true">
-                  <span className="st-word" style={{ "--len": look.word.length }}>{look.word}</span>
+                <div className="st-art" aria-hidden="true" style={{ "--len": look.word.length }}>
+                  <span className="st-word">{look.word}</span>
                   <span className="st-disc" />
                   <div className="st-orbit" style={{ "--n": orbit.length }}>
                     {orbit.map((s, j) => (

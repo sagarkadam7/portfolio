@@ -14,7 +14,7 @@ export const KNOWLEDGE = [
     section: "#about",
     keywords:
       "who sagar about summary intro introduce overview profile background engineer location located based live city pune india remote",
-    text: "Sagar Kadam is an AI Full Stack Engineer in Pune, India. He builds agentic AI and full-stack products — currently AED SmartX and AED Inspect at Think Health Care & Safety, and previously Call IQ at SageAlpha — with a stack centred on agentic AI, LLMs, RAG, MERN and Next.js.",
+    text: "Sagar Kadam is an AI Full Stack Engineer in Pune, India. He leads and builds AI products. At Think Health Care & Safety that's thinkhealth.in, AED SmartX, AED Inspect, GateSmartX, ActionReadyX and the CPRSeekho course. Before that he worked on Call IQ at SageAlpha. His main tools are agentic AI, LLMs, RAG, MERN and Next.js.",
   },
   {
     id: "now",
@@ -23,7 +23,7 @@ export const KNOWLEDGE = [
     link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
     keywords:
       "current job role now today work working employer company think health care safety full stack engineer present building",
-    text: "Sagar is currently an AI Full Stack Engineer at Think Health Care & Safety in Pune — a health and safety company that supplies AEDs and first-aid equipment and runs certified safety training. There he builds AED SmartX and AED Inspect end to end.",
+    text: "Sagar is currently an AI Full Stack Engineer at Think Health Care & Safety in Pune, a health and safety company that supplies AEDs and first-aid kits and runs certified safety training. He leads product and engineering there, from scoping and priorities to build decisions and running things in production. He rebuilt thinkhealth.in and built AED SmartX, AED Inspect, GateSmartX, ActionReadyX and CPRSeekho.",
   },
   {
     id: "aed-smartx",
@@ -31,8 +31,8 @@ export const KNOWLEDGE = [
     section: "#work",
     link: { label: "aedsmartx.com", href: "https://aedsmartx.com" },
     keywords:
-      "aed smartx platform saas program management defibrillator device devices inspection supplies expiry alerts training certification compliance site portal dashboard health tech product",
-    text: "AED SmartX is Think Health's AED program-management platform, built by Sagar. Organisations track defibrillators across sites, log inspections, get supply and expiry alerts, and manage training certifications and compliance from one web portal. It's live at aedsmartx.com.",
+      "aed smartx marriott hyatt oberoi hotel hotels clients customers who uses platform saas program management defibrillator device devices inspection supplies expiry alerts training certification compliance site portal dashboard health tech product",
+    text: "AED SmartX is Think Health's AED program-management platform, built by Sagar. Organisations track defibrillators across sites, log inspections, get supply and expiry alerts, and manage training certifications and compliance from one web portal. India's premium hotel chains, including Marriott, Hyatt and Oberoi, use it to manage their AEDs. It's live at aedsmartx.com.",
   },
   {
     id: "aed-inspect",
@@ -44,13 +44,48 @@ export const KNOWLEDGE = [
     text: "AED Inspect is an AI inspection app Sagar built for Think Health. You photograph six parts of a defibrillator; the AI reads every label and reports in about three minutes whether the device would work in an emergency, then emails a PDF report. It's free and live at inspector.aedsmartx.com.",
   },
   {
+    id: "thinkhealth-site",
+    title: "thinkhealth.in",
+    section: "#work",
+    link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
+    keywords:
+      "thinkhealth.in think health website site rebuild wix next.js nextjs seo lighthouse performance city pages schema structured data",
+    text: "Sagar rebuilt thinkhealth.in, Think Health's website, moving it from Wix to Next.js. In Lighthouse mobile tests every page scores 100 for SEO, home-page performance went from 55 to 89 and load time (LCP) from 13 s to 3.6 s. He added 8 city pages and rich structured data (Organization, LocalBusiness, Course, FAQ and more).",
+  },
+  {
+    id: "gatesmartx",
+    title: "GateSmartX",
+    section: "#work",
+    link: { label: "gatesmartx.com", href: "https://gatesmartx.com" },
+    keywords:
+      "gatesmartx gate smartx premium hotel live client visitor visitors management security guard register whatsapp approval events material pass courier multi-tenant hotel office",
+    text: "GateSmartX, built by Sagar for Think Health, replaces the paper gate register. Visitors, event guests, material passes and couriers are checked in at the gate and approved by the host on WhatsApp in one tap, with a live view of who is on the premises. Each client runs its own private copy on its own address. It was built for one of India's premium hotels and is running live at their property. Live at gatesmartx.com.",
+  },
+  {
+    id: "actionreadyx",
+    title: "ActionReadyX",
+    section: "#work",
+    link: { label: "See it on thinkhealth.in", href: "https://www.thinkhealth.in/solutions" },
+    keywords:
+      "actionreadyx action ready premium hotel live emergency response team ert evacuation muster assembly point readiness real-time",
+    text: "ActionReadyX, by GateSmartX, is an emergency-response product Sagar built. It answers one question: who can respond right now? It shows a live response-team board, sends a one-tap evacuation alert with the assembly point to everyone on site, and keeps a live muster count until everyone is safe. It's running live at a premium hotel in India.",
+  },
+  {
+    id: "cprseekho",
+    title: "CPRSeekho",
+    section: "#work",
+    keywords:
+      "cprseekho cpr seekho learning management lms course platform education certificate quiz hinglish mongodb",
+    text: "CPRSeekho is a self-paced CPR learning platform Sagar built for Think Health (Next.js and MongoDB). Learners tap out the compression rhythm, take quizzes graded on the server, and move from a free intro to certified levels, in English and Hinglish. It is preparing for launch.",
+  },
+  {
     id: "calliq",
     title: "Call IQ · SageAlpha",
     section: "#experience",
     link: { label: "Call IQ", href: "https://witty-grass-0d70a0a10.6.azurestaticapps.net/" },
     keywords:
       "sagealpha call iq calliq agentic workflow transcription call intelligence follow-up automation azure static web apps react previous prior before intern",
-    text: "Before Think Health, Sagar was a Frontend Developer & AI Integration Intern at SageAlpha (sagealpha.ai). He built React UI flows for Call IQ — an AI call-intelligence platform — and integrated agentic AI workflows for multi-step automation, real-time transcription insights and automated follow-ups, deployed on Azure Static Web Apps.",
+    text: "Before Think Health, Sagar was a Full Stack & AI Developer Intern at SageAlpha (sagealpha.ai). He built Call IQ across the full stack, from the React screens to the backend and APIs. Call IQ is an AI tool that makes sense of calls, hosted on Azure. He also wired in the agent workflows for multi-step tasks, live transcript insights and automatic follow-ups. It runs on Azure.",
   },
   {
     id: "mock-interview",
@@ -74,7 +109,7 @@ export const KNOWLEDGE = [
     title: "React projects",
     section: "#work",
     keywords: "react commerce ecommerce storefront projects list learning platform edtech vercel frontend portfolio",
-    text: "He has also shipped React Commerce (a responsive storefront), Projects List (an index of his repos and demos) and a Learning Platform UI — all live on Vercel with public code.",
+    text: "He has also shipped React Commerce (a responsive storefront), Projects List (an index of his repos and demos) and a Learning Platform UI. All three are live on Vercel and the code is public.",
   },
   {
     id: "ai-stack",
@@ -98,7 +133,7 @@ export const KNOWLEDGE = [
     section: "#skills",
     keywords:
       "llm llms model models local ollama llama qwen mistral openai gpt claude anthropic gemini open source self hosted prompt engineering",
-    text: "He works with both cloud and local LLMs — Ollama for running open models like Llama, Qwen and Mistral locally, plus the OpenAI, Claude and Gemini APIs.",
+    text: "He works with both cloud and local LLMs: Ollama for running open models like Llama, Qwen and Mistral locally, plus the OpenAI, Claude and Gemini APIs.",
   },
   {
     id: "rag",
@@ -114,7 +149,7 @@ export const KNOWLEDGE = [
     section: "#skills",
     keywords:
       "mern mongodb express react node nodejs typescript nextjs next app router vercel ai sdk seo technical core web vitals schema structured data search console frontend backend full stack api rest",
-    text: "On the web side he ships MERN apps (MongoDB, Express, React, Node.js) with TypeScript, and Next.js App Router apps with the Vercel AI SDK. He also handles technical SEO — Core Web Vitals, schema.org structured data and Search Console.",
+    text: "On the web side he ships MERN apps (MongoDB, Express, React, Node.js) with TypeScript, and Next.js App Router apps with the Vercel AI SDK. He also handles technical SEO: Core Web Vitals, schema.org structured data and Search Console.",
   },
   {
     id: "tools",
@@ -136,8 +171,8 @@ export const KNOWLEDGE = [
     title: "Earlier experience",
     section: "#experience",
     keywords:
-      "internship internships scalefull pegasus gssoc girlscript open source contributor react java intern experience history earlier year years",
-    text: "Earlier he was a React Intern at Scalefull Technologies, a Java Developer Intern at Pegasus Technologies (Jan–Mar 2026), and an open-source contributor in GirlScript Summer of Code 2025.",
+      "internship internships scalefull gssoc girlscript open source contributor react intern experience history earlier year years",
+    text: "Earlier he was a React Intern at Scalefull Technologies and an open-source contributor in GirlScript Summer of Code 2025.",
   },
   {
     id: "contact",
@@ -153,7 +188,15 @@ export const KNOWLEDGE = [
     title: "How he works",
     section: "#contact",
     keywords: "principle principles how work team approach value values philosophy process culture",
-    text: "How he works: lead with the problem solved, then the stack; ship every project with a live demo or repo; give AI features trust UX — sources, limits and clear failure states; and own the full path from design to deploy.",
+    text: "How he leads the work: start with the business problem and pick the tech after. Make the call, write down why, and own the result. Keep clients and teammates in the loop, with short updates and no surprises. If there's AI in it, show where answers come from and what happens when it fails. And stay with it from scope to support, so nothing gets dropped.",
+  },
+  {
+    id: "leadership",
+    title: "Leadership & ownership",
+    section: "#stack",
+    keywords:
+      "leadership lead leader leads manage manager management ownership owner own team teams people stakeholder stakeholders client clients roadmap priorities decisions ceo cto founder responsibility senior",
+    text: "At Think Health, Sagar leads six products: thinkhealth.in, AED SmartX, AED Inspect, GateSmartX, ActionReadyX and CPRSeekho. He agrees the scope with the business, decides what comes first, makes the build calls, ships, and keeps them running for clients. When something goes wrong, he's the one who answers for it.",
   },
 ];
 
@@ -223,7 +266,7 @@ export function localAnswer(question) {
   const results = retrieve(trimmed, 3);
   if (!results.length || results[0].score < 1) {
     return {
-      text: `I don't have that in Sagar's portfolio. I can tell you about his current work at Think Health, his AI stack (agents, LLMs, RAG), his projects, or how to contact him — or email him directly at ${CONTACT.email}.`,
+      text: `I don't have that in Sagar's portfolio. I can tell you about his current work at Think Health, his AI stack (agents, LLMs, RAG), his projects, or how to contact him. You can also email him at ${CONTACT.email}.`,
       sources: [KNOWLEDGE.find((chunk) => chunk.id === "contact")],
     };
   }

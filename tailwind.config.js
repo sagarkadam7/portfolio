@@ -4,17 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#10100f",
-        bone: "#f3f0e8",
-        paper: "#fbfaf6",
-        muted: "#6a655b",
-        ember: "#d24b35",
-        signal: "#c8dc54",
+        ink: "#ffffff",
+        bone: "#1d1d1f",
+        paper: "#f5f5f7",
+        muted: "#6e6e73",
+        ember: "#8e8e93",
+        signal: "#1d1d1f",
         steel: "#5a8fbc",
       },
       fontFamily: {
-        display: ["Arial", "Helvetica", "sans-serif"],
-        sans: ["Arial", "Helvetica", "sans-serif"],
+        // One family everywhere, like Stripe / Airbnb: weights 400, 500, 600 only.
+        display: ['"Instrument Sans Variable"', "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+        sans: ['"Instrument Sans Variable"', "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+        serif: ['"Instrument Sans Variable"', "-apple-system", "system-ui", "sans-serif"],
       },
       // Tailwind 3 only ships 5-step opacities; without these the /12, /14, /18…
       // modifiers used across the site are dropped and borders fall back to gray-200.
@@ -29,7 +31,7 @@ export default {
         92: "0.92",
       },
       boxShadow: {
-        editorial: "0 26px 70px rgba(16, 16, 15, 0.18)",
+        editorial: "0 26px 70px rgba(0, 0, 0, 0.08)",
       },
     },
   },

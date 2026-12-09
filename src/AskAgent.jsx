@@ -16,10 +16,10 @@ function Portrait({ size = 36 }) {
       <img
         src={PORTRAIT}
         alt=""
-        className="h-full w-full rounded-full object-cover object-[center_22%] ring-2 ring-signal/80"
+        className="h-full w-full rounded-full object-cover object-[center_22%] ring-1 ring-black/10"
       />
-      <span className="absolute -bottom-0.5 -right-0.5 grid h-[45%] w-[45%] place-items-center rounded-full bg-signal text-ink ring-2 ring-[#0c0c0b]">
-        <AgentGlyph size={Math.round(size * 0.34)} animated={false} />
+      <span className="absolute -bottom-0.5 -right-0.5 grid place-items-center rounded-full ring-2 ring-[#f5f5f7]">
+        <AgentGlyph size={Math.round(size * 0.42)} />
       </span>
     </span>
   );
@@ -27,7 +27,6 @@ function Portrait({ size = 36 }) {
 
 function Launcher({ onOpen }) {
   const buttonRef = useRef(null);
-  const ringRef = useRef(null);
   const [hint, setHint] = useState(false);
 
   useEffect(() => {
@@ -54,20 +53,11 @@ function Launcher({ onOpen }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const button = buttonRef.current;
-    const spin = gsap.to(ringRef.current, {
-      rotation: 360,
-      duration: 18,
-      ease: "none",
-      repeat: -1,
-      transformOrigin: "50% 50%",
-    });
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const xTo = finePointer ? gsap.quickTo(button, "x", { duration: 0.7, ease: "elastic.out(1, 0.4)" }) : null;
     const yTo = finePointer ? gsap.quickTo(button, "y", { duration: 0.7, ease: "elastic.out(1, 0.4)" }) : null;
 
-    const enter = () => gsap.to(spin, { timeScale: 4, duration: 0.6 });
     const leave = () => {
-      gsap.to(spin, { timeScale: 1, duration: 1 });
       xTo?.(0);
       yTo?.(0);
     };
@@ -77,12 +67,9 @@ function Launcher({ onOpen }) {
       xTo((event.clientX - (rect.left + rect.width / 2)) * 0.3);
       yTo((event.clientY - (rect.top + rect.height / 2)) * 0.3);
     };
-    button.addEventListener("pointerenter", enter);
     button.addEventListener("pointerleave", leave);
     button.addEventListener("pointermove", move);
     return () => {
-      spin.kill();
-      button.removeEventListener("pointerenter", enter);
       button.removeEventListener("pointerleave", leave);
       button.removeEventListener("pointermove", move);
       gsap.set(button, { x: 0, y: 0 });
@@ -106,7 +93,7 @@ function Launcher({ onOpen }) {
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 340, damping: 26 }}
           >
-            <div className="relative rounded-2xl border border-white/15 bg-[#0c0c0b]/95 p-3.5 pr-8 text-bone shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+            <div className="relative rounded-2xl border border-black/15 bg-[#f5f5f7]/95 p-3.5 pr-8 text-bone shadow-[0_20px_60px_rgba(0,0,0,0.15)] backdrop-blur-xl">
               <button
                 type="button"
                 onClick={() => {
@@ -116,7 +103,7 @@ function Launcher({ onOpen }) {
                 className="flex items-start gap-3 text-left"
               >
                 <Portrait size={34} />
-                <span className="text-[13px] font-bold leading-snug text-bone/85">
+                <span className="text-[13px] font-medium leading-snug text-bone/85">
                   Hi, I&apos;m Sagar&apos;s AI.{" "}
                   <span className="text-signal underline decoration-signal/40 underline-offset-2">
                     Ask me what he&apos;s building right now.
@@ -143,24 +130,12 @@ function Launcher({ onOpen }) {
           setHint(false);
           onOpen();
         }}
-        className="ask-launcher relative grid h-[78px] w-[78px] place-items-center rounded-full md:h-[104px] md:w-[104px]"
+        className="ask-launcher relative inline-flex h-14 items-center gap-3 rounded-full bg-[#1d1d1f] p-2 text-white shadow-[0_18px_50px_rgba(0,0,0,0.22)] ring-1 ring-black/10 transition-colors duration-300 hover:bg-black sm:pr-5 md:h-[60px]"
         aria-label="Ask Sagar's AI assistant (Ctrl+K)"
         data-cursor
       >
-        <span className="absolute inset-0 rounded-full border border-white/12 bg-[#0b0b0a] shadow-[0_18px_50px_rgba(0,0,0,0.45)]" />
-        <svg ref={ringRef} className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <path id="ask-ring-path" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0" />
-          </defs>
-          <text className="ask-ring-text">
-            <textPath href="#ask-ring-path" textLength="243" lengthAdjust="spacing">
-              {"Ask Sagar's AI · Agentic · RAG · "}
-            </textPath>
-          </text>
-        </svg>
-        <span className="ask-launcher-core relative grid h-[38px] w-[38px] place-items-center rounded-full bg-signal text-ink shadow-[0_0_0_6px_rgba(200,220,84,0.12)] md:h-[50px] md:w-[50px]">
-          <AgentGlyph size={30} className="h-[26px] w-[26px] md:h-[32px] md:w-[32px]" />
-        </span>
+        <AgentGlyph size={40} className="md:!h-11 md:!w-11" />
+        <span className="hidden text-[15px] font-medium tracking-[-0.01em] sm:inline">Ask Sagar&apos;s AI</span>
       </button>
     </motion.div>
   );
@@ -175,7 +150,7 @@ const SUGGESTIONS = [
 
 const WELCOME = {
   role: "assistant",
-  text: "Hi — I'm Sagar's AI assistant. Ask me about his work, his AI stack, his projects, or how to reach him.",
+  text: "Hi, I'm Sagar's AI assistant. Ask me about his work, his AI stack, his projects, or how to reach him.",
   sources: [],
 };
 
@@ -196,7 +171,7 @@ function renderRich(text) {
     return (
       <span key={`${part}-${index}`}>
         <a
-          className="font-bold text-signal underline decoration-signal/40 underline-offset-2 hover:decoration-signal"
+          className="font-normal text-signal underline decoration-signal/40 underline-offset-2 hover:decoration-signal"
           href={href}
           target={href.startsWith("mailto:") ? undefined : "_blank"}
           rel="noreferrer"
@@ -380,7 +355,7 @@ export default function AskAgent() {
       <AnimatePresence>
         {open && (
           <motion.section
-            className="ask-panel fixed inset-x-3 bottom-3 z-[80] flex h-[min(78svh,640px)] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0c0c0b]/95 text-bone shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur-xl md:inset-x-auto md:bottom-8 md:right-8 md:w-[420px]"
+            className="ask-panel fixed inset-x-3 bottom-3 z-[80] flex h-[min(78svh,640px)] flex-col overflow-hidden rounded-2xl border border-black/15 bg-[#f5f5f7]/95 text-bone shadow-[0_30px_90px_rgba(0,0,0,0.165)] backdrop-blur-xl md:inset-x-auto md:bottom-8 md:right-8 md:w-[420px]"
             role="dialog"
             aria-label="Ask Sagar's AI assistant"
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
@@ -389,13 +364,13 @@ export default function AskAgent() {
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
             style={{ transformOrigin: "bottom right" }}
           >
-            <header className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
+            <header className="flex items-center justify-between gap-4 border-b border-black/10 px-5 py-4">
               <div className="flex items-center gap-3">
                 <Portrait size={42} />
                 <div>
-                  <p className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.06em]">
+                  <p className="flex items-center gap-2 text-sm font-medium">
                     Sagar&apos;s AI
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-signal/40 px-2 py-0.5 text-[9px] tracking-[0.12em] text-signal">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-signal/40 px-2 py-0.5 text-[9px] text-signal">
                       <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                         <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-signal" />
                         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
@@ -403,14 +378,14 @@ export default function AskAgent() {
                       Online
                     </span>
                   </p>
-                  <p className="mt-1 text-[10px] font-black uppercase tracking-[0.12em] text-bone/45">
+                  <p className="mt-1 text-[10px] font-medium text-bone/45">
                     {engine === "claude" ? "Live · Claude · cites sources" : "Grounded in his portfolio"}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-bone/70 transition-colors hover:border-signal hover:text-signal"
+                className="grid h-9 w-9 place-items-center rounded-full border border-black/15 text-bone/70 transition-colors hover:border-signal hover:text-signal"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
               >
@@ -436,14 +411,14 @@ export default function AskAgent() {
                     <div
                       className={
                         message.role === "user"
-                          ? "rounded-2xl rounded-br-sm bg-signal px-4 py-2.5 text-sm font-bold leading-relaxed text-ink"
-                          : "rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-bold leading-relaxed text-bone/85"
+                          ? "rounded-2xl rounded-br-sm bg-signal px-4 py-2.5 text-[15px] font-normal leading-relaxed text-ink"
+                          : "rounded-2xl rounded-bl-sm border border-black/10 bg-black/[0.04] px-4 py-3 text-[15px] font-normal leading-relaxed text-bone/85"
                       }
                     >
                       {message.pending && !message.text ? (
                         <span className="inline-flex items-center gap-2 text-signal" aria-label="Thinking">
                           <AgentGlyph size={20} />
-                          <span className="text-[10px] font-black uppercase tracking-[0.14em] text-bone/50">
+                          <span className="text-[10px] font-medium text-bone/50">
                             Retrieving
                           </span>
                         </span>
@@ -463,7 +438,7 @@ export default function AskAgent() {
                               target={external && !href.startsWith("mailto:") ? "_blank" : undefined}
                               rel={external ? "noreferrer" : undefined}
                               onClick={external ? undefined : () => setOpen(false)}
-                              className="inline-flex items-center gap-1 rounded-full border border-white/12 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-bone/55 transition-colors hover:border-signal/60 hover:text-signal"
+                              className="inline-flex items-center gap-1 rounded-full border border-black/12 px-2.5 py-1 text-[10px] font-medium text-bone/55 transition-colors hover:border-signal/60 hover:text-signal"
                             >
                               {external ? external.label : source.title}
                               <ArrowUpRight size={11} strokeWidth={3} />
@@ -483,7 +458,7 @@ export default function AskAgent() {
                       key={suggestion}
                       type="button"
                       onClick={() => ask(suggestion)}
-                      className="rounded-full border border-signal/35 px-3 py-1.5 text-left text-xs font-bold text-bone/80 transition-colors hover:border-signal hover:bg-signal hover:text-ink"
+                      className="rounded-full border border-signal/35 px-3 py-1.5 text-left text-xs font-medium text-bone/80 transition-colors hover:border-signal hover:bg-signal hover:text-ink"
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.15 + index * 0.06 }}
@@ -495,15 +470,15 @@ export default function AskAgent() {
               )}
             </div>
 
-            <form onSubmit={onSubmit} className="border-t border-white/10 p-3">
-              <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pl-4 pr-1.5 focus-within:border-signal/60">
+            <form onSubmit={onSubmit} className="border-t border-black/10 p-3">
+              <div className="flex items-center gap-2 rounded-full border border-black/15 bg-black/[0.04] py-1.5 pl-4 pr-1.5 focus-within:border-signal/60">
                 <input
                   ref={inputRef}
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
                   maxLength={400}
                   placeholder="Ask about his work, stack, projects…"
-                  className="min-w-0 flex-1 bg-transparent text-sm font-bold text-bone placeholder:text-bone/35 focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-sm font-medium text-bone placeholder:text-bone/35 focus:outline-none"
                   aria-label="Your question"
                 />
                 <button
@@ -515,7 +490,7 @@ export default function AskAgent() {
                   <ArrowUp size={17} strokeWidth={3} />
                 </button>
               </div>
-              <p className="mt-2 px-2 text-[10px] font-bold text-bone/35">
+              <p className="mt-2 px-2 text-[10px] font-medium text-bone/35">
                 Answers come only from Sagar&apos;s portfolio. For anything else, email {" "}
                 <a className="underline hover:text-bone" href="mailto:sagarkadam8081@gmail.com">
                   sagarkadam8081@gmail.com

@@ -1,0 +1,67 @@
+import {
+  siAnthropic,
+  siClaude,
+  siCursor,
+  siExpress,
+  siGithubcopilot,
+  siGooglegemini,
+  siGooglesearchconsole,
+  siHuggingface,
+  siLangchain,
+  siLanggraph,
+  siLighthouse,
+  siMeta,
+  siMistralai,
+  siModelcontextprotocol,
+  siMongodb,
+  siNextdotjs,
+  siNodedotjs,
+  siOllama,
+  siPerplexity,
+  siPostgresql,
+  siQwen,
+  siReact,
+  siTypescript,
+  siV0,
+  siVercel,
+} from "simple-icons";
+
+// Official brand marks (Simple Icons, CC0), drawn in one tone so they sit with the site.
+const BY_SKILL = {
+  LangGraph: siLanggraph,
+  LangChain: siLangchain,
+  MCP: siModelcontextprotocol,
+  Ollama: siOllama,
+  Llama: siMeta,
+  Qwen: siQwen,
+  Mistral: siMistralai,
+  Claude: siClaude,
+  Gemini: siGooglegemini,
+  pgvector: siPostgresql,
+  MongoDB: siMongodb,
+  Express: siExpress,
+  React: siReact,
+  "Node.js": siNodedotjs,
+  TypeScript: siTypescript,
+  "Next.js App Router": siNextdotjs,
+  "Vercel AI SDK": siVercel,
+  "Core Web Vitals": siLighthouse,
+  "Search Console": siGooglesearchconsole,
+  "Claude Code": siClaude,
+  Cursor: siCursor,
+  "GitHub Copilot": siGithubcopilot,
+  v0: siV0,
+  Perplexity: siPerplexity,
+};
+
+// Four marks per skill area, shown together as the area's badge.
+export const BY_AREA = {
+  agentic: [siLanggraph, siLangchain, siModelcontextprotocol, siAnthropic],
+  llm: [siOllama, siMeta, siClaude, siGooglegemini],
+  rag: [siPostgresql, siHuggingface, siLangchain, siOllama],
+  mern: [siMongodb, siExpress, siReact, siNodedotjs],
+  seo: [siNextdotjs, siVercel, siGooglesearchconsole, siLighthouse],
+  frontend: [siClaude, siCursor, siGithubcopilot, siV0],
+};
+
+export const brandFor = (skill) => BY_SKILL[skill];

@@ -12,8 +12,13 @@ import {
   Menu,
   X,
   Zap,
+  Compass,
+  Users,
+  Target,
+  Rocket,
 } from "lucide-react";
 import gsap from "gsap";
+import { OpenSourceMock, ReactMock } from "./RoleMocks.jsx";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
@@ -22,6 +27,8 @@ import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "fra
 import { useCallback, useEffect, useRef, useState } from "react";
 import AgentGlyph from "./AgentGlyph.jsx";
 import AskAgent from "./AskAgent.jsx";
+import SkillsTunnel from "./SkillsTunnel.jsx";
+import { BrandCluster } from "./brands.jsx";
 import { openAskAgent } from "./askEvents.js";
 
 const PROFILE = {
@@ -33,6 +40,9 @@ const PROFILE = {
   aedSmartxLive: "https://aedsmartx.com",
   aedInspectLive: "https://inspector.aedsmartx.com",
   thinkHealth: "https://www.thinkhealth.in",
+  thinkHealthLive: "https://www.thinkhealth.in",
+  gateSmartxLive: "https://gatesmartx.com",
+  actionReadyx: "https://www.thinkhealth.in/solutions",
   sageAlpha: "https://sagealpha.ai",
   location: "Pune, India",
   graduation: "May 2026",
@@ -78,60 +88,62 @@ const navLinks = [
 const experience = [
   {
     company: "Think Health Care & Safety",
+    industry: "Health Tech",
     site: PROFILE.thinkHealth,
     role: "AI Full Stack Engineer",
     period: "Pune · Present",
-    highlight: "AED SmartX + AED Inspect — live",
-    body: "Building Think Health's AED products end to end: AED SmartX, a platform for tracking devices, inspections, supplies, training certifications, and compliance across sites — and AED Inspect, where AI reads photos of a defibrillator's labels and reports in minutes whether it's emergency-ready.",
+    highlight: "Six products, all mine to lead: thinkhealth.in, AED SmartX, AED Inspect, GateSmartX, ActionReadyX and CPRSeekho",
+    body: "I lead product and engineering here. I sit with the business to work out what each product needs, decide what gets built first, choose the architecture, then ship it and keep it running. I moved thinkhealth.in off Wix to Next.js, and every page now scores 100 for SEO. I also built AED SmartX, which Marriott, Hyatt and Oberoi hotels use to manage their defibrillators, AED Inspect, which checks one from a few photos, GateSmartX and ActionReadyX, both running live at a premium hotel, and CPRSeekho, an online CPR course.",
     image: "/projects/aedsmartx.jpg",
     imagePosition: "100% 50%",
+    visual: "/img/sagar-booth.webp",
+    visualPosition: "center 35%",
+    caption: "Presenting AED SmartX and ActionReadyX at PSP-ASIS Connect Conclave 04",
     icon: HeartPulse,
-    stack: ["Full Stack", "AI Vision", "Compliance", "Health Tech"],
+    stack: ["Product Leadership", "Agentic AI", "RAG", "Next.js", "Full Stack", "AI Vision", "SaaS"],
     links: [
+      { label: "thinkhealth.in", href: PROFILE.thinkHealthLive },
       { label: "AED SmartX", href: PROFILE.aedSmartxLive },
       { label: "AED Inspect", href: PROFILE.aedInspectLive },
+      { label: "GateSmartX", href: PROFILE.gateSmartxLive },
     ],
     current: true,
   },
   {
-    company: "SageAlpha Analytics",
+    company: "SageAlpha.ai",
+    industry: "Fintech AI",
     site: PROFILE.sageAlpha,
-    role: "Frontend Developer & AI Integration Intern",
+    role: "Full Stack & AI Developer Intern",
     period: "Pune · Prior role",
-    highlight: "Call IQ — Live on Azure",
-    body: "Designed and implemented React UI flows for Call IQ, an AI-powered call intelligence platform. Integrated agentic AI workflows for multi-step automation, real-time transcription insights, and automated follow-up support. Deployed frontend builds on Microsoft Azure Static Web Apps.",
-    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1400&q=90",
+    highlight: "A fintech AI startup. Call IQ is live on Azure.",
+    body: "I built Call IQ across the full stack: an AI tool that makes sense of calls. That meant the React screens, the backend and APIs, the agent workflows behind multi-step tasks, live transcript insights and automatic follow-ups. It runs on Microsoft Azure.",
+    image: "/projects/calliq.webp",
+    visual: "/projects/calliq.webp",
     icon: Zap,
-    stack: ["React", "Tailwind", "Agentic AI", "Azure"],
+    stack: ["Full Stack", "React", "Agentic AI", "Azure"],
     links: [{ label: "Visit Call IQ", href: PROFILE.callIqLive }],
   },
   {
     company: "Scalefull Technologies",
+    visual: "/img/react-reviews.webp",
+    visualPosition: "center top",
     role: "React Intern",
     period: "Internship",
-    highlight: "React frontend delivery",
-    body: "Built responsive React components, improved frontend flows, and applied reusable component patterns for user-facing web interfaces.",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1400&q=90",
+    highlight: "React front end",
+    body: "I built responsive React components and screens, and turned repeated pieces of UI into components the team could reuse.",
+    image: "/img/1558655146-9f40138edfeb.webp",
     icon: Code2,
     stack: ["React", "JavaScript", "CSS", "Frontend"],
   },
   {
-    company: "Pegasus Technologies",
-    role: "Java Developer Intern",
-    period: "Jan 2026 – Mar 2026",
-    highlight: "Java backend systems",
-    body: "Worked on Core Java, J2EE, and MySQL fundamentals across backend modules, OOP-driven architecture, debugging, and business-system workflows.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=90",
-    icon: Code2,
-    stack: ["Java", "J2EE", "MySQL", "OOP"],
-  },
-  {
     company: "GirlScript Summer of Code",
+    mock: "oss",
+    industry: "Open Source",
     role: "Open Source Contributor · GSSoC '25",
-    period: "Remote · May – Aug 2025",
-    highlight: "Open-source contribution",
-    body: "Contributed to open-source web repositories by resolving bugs, improving frontend logic, and collaborating through GitHub pull requests.",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=90",
+    period: "Remote · May to Aug 2025",
+    highlight: "Open source",
+    body: "I fixed bugs and improved front-end code in open-source projects, working through reviews on GitHub pull requests.",
+    image: "/img/1498050108023-c5249f4df085.webp",
     icon: GitBranch,
     stack: ["Open Source", "Frontend", "GitHub PRs"],
   },
@@ -141,41 +153,53 @@ const services = [
   {
     index: "01",
     kicker: "Agentic AI in Production",
-    title: "Multi-step AI workflows for applied product use cases.",
-    body: "Clear UX, reliable data flow, and maintainable frontend integration — shipped on Call IQ and running on Azure.",
+    title: "AI agents that do real work inside a product.",
+    body: "Clear screens, data you can trust and code that stays easy to change, front to back. I shipped this on Call IQ, which runs on Azure.",
     proof: "Call IQ · Live on Azure",
     proofHref: PROFILE.callIqLive,
     tools: ["Agent workflows", "Transcription insights", "Follow-up automation", "Azure"],
-    image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=90",
+    image: "/img/cap-calls.webp",
   },
   {
     index: "02",
     kicker: "Full-Stack SaaS Development",
-    title: "Secure, responsive web platforms from the ground up.",
-    body: "Owning the entire stack — from database schema to final UI/UX — with authentication, APIs, and deployment handled end to end.",
+    title: "Complete web apps, built from scratch.",
+    body: "I take care of all of it: the database, the APIs, login, the interface and the deploy.",
     proof: "Mock Interview AI · Live on Render",
     proofHref: PROFILE.mockInterviewLive,
     tools: ["MERN", "JWT auth", "REST APIs", "Render"],
-    image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=90",
+    image: "/img/cap-build.webp",
   },
   {
     index: "03",
-    kicker: "GenAI Orchestration",
-    title: "Automated, human-in-the-loop pipelines.",
-    body: "Systems thinking that goes far beyond single-prompt engineering, with approval gates where human judgement matters.",
+    kicker: "Human-in-the-loop automation",
+    title: "Automation that still asks a person.",
+    body: "My YouTube pipeline writes the voiceover, builds the avatar video and gets it ready to post. But nothing goes live until I approve it.",
     proof: "Automated Media Pipeline",
-    tools: ["TTS", "AI avatars", "OAuth 2.0", "YouTube API"],
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=90",
+    proofHref: PROFILE.github,
+    tools: ["Approval gate", "TTS", "AI avatars", "YouTube API"],
+    image: "/img/pipeline-yt.svg",
   },
 ];
 
 const projects = [
   {
-    title: "AED SmartX",
+    title: "thinkhealth.in",
     type: "Live · Think Health",
+    stack: "Next.js 15 · Technical SEO · Health Tech",
+    impact:
+      "I moved Think Health's website off Wix and rebuilt it in Next.js. Every page scores 100 for SEO, home-page mobile performance went from 55 to 89, and it now loads in 3.6 seconds instead of 13.",
+    image: "/projects/thinkhealth.webp",
+    imagePosition: "left top",
+    screen: true,
+    live: PROFILE.thinkHealthLive,
+  },
+  {
+    title: "AED SmartX",
+    type: "Live · Marriott, Hyatt, Oberoi",
     stack: "Full Stack · Health Tech · SaaS",
     impact:
-      "AED program management platform: track devices across sites, log inspections, get supply and expiry alerts, and manage training certifications and compliance from one portal.",
+      "India's premium hotel chains, including Marriott, Hyatt and Oberoi, use it to look after their defibrillators across every site. Inspections, supply and expiry alerts, training certificates and compliance all live in one place.",
     image: "/projects/aedsmartx.jpg",
     imagePosition: "left top",
     screen: true,
@@ -192,12 +216,27 @@ const projects = [
     live: PROFILE.aedInspectLive,
   },
   {
-    title: "CallIQ: AI Call Intelligence",
-    type: "Live · SageAlpha",
-    stack: "React · Agentic AI · Azure",
+    title: "CPRSeekho",
+    type: "Learning platform · Think Health",
+    stack: "Next.js 16 · MongoDB · Server-side grading",
     impact:
-      "Developed React UI flows and agentic workflow integrations for a call intelligence platform. Supports transcription analysis, follow-up automation, and Azure-hosted frontend deployment.",
-    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1500&q=90",
+      "A paid CPR course for India that people take at their own pace. You practise compressions by tapping to the beat, quizzes are marked on the server, and it goes from a free intro up to a certificate, in English and Hinglish.",
+    image: "/projects/cprseekho.webp",
+    imagePosition: "left top",
+    screen: true,
+    href: "#contact",
+    cta: "Ask for a demo",
+    domain: "cprseekho.com",
+  },
+  {
+    title: "CallIQ: AI Call Intelligence",
+    type: "Live · SageAlpha.ai",
+    stack: "Full Stack · Agentic AI · Azure",
+    impact:
+      "I built this call intelligence tool across the full stack, from the React screens to the backend and agent workflows. It reads call transcripts, takes care of the follow-ups and runs on Azure.",
+    image: "/projects/calliq.webp",
+    imagePosition: "left top",
+    screen: true,
     live: PROFILE.callIqLive,
   },
   {
@@ -205,8 +244,8 @@ const projects = [
     type: "Live · Full-stack SaaS",
     stack: "MERN · Gemini · JWT · jsPDF",
     impact:
-      "JD-aware technical interviews powered by Gemini Pro. Includes speech analytics, automated scoring, and dynamic PDF reporting. Built with the MERN stack.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1500&q=90",
+      "Paste in a job description and Gemini runs a technical interview built around it. It scores your answers, looks at how you speak and hands you a PDF report.",
+    image: "/img/1552664730-d307ca884978.webp",
     repo: "https://github.com/sagarkadam7/mock-interview-ai",
     live: PROFILE.mockInterviewLive,
   },
@@ -215,16 +254,16 @@ const projects = [
     type: "GenAI · Orchestration",
     stack: "TTS · Avatars · YouTube API",
     impact:
-      "Script-to-publish workflow integrating TTS, AI avatars, human-in-the-loop approval gates, and automated YouTube delivery via OAuth 2.0.",
-    image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1500&q=90",
+      "Give it a script and it makes the video: a voiceover, an AI avatar, a check by a real person, then an automatic upload to YouTube.",
+    image: "/img/pipeline-yt.svg",
     repo: PROFILE.github,
   },
   {
     title: "React Commerce",
     type: "Live · E-commerce",
     stack: "React · Vercel",
-    impact: "Built a responsive storefront with product discovery, stateful UI, and a conversion-focused layout to show React delivery beyond AI projects.",
-    image: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=1500&q=90",
+    impact: "A responsive online store with product browsing, a working cart and a layout built to sell. React work outside AI.",
+    image: "/img/1556742502-ec7c0e9f34b1.webp",
     repo: "https://github.com/sagarkadam7/React-commerce",
     live: "https://react-commerce-rose.vercel.app",
   },
@@ -232,8 +271,8 @@ const projects = [
     title: "Projects List",
     type: "Live · Dev portfolio hub",
     stack: "React · Vercel",
-    impact: "A scannable index of public repositories and live demos for faster review of deployed React work.",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1500&q=90",
+    impact: "One page with all my public repos and live demos, so you can check my React work in a minute.",
+    image: "/img/1498050108023-c5249f4df085.webp",
     repo: "https://github.com/sagarkadam7/projects-list",
     live: "https://projectslist-nine.vercel.app",
   },
@@ -241,10 +280,33 @@ const projects = [
     title: "Learning Platform",
     type: "Live · EdTech UI",
     stack: "React · Vercel",
-    impact: "Content structure, navigation, and deployment discipline—shows readable information architecture for user-facing products.",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1500&q=90",
+    impact: "A learning site where the focus was simple: content that is easy to find and easy to read.",
+    image: "/img/1516321318423-f06f85e504b3.webp",
     repo: "https://github.com/sagarkadam7/learning",
     live: "https://learning-bay-ten.vercel.app",
+  },
+  {
+    title: "GateSmartX",
+    type: "Live at a premium hotel",
+    stack: "Next.js · WhatsApp approvals · Multi-tenant",
+    impact:
+      "Replaces the paper gate register: visitors, events, material passes and couriers, checked in at the gate and approved by the host on WhatsApp in one tap. Built for one of India's premium hotels and running live at their property.",
+    image: "/projects/gatesmartx.webp",
+    imagePosition: "center top",
+    screen: true,
+    live: PROFILE.gateSmartxLive,
+  },
+  {
+    title: "ActionReadyX",
+    type: "Live at a premium hotel",
+    stack: "Real-time · Emergency response",
+    impact:
+      "Answers one question in an emergency: who can respond right now? A live response-team board, a one-tap evacuation alert with the assembly point, and a live muster count until everyone is safe. Running live at a premium hotel.",
+    image: "/projects/actionreadyx.webp",
+    imagePosition: "left top",
+    domain: "ActionReadyX · demo on request",
+    screen: true,
+    live: PROFILE.actionReadyx,
   },
 ];
 
@@ -263,48 +325,36 @@ const education = [
   },
 ];
 
-const metrics = [
-  { value: "Now", label: "AI Full Stack Engineer", sub: "Think Health Care & Safety", live: true },
-  {
-    value: "4",
-    label: "Live products",
-    sub: "AED SmartX · AED Inspect · Call IQ · Mock Interview",
-    count: true,
-    decimals: 0,
-  },
-  {
-    value: "5",
-    label: "Teams shipped with",
-    sub: "Think Health · SageAlpha · Scalefull · Pegasus · GSSoC",
-    count: true,
-    decimals: 0,
-  },
-  { value: "8.80", label: "B.E. CGPA", sub: "Computer Engineering · 2026", count: true, decimals: 2 },
-];
 
 const stackPillars = [
   {
+    icons: [Compass, Users, Target, Rocket],
+    title: "Product Leadership",
+    body: "I lead six products at Think Health. I agree the scope with the business, decide what comes first, make the build calls, ship, and keep them running for clients.",
+    tools: ["Roadmap & scope", "Client delivery", "Production ownership"],
+  },
+  {
     logo: "agentic",
     title: "Agentic Workflows",
-    body: "Engineered multi-step AI automation, real-time transcription analysis, and predictive follow-up logic for CallIQ.",
+    body: "Built the multi-step AI behind Call IQ. It analyses calls as they happen and works out the follow-ups.",
     tools: ["LangGraph", "MCP", "Call IQ"],
   },
   {
     logo: "llm",
     title: "LLMs & RAG",
-    body: "Retrieval-augmented systems on cloud and local LLMs — grounded answers, embeddings, and pipelines that keep humans in the loop.",
+    body: "AI that answers from your own documents, on cloud or local models, with a person checking the answers that matter.",
     tools: ["Ollama", "pgvector", "LlamaIndex"],
   },
   {
     logo: "mern",
     title: "Full-Stack SaaS",
-    body: "Built low-latency, context-aware platforms using the MERN stack, Gemini Pro, and secure JWT authentication.",
+    body: "Fast, secure web apps on MERN, with Gemini built in and proper login.",
     tools: ["MERN", "TypeScript", "Gemini"],
   },
   {
     logo: "seo",
     title: "Next.js & SEO",
-    body: "Server-rendered Next.js apps with technical SEO — metadata, structured data, and Core Web Vitals — so products get found.",
+    body: "Next.js sites that people can actually find on Google, because the SEO and speed are done properly from day one.",
     tools: ["Next.js", "Vercel AI SDK", "Schema.org"],
   },
 ];
@@ -315,7 +365,7 @@ const skillGroups = [
     label: "Agentic AI",
     title: "Multi-step AI agents",
     focus: "Core focus",
-    image: "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?auto=format&fit=crop&w=1200&q=85",
+    image: "/img/1674027444485-cec3da58eef4.webp",
     skills: ["LangGraph", "LangChain", "MCP", "Tool calling", "Langfuse evals", "Human-in-the-loop"],
   },
   {
@@ -323,7 +373,7 @@ const skillGroups = [
     label: "LLMs",
     title: "Cloud and local models",
     focus: "Model layer",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85",
+    image: "/img/laptop-code.webp",
     skills: ["Ollama", "Llama", "Qwen", "Mistral", "OpenAI", "Claude", "Gemini"],
   },
   {
@@ -331,7 +381,7 @@ const skillGroups = [
     label: "RAG + GenAI",
     title: "Context-aware AI systems",
     focus: "Grounded answers",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85",
+    image: "/img/1500530855697-b586d89ba3ee.webp",
     skills: ["LlamaIndex", "pgvector", "Pinecone", "Chroma", "Embeddings", "Reranking"],
   },
   {
@@ -339,7 +389,7 @@ const skillGroups = [
     label: "MERN Stack",
     title: "Full-stack SaaS delivery",
     focus: "Production builds",
-    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=85",
+    image: "/img/1551434678-e076c223a692.webp",
     skills: ["MongoDB", "Express", "React", "Node.js", "TypeScript", "REST APIs"],
   },
   {
@@ -347,7 +397,7 @@ const skillGroups = [
     label: "Next.js + SEO",
     title: "Fast, findable web apps",
     focus: "Ranking & performance",
-    image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=85",
+    image: "/img/1544197150-b99a580bb7a8.webp",
     skills: ["Next.js App Router", "Vercel AI SDK", "Technical SEO", "Core Web Vitals", "Schema.org", "Search Console"],
   },
   {
@@ -355,46 +405,11 @@ const skillGroups = [
     label: "AI-native workflow",
     title: "Shipping faster with AI tools",
     focus: "Daily toolkit",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85",
+    image: "/img/1558655146-9f40138edfeb.webp",
     skills: ["Claude Code", "Cursor", "GitHub Copilot", "v0", "Perplexity", "ChatGPT"],
   },
 ];
 
-const skillHighlights = [
-  "Claude Code",
-  "Cursor",
-  "LangGraph",
-  "LangChain",
-  "MCP",
-  "Ollama",
-  "Llama",
-  "Qwen",
-  "OpenAI",
-  "Claude",
-  "Gemini",
-  "LlamaIndex",
-  "pgvector",
-  "Pinecone",
-  "Langfuse",
-  "Next.js",
-  "Vercel AI SDK",
-  "TypeScript",
-  "MongoDB",
-  "Node.js",
-  "Docker",
-  "Technical SEO",
-  "GitHub Copilot",
-  "Tailwind CSS",
-  "GSAP",
-  "Vercel",
-];
-
-const principles = [
-  "Lead with the problem solved—then the stack. Hiring managers scan outcomes first.",
-  "Every project should have a live demo, repo, or both. Proof beats promises.",
-  "AI features need trust UX: sources, limits, and clear failure states.",
-  "Own the full path: design, API, data model, deploy—so nothing falls between roles.",
-];
 
 function useSmoothScroll(enabled) {
   useEffect(() => {
@@ -495,21 +510,21 @@ function SwapIcon({ icon: Icon, size = 17, strokeWidth = 3, axis = "diagonal" })
 function Preloader() {
   return (
     <div
-      className="preloader fixed inset-0 z-[200] flex flex-col justify-between bg-[#080807] px-5 py-6 text-bone md:px-10 md:py-8"
+      className="preloader fixed inset-0 z-[200] flex flex-col justify-between bg-[#ffffff] px-5 py-6 text-bone md:px-10 md:py-8"
       aria-hidden="true"
     >
-      <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-[0.18em] text-bone/50">
+      <div className="flex items-center justify-between text-[12px] font-medium text-bone/50">
         <span>Portfolio · {new Date().getFullYear()}</span>
         <span>{PROFILE.location}</span>
       </div>
-      <p className="preloader-name text-[clamp(44px,11vw,168px)] font-black uppercase leading-[0.84] tracking-[-0.05em]">
+      <p className="preloader-name text-[clamp(44px,11vw,168px)] font-semibold leading-[1.02] tracking-[-0.035em]">
         Sagar Kadam
       </p>
       <div className="flex items-end justify-between gap-6">
-        <p className="max-w-xs text-xs font-black uppercase tracking-[0.16em] text-bone/45">
+        <p className="max-w-xs text-xs font-medium text-bone/45">
           AI Full Stack Engineer
         </p>
-        <p className="preloader-count text-[clamp(56px,10vw,136px)] font-black leading-none text-signal tabular-nums">
+        <p className="preloader-count text-[clamp(56px,10vw,136px)] font-semibold tracking-[-0.035em] leading-none text-signal tabular-nums">
           0
         </p>
       </div>
@@ -614,12 +629,14 @@ function Cursor() {
 
 function Header({ menuOpen, onToggleMenu }) {
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
 
   useEffect(() => {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      setScrolled(y > 60);
       if (Math.abs(y - lastY) < 6) return;
       setHidden(y > lastY && y > 160);
       lastY = y;
@@ -644,15 +661,15 @@ function Header({ menuOpen, onToggleMenu }) {
 
   return (
     <header
-      className={`site-header pointer-events-none fixed left-0 top-0 z-50 flex w-full items-start justify-between px-5 py-5 text-white mix-blend-difference md:px-10 ${
+      className={`site-header pointer-events-none fixed left-0 top-0 z-50 flex w-full items-start justify-between px-5 py-5 text-bone md:px-10 ${
         hidden && !menuOpen ? "is-hidden" : ""
-      }`}
+      } ${scrolled && !menuOpen ? "is-scrolled" : ""}`}
     >
-      <a className="pointer-events-auto grid text-lg font-black uppercase leading-[0.82]" href="#top" aria-label="Home">
+      <a className="nav-glass pointer-events-auto grid text-lg font-semibold leading-[0.82]" href="#top" aria-label="Home">
         <span>Sagar</span>
         <span>Kadam</span>
       </a>
-      <nav className="pointer-events-auto hidden gap-9 text-sm font-black uppercase md:flex" aria-label="Main navigation">
+      <nav className="nav-glass pointer-events-auto hidden gap-9 text-sm font-medium md:flex" aria-label="Main navigation">
         {navLinks.map(([label, href]) => {
           const isActive = active === href.slice(1);
           return (
@@ -670,7 +687,7 @@ function Header({ menuOpen, onToggleMenu }) {
       </nav>
       <button
         type="button"
-        className="pointer-events-auto flex h-10 items-center gap-2 rounded-full border border-white/40 px-4 text-[10px] font-black uppercase tracking-[0.12em] md:hidden"
+        className="pointer-events-auto flex h-10 items-center gap-2 rounded-full border border-black/15 bg-white/75 px-4 text-[12px] font-medium backdrop-blur-xl md:hidden"
         onClick={onToggleMenu}
         aria-expanded={menuOpen}
         aria-controls="mobile-menu"
@@ -712,7 +729,7 @@ function MobileMenu({ open, onClose }) {
       {open && (
         <motion.div
           id="mobile-menu"
-          className="fixed inset-0 z-[45] flex flex-col justify-between overflow-y-auto bg-[#080807] px-5 pb-8 pt-28 text-bone md:hidden"
+          className="fixed inset-0 z-[45] flex flex-col justify-between overflow-y-auto bg-[#ffffff] px-5 pb-8 pt-28 text-bone md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
@@ -723,26 +740,26 @@ function MobileMenu({ open, onClose }) {
         >
           <nav className="grid gap-1" aria-label="Mobile navigation">
             {navLinks.map(([label, href], index) => (
-              <div key={href} className="overflow-hidden border-b border-white/10">
+              <div key={href} className="overflow-hidden border-b border-black/10">
                 <motion.a
                   ref={index === 0 ? firstLinkRef : undefined}
                   href={href}
                   data-menu-link
                   onClick={(event) => go(event, href)}
-                  className="flex items-baseline gap-4 py-2 text-[clamp(34px,10.5vw,64px)] font-black uppercase leading-[0.95]"
+                  className="flex items-baseline gap-4 py-2 text-[clamp(34px,10.5vw,64px)] font-semibold tracking-[-0.035em] leading-[1.02]"
                   initial={{ y: "110%" }}
                   animate={{ y: "0%" }}
                   exit={{ y: "110%" }}
                   transition={{ duration: 0.7, delay: 0.18 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="text-xs font-black text-signal">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="text-xs font-medium text-signal">{String(index + 1).padStart(2, "0")}</span>
                   {label}
                 </motion.a>
               </div>
             ))}
           </nav>
           <motion.div
-            className="mt-10 grid gap-3 text-[11px] font-black uppercase tracking-[0.12em] text-bone/60"
+            className="mt-10 grid gap-3 text-[12px] font-medium text-bone/60"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -766,361 +783,220 @@ function MobileMenu({ open, onClose }) {
   );
 }
 
-const heroChips = ["Agentic AI", "LLMs", "RAG", "MERN", "Next.js", "SEO"];
+const heroScreens = [
+  { src: "/img/hero/inspector.webp", host: "inspector.aedsmartx.com", slot: "far-left", depth: 1.3 },
+  { src: "/img/hero/gatesmartx.webp", host: "gatesmartx.com", slot: "left", depth: 0.9 },
+  { src: "/img/hero/thinkhealth.webp", host: "thinkhealth.in", slot: "center", depth: 0.45 },
+  { src: "/img/hero/aedsmartx.webp", host: "aedsmartx.com", slot: "right", depth: 0.9 },
+  { src: "/img/hero/cprseekho.webp", host: "cprseekho.com", slot: "far-right", depth: 1.3 },
+];
 
 function Hero() {
   return (
-    <section id="top" className="hero-stage relative min-h-[100svh] overflow-hidden bg-[#080807] text-bone">
-      <div className="hero-media absolute inset-0 opacity-70">
-        <img
-          className="hero-bg h-full w-full scale-110 object-cover"
-          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=90"
-          alt=""
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,8,7,0.96)_0%,rgba(8,8,7,0.56)_48%,rgba(8,8,7,0.82)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,8,7,0.9)_0%,rgba(8,8,7,0.26)_48%,rgba(8,8,7,0.5)_100%)]" />
+    <section id="top" className="hero-stage relative bg-[#ffffff] px-4 pb-8 pt-28 text-bone md:px-10 md:pb-10 md:pt-32">
+      <div className="hero-main relative z-10 lg:grid lg:grid-cols-[minmax(0,1fr)_clamp(270px,25vw,420px)] lg:items-end lg:gap-14">
+        <div className="min-w-0">
+        <a
+          href="#experience"
+          className="hero-kicker group inline-flex max-w-full items-center gap-2.5 rounded-full border border-black/10 bg-white py-1.5 pl-4 pr-4 text-[13px] font-medium text-bone/65 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-black/25"
+        >
+          <span className="hidden text-bone sm:inline">Sagar Kadam</span>
+          <span className="hidden h-3 w-px bg-black/15 sm:inline-block" aria-hidden="true" />
+          <span className="exp-live h-1.5 w-1.5 shrink-0 rounded-full bg-[#34c759]" aria-hidden="true" />
+          <span className="truncate">Leading 6 products at Think Health</span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2.4} />
+        </a>
+
+        <h1 className="hero-title mt-6 text-[clamp(40px,5.3vw,104px)] font-semibold leading-[1] tracking-[-0.04em] md:mt-7">
+          <span className="hero-line block">AI Full Stack Engineer</span>
+          <span className="hero-line hero-line--signal block">
+            <span className="lg:block">building AI powered SaaS</span>{" "}
+            <span className="lg:block">trusted by Marriott, Hyatt</span>{" "}
+            <span className="lg:block">and many more.</span>
+          </span>
+        </h1>
+
+        <div className="mt-8 grid gap-7 md:mt-9">
+          <p className="hero-panel-lead max-w-[54ch] text-lg font-normal leading-relaxed text-bone/55 md:text-xl md:leading-relaxed">
+            I lead <span className="text-bone">six products at Think Health</span>, from AI that checks a defibrillator
+            in three minutes to gate passes approved on WhatsApp. Before that, <span className="text-bone">Call IQ</span>{" "}
+            at fintech AI startup SageAlpha.ai.
+          </p>
+          <div className="hero-cta flex flex-wrap gap-3">
+            <span className="hero-cta-item">
+              <a
+                data-magnetic
+                className="btn-fill inline-flex items-center gap-2 rounded-full border border-signal/60 bg-signal px-6 py-3.5 text-sm font-medium text-ink"
+                href="#work"
+              >
+                View work <SwapIcon icon={ArrowUpRight} />
+              </a>
+            </span>
+            <span className="hero-cta-item">
+              <button
+                type="button"
+                data-magnetic
+                className="btn-fill btn-fill--signal inline-flex items-center gap-2 rounded-full border border-signal/35 bg-black/[0.04] px-5 py-3.5 text-sm font-medium text-bone"
+                onClick={() => openAskAgent()}
+              >
+                <AgentGlyph size={20} className="btn-glyph text-signal" /> Ask my AI
+              </button>
+            </span>
+            <span className="hero-cta-item">
+              <a
+                data-magnetic
+                className="btn-fill btn-fill--signal inline-flex items-center gap-2 rounded-full border border-signal/25 px-5 py-3.5 text-sm font-medium text-bone"
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn <SwapIcon icon={Linkedin} size={16} axis="vertical" />
+              </a>
+            </span>
+          </div>
+        </div>
+        </div>
+
+        <div className="hero-photo hero-person relative hidden self-stretch lg:-mb-24 lg:block">
+          <div className="hero-arch absolute bottom-0 left-[4%] right-[4%] top-[80px] rounded-t-full" aria-hidden="true" />
+          <img
+            className="absolute bottom-0 left-1/2 w-[96%] max-w-none -translate-x-1/2"
+            src="/img/sagar-cutout.webp"
+            alt="Sagar Kadam presenting at PSP-ASIS Connect, Mumbai"
+            width="885"
+            height="1330"
+            fetchPriority="high"
+          />
+          <span className="hero-person-chip absolute -left-[9%] bottom-[30%] z-10 flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[12px] font-medium text-bone/75 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)]">
+            <span className="exp-live h-1.5 w-1.5 rounded-full bg-[#34c759]" aria-hidden="true" />
+            Presenting at PSP-ASIS Connect
+          </span>
+        </div>
       </div>
 
-      <div className="hero-content relative z-10 mx-auto grid min-h-[100svh] w-full max-w-[1500px] grid-rows-[auto_1fr_auto] px-4 pb-5 pt-24 md:px-10 md:pb-7 md:pt-28">
-        <div className="hero-top flex flex-wrap items-center justify-between gap-4">
-          <span className="flex items-center gap-2.5 text-[11px] font-black uppercase text-bone/75 md:text-xs">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-signal" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
-            </span>
-            Building at Think Health
-          </span>
-          <span className="hero-meta text-[11px] font-black uppercase text-bone/55 md:text-xs">
-            {PROFILE.location}
-          </span>
-        </div>
-
-        <div className="hero-main grid items-end gap-8 py-7 lg:grid-cols-[minmax(0,1.12fr)_minmax(340px,0.68fr)] lg:items-center lg:gap-12 lg:py-10 xl:gap-16">
-          <div className="min-w-0">
-            <p className="hero-kicker mb-5 text-xs font-black uppercase tracking-[0.24em] text-bone/58 md:text-sm">
-              Sagar Kadam
-            </p>
-            <h1 className="hero-title hero-title--cinematic text-[clamp(60px,10.2vw,150px)] font-black uppercase leading-[0.8] tracking-[-0.065em]">
-              <span className="hero-line hero-line--ghost block">AI Full</span>
-              <span className="hero-line hero-line--ghost block">Stack</span>
-              <span className="hero-line hero-line--signal block">Engineer</span>
-            </h1>
-            <p className="hero-tagline mt-6 max-w-md text-sm font-bold leading-relaxed text-bone/55 md:text-base lg:hidden">
-              AED SmartX &amp; AED Inspect at Think Health · Call IQ at SageAlpha · Mock Interview SaaS on Render.
-            </p>
-            <div className="hero-chips mt-7 flex max-w-2xl flex-wrap gap-2">
-              {heroChips.map((chip) => (
-                <span
-                  key={chip}
-                  className="hero-chip rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[10px] font-black uppercase text-bone/60"
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </div>
-          <motion.div className="hero-panel relative max-w-xl overflow-hidden border-l border-white/18 bg-black/10 py-7 pl-6 pr-2 lg:justify-self-end lg:pl-8 xl:max-w-[520px]">
-            <div className="pointer-events-none absolute -left-px top-0 h-full w-px bg-gradient-to-b from-transparent via-signal/45 to-transparent" />
-            <p className="hero-panel-lead relative text-lg font-bold leading-relaxed text-bone/78 md:text-xl md:leading-relaxed">
-              I build <span className="font-black text-bone">agentic AI</span> and full-stack products:{" "}
-              <a
-                className="text-signal underline decoration-signal/40 decoration-2 underline-offset-4 transition-colors hover:decoration-signal"
-                href={PROFILE.aedSmartxLive}
-                target="_blank"
-                rel="noreferrer"
-              >
-                AED SmartX
-              </a>{" "}
-              and{" "}
-              <a
-                className="text-signal underline decoration-signal/40 decoration-2 underline-offset-4 transition-colors hover:decoration-signal"
-                href={PROFILE.aedInspectLive}
-                target="_blank"
-                rel="noreferrer"
-              >
-                AED Inspect
-              </a>{" "}
-              at Think Health,{" "}
-              <a
-                className="underline decoration-bone/30 decoration-2 underline-offset-4 transition-colors hover:decoration-bone"
-                href={PROFILE.callIqLive}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Call IQ
-              </a>{" "}
-              on Azure, and{" "}
-              <a
-                className="underline decoration-bone/30 decoration-2 underline-offset-4 transition-colors hover:decoration-bone"
-                href={PROFILE.mockInterviewLive}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Mock Interview AI
-              </a>{" "}
-              on Render.
-            </p>
-            <p className="hero-panel-sub mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-black uppercase leading-relaxed tracking-[0.12em] text-bone/55">
-              <span className="rounded-full bg-signal px-2 py-0.5 text-[10px] tracking-[0.1em] text-ink">Now</span>
-              AI Full Stack Engineer ·{" "}
-              <a
-                className="text-bone underline decoration-bone/30 underline-offset-4 transition-colors hover:decoration-bone"
-                href={PROFILE.thinkHealth}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Think Health Care &amp; Safety
-              </a>
-            </p>
-            <div className="hero-cta mt-8 flex flex-wrap gap-3">
-              <span className="hero-cta-item">
-                <a
-                  data-magnetic
-                  className="btn-fill inline-flex items-center gap-2 rounded-full border border-signal/60 bg-signal px-6 py-3.5 text-sm font-black uppercase text-ink"
-                  href="#work"
-                >
-                  View work <SwapIcon icon={ArrowUpRight} />
-                </a>
-              </span>
-              <span className="hero-cta-item">
-                <button
-                  type="button"
-                  data-magnetic
-                  className="btn-fill btn-fill--signal inline-flex items-center gap-2 rounded-full border border-signal/35 bg-white/[0.04] px-5 py-3.5 text-sm font-black uppercase text-bone"
-                  onClick={() => openAskAgent()}
-                >
-                  <AgentGlyph size={20} className="btn-glyph text-signal" /> Ask my AI
-                </button>
-              </span>
-              <span className="hero-cta-item">
-                <a
-                  data-magnetic
-                  className="btn-fill btn-fill--signal inline-flex items-center gap-2 rounded-full border border-signal/25 px-5 py-3.5 text-sm font-black uppercase text-bone"
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  LinkedIn <SwapIcon icon={Linkedin} size={16} axis="vertical" />
-                </a>
-              </span>
-            </div>
-            <div className="hero-proof mt-10 grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
-              {[
-                ["Now", "Think Health", "AI Full Stack"],
-                ["4", "Live products", "AED · Call IQ · SaaS", 0],
-                ["8.80", "CGPA", "B.E. Computer Engg", 2],
-              ].map(([value, label, sub, decimals]) => (
-                <div key={label} className="hero-proof-item">
-                  <p
-                    className="text-[clamp(28px,4vw,44px)] font-black leading-none text-bone tabular-nums"
-                    data-count={decimals !== undefined ? value : undefined}
-                    data-decimals={decimals}
-                  >
-                    {value}
-                  </p>
-                  <p className="mt-2 text-[10px] font-black uppercase text-bone/80">{label}</p>
-                  <p className="mt-0.5 text-[10px] font-bold uppercase text-bone/40">{sub}</p>
+      <div className="hero-showcase relative z-20 mt-10 h-[clamp(300px,40vw,760px)] overflow-hidden rounded-[32px] bg-[#f5f5f7] md:mt-12" aria-label="Products Sagar built">
+        <div className="hs-plane absolute inset-0">
+          <div className="hs-tilt absolute inset-0">
+            {heroScreens.map((screen) => (
+              <figure key={screen.host} className={`hs-card hs-card--${screen.slot}`} data-depth={screen.depth}>
+                <div className="hs-par">
+                  <div className="hs-rot">
+                    <div className="hs-frame">
+                      <div className="hs-bar">
+                        <span />
+                        <span />
+                        <span />
+                        <em>{screen.host}</em>
+                      </div>
+                      <img
+                        src={screen.src}
+                        alt={`${screen.host} screen`}
+                        width="1280"
+                        height="800"
+                        decoding="async"
+                        fetchPriority={screen.slot === "center" ? "high" : "low"}
+                      />
+                    </div>
+                  </div>
                 </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="hero-bottom grid items-end gap-4">
-          <div className="hero-marquee overflow-hidden border-y border-white/12 py-4 md:py-5">
-            <div className="marquee-track flex w-max shrink-0 items-center text-[clamp(30px,5.2vw,78px)] font-black uppercase leading-none tracking-[-0.03em]">
-              {[0, 1].map((pass) =>
-                [
-                  "AED SmartX",
-                  "Agentic AI",
-                  "LLMs",
-                  "RAG",
-                  "MERN",
-                  "Next.js",
-                  "SEO",
-                  "Call IQ",
-                  "Think Health",
-                  "Gemini",
-                ].map((word, index) => (
-                  <span
-                    key={`${pass}-${word}`}
-                    className={`pr-[0.6em] ${index % 2 === 0 ? "text-bone" : "marquee-word--outline"}`}
-                    aria-hidden={pass === 1 || undefined}
-                  >
-                    {word}
-                  </span>
-                )),
-              )}
-            </div>
+              </figure>
+            ))}
           </div>
         </div>
+
+        <div className="hs-chip hs-chip--a">
+          <div className="mock-float">
+            <p className="text-[40px] font-semibold leading-none tracking-[-0.035em] tabular-nums" data-count="6" data-decimals="0">
+              6
+            </p>
+            <p className="mt-2 text-[13px] font-medium text-bone/75">Products I lead</p>
+            <p className="text-[12px] text-bone/45">At Think Health</p>
+          </div>
+        </div>
+        <div className="hs-chip hs-chip--b">
+          <div className="mock-float-b">
+            <p className="text-[40px] font-semibold leading-none tracking-[-0.035em] tabular-nums" data-count="100" data-decimals="0">
+              100
+            </p>
+            <p className="mt-2 text-[13px] font-medium text-bone/75">SEO score</p>
+            <p className="text-[12px] text-bone/45">Every thinkhealth.in page</p>
+          </div>
+        </div>
+        <div className="hs-chip hs-chip--c">
+          <div className="mock-float flex items-center gap-2.5">
+            <span className="exp-live h-2 w-2 rounded-full bg-[#34c759]" aria-hidden="true" />
+            <span className="text-[13px] font-medium text-bone/80">Call IQ · live on Azure</span>
+          </div>
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-24 bg-gradient-to-t from-[#f5f5f7] to-transparent" aria-hidden="true" />
       </div>
     </section>
   );
 }
 
 function Manifesto() {
+  const link = "text-bone underline decoration-black/25 decoration-1 underline-offset-[5px] transition-colors hover:decoration-bone";
+  const facts = [
+    { k: "Now", v: "AI Full Stack Engineer", s: "Think Health · Leads 6 products", href: PROFILE.thinkHealth },
+    { k: "Before", v: "Full Stack & AI Developer Intern", s: "SageAlpha.ai · Fintech AI", href: PROFILE.sageAlpha },
+    ...education.map((e) => ({ k: "Education", v: e.degree, s: `${e.detail.replace(" / 10.0", "")} · ${e.period.match(/\d{4}/)[0]}` })),
+  ];
   return (
-    <section id="about" className="about-section manifesto relative overflow-clip bg-bone px-4 py-24 text-ink md:px-10 md:py-36">
-      <div className="about-intro mx-auto max-w-[1500px]">
-        <div className="about-intro-head rule-draw rule-draw--ink flex flex-wrap items-center justify-between gap-4 pb-6">
-          <p className="about-label text-sm font-black uppercase text-muted">About</p>
+    <section id="about" className="about-section relative overflow-clip bg-[#ffffff] px-4 py-24 text-bone md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1500px]">
+        <div className="rule-draw mb-12 grid gap-8 pb-10 md:mb-14 lg:grid-cols-[0.36fr_1fr] lg:items-start lg:gap-14">
+          <p className="about-label text-sm font-medium text-bone/55 lg:pt-3">About</p>
+          <h2 className="about-headline text-[clamp(32px,4.6vw,72px)] font-semibold tracking-[-0.035em] leading-[1.02]">
+            <span className="about-line block">Computer engineer.</span>
+            <span className="about-line block text-bone/40">AI in production.</span>
+          </h2>
         </div>
 
-        <div className="about-main mt-10 grid items-start gap-10 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(240px,300px)] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_320px] xl:gap-20">
-          <div className="about-copy min-w-0">
-            <h2 className="about-headline max-w-3xl text-[clamp(32px,5.2vw,72px)] font-black leading-[1.06] tracking-tight xl:max-w-2xl">
-              <span className="about-line block">Computer engineer</span>
-              <span className="about-line block">
-                shipping{" "}
-                <span className="about-highlight relative inline-block whitespace-nowrap">
-                  <span
-                    className="about-highlight-bar absolute inset-x-[-0.06em] bottom-[0.06em] h-[0.36em] origin-left bg-signal"
-                    aria-hidden="true"
-                  />
-                  <span className="relative">AI in production</span>
-                </span>
-              </span>
-            </h2>
-
-            <figure className="about-portrait about-portrait--inline relative mx-auto mt-10 w-full max-w-[240px] sm:max-w-[260px] lg:hidden">
-              <motion.div
-                className="about-portrait-frame aspect-[5/6] overflow-hidden border border-ink/12 bg-paper shadow-editorial"
-                whileHover={{ scale: 1.015 }}
-                transition={{ type: "spring", stiffness: 300, damping: 28 }}
-              >
-                <img className="about-portrait-img h-full w-full object-cover" src={PROFILE.heroImage} alt="Sagar Kadam" />
-              </motion.div>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
-                <span className="about-badge rounded-full bg-ink px-3 py-1.5 text-[10px] font-black uppercase text-bone">
-                  AI Full Stack Engineer
-                </span>
-                <span className="about-badge rounded-full bg-signal px-3 py-1.5 text-[10px] font-black uppercase text-ink">
-                  @ Think Health
-                </span>
-              </div>
-            </figure>
-
-            <p className="about-lead mt-8 max-w-2xl text-[15px] font-bold leading-relaxed text-muted sm:text-base md:mt-10 md:text-lg md:leading-relaxed lg:max-w-none">
-              I&apos;m Sagar Kadam, an AI Full Stack Engineer at{" "}
-              <a
-                className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
-                href={PROFILE.thinkHealth}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Think Health Care &amp; Safety
-              </a>{" "}
-              in {PROFILE.location}, where I build{" "}
-              <a
-                className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
-                href={PROFILE.aedSmartxLive}
-                target="_blank"
-                rel="noreferrer"
-              >
-                AED SmartX
-              </a>{" "}
-              and the AI-powered{" "}
-              <a
-                className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
-                href={PROFILE.aedInspectLive}
-                target="_blank"
-                rel="noreferrer"
-              >
-                AED Inspect
-              </a>
-              . Before that I built agentic AI at{" "}
-              <a
-                className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
-                href={PROFILE.sageAlpha}
-                target="_blank"
-                rel="noreferrer"
-              >
-                SageAlpha
-              </a>{" "}
-              on{" "}
-              <a
-                className="text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
-                href={PROFILE.callIqLive}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Call IQ
-              </a>
-              , and shipped a Gemini-powered interview SaaS on Render.
-            </p>
-            <p className="about-sub mt-6 max-w-2xl border-t border-ink/10 pt-5 text-[11px] font-black uppercase leading-relaxed tracking-wide text-ink/45 md:text-xs lg:max-w-none">
-              AI Full Stack Engineer · Agentic AI · Health Tech · Full-Stack SaaS
-            </p>
-          </div>
-
-          <figure className="about-portrait about-portrait--side relative hidden lg:block lg:sticky lg:top-28 lg:self-start">
-            <motion.div
-              className="about-portrait-frame aspect-[5/6] overflow-hidden border border-ink/12 bg-paper shadow-editorial"
-              whileHover={{ scale: 1.015 }}
-              transition={{ type: "spring", stiffness: 300, damping: 28 }}
-            >
+        <div className="grid gap-10 lg:grid-cols-[0.36fr_1fr] lg:gap-14">
+          <figure className="about-portrait m-0 w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px]">
+            <div className="about-portrait-frame aspect-[4/5] overflow-hidden rounded-[22px] border border-black/10 bg-[#f5f5f7]">
               <img
-                className="about-portrait-img h-full w-full object-cover"
-                src={PROFILE.heroImage}
-                alt="Sagar Kadam — AI Full Stack Engineer"
+                className="about-portrait-img h-full w-full object-cover object-[center_30%]"
+                src="/img/sagar-booth-aed.webp"
+                alt="Sagar Kadam at the Think Health booth with AED SmartX on screen"
+                loading="lazy"
+                decoding="async"
               />
-            </motion.div>
-            <div className="mt-5 flex flex-col gap-2">
-              <span className="about-badge w-fit rounded-full bg-ink px-4 py-2 text-[10px] font-black uppercase text-bone">
-                AI Full Stack Engineer
-              </span>
-              <span className="about-badge w-fit rounded-full bg-signal px-4 py-2 text-[10px] font-black uppercase text-ink">
-                @ Think Health · {PROFILE.location}
-              </span>
             </div>
           </figure>
-        </div>
-      </div>
 
-      <div className="about-education mx-auto mt-20 grid max-w-[1500px] gap-4 md:grid-cols-2">
-        {education.map((item) => (
-          <motion.article
-            key={item.school}
-            data-spotlight
-            className="about-edu-card group relative overflow-hidden border border-ink/12 bg-paper p-6 transition-colors duration-300 hover:border-signal/40 md:p-8"
-            whileHover={{ y: -3 }}
-            transition={{ type: "spring", stiffness: 400, damping: 28 }}
-          >
-            <div className="absolute right-0 top-0 h-24 w-24 translate-x-6 -translate-y-6 rounded-full bg-signal/10 transition-transform duration-500 group-hover:scale-150" />
-            <Spotlight tone="light" />
-            <p className="relative text-xs font-black uppercase text-muted">{item.period}</p>
-            <h3 className="about-edu-title relative mt-3 text-xl font-black leading-tight md:text-2xl">{item.degree}</h3>
-            <p className="relative mt-2 text-sm font-bold text-muted">{item.school}</p>
-            <p className="relative mt-4 text-sm font-black uppercase text-[#6f7d10]">{item.detail}</p>
-          </motion.article>
-        ))}
-      </div>
-
-      <div className="about-metrics mx-auto mt-4 grid max-w-[1500px] gap-px overflow-hidden border border-ink/12 bg-ink/12 sm:grid-cols-2 lg:grid-cols-4">
-        {metrics.map((metric) => (
-          <motion.div
-            key={metric.label}
-            className="metric-card group bg-bone p-6 transition-colors duration-300 hover:bg-paper md:p-7"
-            whileHover={{ scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-          >
-            <p className="flex items-center gap-3 text-[clamp(36px,4.5vw,64px)] font-black leading-none tabular-nums">
-              {metric.live && (
-                <span className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
-                  <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-signal" />
-                  <span className="relative inline-flex h-3 w-3 rounded-full bg-signal ring-2 ring-ink/10" />
-                </span>
-              )}
-              <span data-count={metric.count ? metric.value : undefined} data-decimals={metric.decimals}>
-                {metric.value}
-              </span>
+          <div className="min-w-0">
+            <p className="about-lead max-w-[34ch] text-[clamp(22px,2.2vw,34px)] font-semibold leading-[1.25] tracking-[-0.035em] text-bone/55">
+              I&apos;m Sagar, an AI full stack engineer in {PROFILE.location.split(",")[0]}. I lead products and I
+              build them myself. I built{" "}
+              <a className={link} href={PROFILE.thinkHealthLive} target="_blank" rel="noreferrer">thinkhealth.in</a>,{" "}
+              <a className={link} href={PROFILE.aedSmartxLive} target="_blank" rel="noreferrer">AED SmartX</a>,{" "}
+              <a className={link} href={PROFILE.aedInspectLive} target="_blank" rel="noreferrer">AED Inspect</a> and{" "}
+              <a className={link} href={PROFILE.gateSmartxLive} target="_blank" rel="noreferrer">GateSmartX</a> at Think
+              Health. Before that, agentic AI for{" "}
+              <a className={link} href={PROFILE.callIqLive} target="_blank" rel="noreferrer">Call IQ</a> at SageAlpha.ai,
+              a fintech AI startup.
             </p>
-            <p className="mt-3 text-sm font-black uppercase leading-tight">{metric.label}</p>
-            <p className="mt-1 text-xs font-bold uppercase text-muted">{metric.sub}</p>
-          </motion.div>
-        ))}
+
+            <dl className="about-facts mt-12 grid border-t border-black/12 sm:grid-cols-2 md:mt-16">
+              {facts.map((f) => (
+                <div key={f.v} className="about-edu-card border-b border-black/12 py-6 sm:odd:pr-8 sm:even:border-l sm:even:pl-8">
+                  <dt className="text-[12px] font-medium text-bone/40">{f.k}</dt>
+                  <dd className="m-0 mt-3 text-[clamp(18px,1.5vw,22px)] font-semibold tracking-[-0.035em] leading-tight">
+                    {f.href ? (
+                      <a className="transition-colors hover:text-bone/70" href={f.href} target="_blank" rel="noreferrer">
+                        {f.v}
+                      </a>
+                    ) : (
+                      f.v
+                    )}
+                  </dd>
+                  <dd className="m-0 mt-1.5 text-sm font-medium text-bone/50">{f.s}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1204,73 +1080,61 @@ function SkillLogo({ type }) {
   );
 }
 
+const jumpTo = (top) => {
+  if (lenis) lenis.scrollTo(top, { duration: 1.2 });
+  else window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+};
+const renderSkillLogo = (type) => <BrandCluster area={type} size={30} />;
+
 function Skills() {
+  // Motion: the pinned tunnel. Reduced motion: the original card grid, unchanged.
+  const [tunnel] = useState(() => !prefersReducedMotion());
   return (
-    <section id="skills" className="skills-section relative overflow-hidden bg-[#080807] px-4 py-24 text-bone md:px-10 md:py-36">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-signal/10 blur-[110px]" />
+    <section id="skills" className="skills-section relative overflow-clip bg-[#ffffff] px-4 py-24 text-bone md:px-10 md:py-36">
       <div className="relative mx-auto max-w-[1500px]">
         <div className="rule-draw mb-12 grid gap-8 pb-10 lg:grid-cols-[0.36fr_1fr] lg:items-start lg:gap-14">
-          <div className="lg:pt-2">
-            <p className="skills-label text-sm font-black uppercase text-bone/55">Skills</p>
-            <p className="skills-kicker mt-5 text-xs font-black uppercase tracking-[0.18em] text-signal">
-              AI · Web · Cloud · Backend
-            </p>
-          </div>
-          <div>
-            <h2 className="skills-title max-w-[20ch] text-[clamp(32px,4.6vw,72px)] font-black uppercase leading-[0.9]">
-              A practical stack for shipping AI products.
-            </h2>
-            <p className="skills-lead mt-7 max-w-3xl text-lg font-bold leading-relaxed text-bone/62 md:text-xl">
-              Agentic AI workflows, cloud and local LLMs, RAG pipelines, MERN delivery, and Next.js apps built for
-              technical SEO.
-            </p>
-          </div>
+          <p className="skills-label text-sm font-medium text-bone/55 lg:pt-3">Skills</p>
+          <h2 className="skills-title text-[clamp(32px,4.6vw,72px)] font-semibold tracking-[-0.035em] leading-[1.02]">
+            AI agents, LLMs &amp; RAG.
+            <span className="block text-bone/40">Shipped full stack.</span>
+          </h2>
         </div>
 
-        <div className="skills-marquee mb-8 overflow-hidden border-y border-white/15 py-3">
-          <div className="skills-ribbon flex w-max gap-3 text-[11px] font-black uppercase tracking-[0.18em] text-bone/70">
-            {[...skillHighlights, ...skillHighlights].map((skill, index) => (
-              <span key={`${skill}-${index}`} className="rounded-full border border-white/15 bg-white/[0.035] px-4 py-2">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-
+        {tunnel ? null : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {skillGroups.map(({ logo, label, title, focus, image, skills }, index) => (
             <motion.article
               key={label}
               data-spotlight
-              className="skill-card group relative min-h-[360px] overflow-hidden border border-white/14 bg-white/[0.035] p-6 backdrop-blur transition-colors duration-300 hover:border-signal/40 hover:bg-white/[0.06] md:p-7"
+              className="skill-card group relative min-h-[360px] overflow-hidden border border-black/14 bg-black/[0.035] p-6 transition-colors duration-300 hover:border-signal/40 hover:bg-black/[0.06] md:p-7"
               whileHover={{ y: -6 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
             >
-              <img className="skill-card-bg absolute inset-0 h-full w-full object-cover" src={image} alt="" loading="lazy" />
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(8,8,7,0.96)_0%,rgba(8,8,7,0.88)_44%,rgba(8,8,7,0.66)_100%)]" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(200,220,84,0.18),transparent_34%)]" />
+              <img className="skill-card-bg absolute inset-0 h-full w-full object-cover" src={image} alt="" loading="lazy" decoding="async" />
+              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.88)_44%,rgba(255,255,255,0.66)_100%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(29,29,31,0.09),transparent_34%)]" />
               <div className="absolute right-0 top-0 h-28 w-28 translate-x-10 -translate-y-10 rounded-full bg-signal/10 transition-transform duration-500 group-hover:scale-150" />
               <Spotlight />
               <div className="skill-part relative flex items-start justify-between gap-4">
                 <div className="skill-logo">
                   <SkillLogo type={logo} />
                 </div>
-                <span className="skill-num text-[clamp(42px,5vw,74px)] font-black leading-none text-white/10 transition-colors duration-500 group-hover:text-signal/30">
+                <span className="skill-num text-[clamp(42px,5vw,74px)] font-semibold tracking-[-0.035em] leading-none text-bone/10 transition-colors duration-500 group-hover:text-signal/30">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
 
               <div className="skill-part relative mt-10">
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-signal">{label}</p>
-                <h3 className="mt-3 text-[clamp(26px,2.8vw,40px)] font-black leading-[0.95]">{title}</h3>
-                <p className="mt-4 text-sm font-black uppercase text-bone/45">{focus}</p>
+                <p className="text-xs font-medium text-signal">{label}</p>
+                <h3 className="mt-3 text-[clamp(26px,2.8vw,40px)] font-semibold tracking-[-0.035em] leading-[1.02]">{title}</h3>
+                <p className="mt-4 text-sm font-medium text-bone/45">{focus}</p>
               </div>
 
               <div className="skill-part relative mt-8 flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-white/15 bg-black/15 px-3 py-1.5 text-[11px] font-black uppercase text-bone/72 transition-colors duration-300 group-hover:border-signal/30 group-hover:text-bone"
+                    className="rounded-full border border-black/15 bg-white/15 px-3 py-1.5 text-[12px] font-medium text-bone/72 transition-colors duration-300 group-hover:border-signal/30 group-hover:text-bone"
                   >
                     {skill}
                   </span>
@@ -1279,226 +1143,117 @@ function Skills() {
             </motion.article>
           ))}
         </div>
+        )}
       </div>
+      {tunnel && (
+        <div className="-mx-4 md:-mx-10">
+          <SkillsTunnel groups={skillGroups} renderLogo={renderSkillLogo} onJump={jumpTo} />
+        </div>
+      )}
     </section>
   );
 }
 
 function Experience() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const listRef = useRef(null);
-  const active = experience[activeIndex];
-
-  // The role crossing the middle of the viewport becomes active, so the
-  // preview follows the scroll as well as the pointer.
-  useEffect(() => {
-    const rows = listRef.current?.querySelectorAll(".experience-row");
-    if (!rows?.length) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveIndex(Number(entry.target.dataset.index));
-        });
-      },
-      { rootMargin: "-50% 0px -50% 0px" },
-    );
-    rows.forEach((row) => observer.observe(row));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="experience" className="experience-section relative overflow-clip bg-[#080807] px-4 py-24 text-bone md:px-10 md:py-36">
-      <div className="rule-draw relative mb-12 grid gap-8 pb-10 md:mb-14 lg:grid-cols-[0.36fr_1fr] lg:items-start lg:gap-14">
-        <div className="lg:pt-2">
-          <p className="experience-label text-sm font-black uppercase text-bone/55">Experience</p>
-          <p className="experience-kicker mt-5 text-xs font-black uppercase tracking-[0.18em] text-signal">
-            Health Tech · Agentic AI · MERN · Open Source
-          </p>
-        </div>
-        <h2 className="experience-title max-w-[22ch] text-[clamp(32px,4.6vw,72px)] font-black uppercase leading-[0.9]">
-          Health-Tech AI, Agentic Workflows, Full-Stack Delivery, and Open Source.
+    <section id="experience" className="experience-section relative bg-[#ffffff] px-4 py-24 text-bone md:px-10 md:py-36">
+      <div className="rule-draw relative mb-4 grid gap-8 pb-10 md:mb-6 lg:grid-cols-[0.36fr_1fr] lg:items-start lg:gap-14">
+        <p className="experience-label text-sm font-medium text-bone/55 lg:pt-3">Experience</p>
+        <h2 className="experience-title text-[clamp(32px,4.6vw,72px)] font-semibold tracking-[-0.035em] leading-[1.02]">
+          Health &amp; fintech AI.
+          <span className="block text-bone/40">Four roles. Shipped.</span>
         </h2>
       </div>
-      <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,34vw)]">
-        <div
-          className="experience-timeline pointer-events-none absolute -left-5 bottom-0 top-0 hidden w-px origin-top bg-gradient-to-b from-signal via-white/25 to-transparent md:block"
-          aria-hidden="true"
-        />
-        <div ref={listRef} className="experience-list grid gap-4">
-          {experience.map((role, index) => {
-            const Icon = role.icon;
-            const isActive = index === activeIndex;
-            return (
-              <motion.article
-                key={role.company}
-                data-index={index}
-                data-spotlight
-                className={`experience-row group relative cursor-pointer overflow-hidden border backdrop-blur-sm transition-colors duration-500 ${
-                  isActive
-                    ? "border-signal/50 bg-white/[0.07]"
-                    : "border-white/12 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.04]"
-                }`}
-                onMouseEnter={() => setActiveIndex(index)}
-                onFocus={() => setActiveIndex(index)}
-                tabIndex={0}
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 420, damping: 28 }}
-              >
-                <img
-                  className={`experience-bg absolute inset-0 h-full w-full object-cover transition-all duration-700 ${
-                    isActive ? "scale-105 opacity-25" : "scale-110 opacity-0 group-hover:opacity-15"
-                  }`}
-                  style={role.imagePosition ? { objectPosition: role.imagePosition } : undefined}
-                  src={role.image}
-                  alt=""
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#080807] via-[#080807]/92 to-[#080807]/60" aria-hidden="true" />
-                <Spotlight />
 
-                <div className="experience-part relative grid gap-6 p-6 md:grid-cols-[92px_1fr] md:p-8">
-                  <div className="flex items-start justify-between md:flex-col md:justify-start md:gap-4">
-                    <span
-                      className={`experience-index text-[clamp(40px,4.2vw,60px)] font-black leading-none transition-colors duration-300 ${
-                        isActive ? "text-signal" : "text-bone/25 group-hover:text-bone/50"
-                      }`}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 ${
-                        isActive ? "border-signal/60 bg-signal/15 text-signal" : "border-white/15 text-bone/50"
-                      }`}
-                    >
-                      <Icon size={20} strokeWidth={2.4} />
-                    </span>
+      <div className="experience-list grid gap-6 md:gap-0">
+        {experience.map((role, index) => (
+          <article
+            key={role.company}
+            className="exp-card relative md:sticky md:h-[min(640px,calc(100svh-140px))] md:pb-8"
+            style={{ top: `${104 + index * 22}px`, zIndex: index + 1 }}
+          >
+            <div className="exp-card-inner relative h-full origin-top overflow-hidden rounded-[32px] border border-black/[0.06] bg-[#f5f5f7] will-change-transform">
+              <div className="grid h-full gap-10 p-7 md:grid-cols-[1.05fr_0.95fr] md:p-12 lg:gap-14 lg:p-14">
+                <div className="flex min-w-0 flex-col">
+                  <div className="exp-part flex flex-wrap items-center gap-2.5 text-sm font-medium text-bone/55">
+                    <span className="tabular-nums text-bone">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="h-px w-6 bg-black/20" aria-hidden="true" />
+                    <span>{role.period}</span>
+                    {role.current && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-bone px-2.5 py-1 text-[12px] text-ink">
+                        <span className="exp-live h-1.5 w-1.5 rounded-full bg-[#34c759]" aria-hidden="true" />
+                        Current
+                      </span>
+                    )}
+                    {role.industry && (
+                      <span className="rounded-full border border-black/15 px-2.5 py-1 text-[12px] text-bone/70">{role.industry}</span>
+                    )}
                   </div>
 
-                  <div className="min-w-0">
-                    <div className="experience-part flex flex-wrap items-baseline justify-between gap-3">
-                      <h3 className="text-[clamp(24px,3vw,42px)] font-black leading-[0.95]">
-                        {role.site ? (
-                          <a
-                            className="relative z-10 inline-flex items-start gap-1.5 transition-colors duration-300 hover:text-signal"
-                            href={role.site}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {role.company}
-                            <ArrowUpRight className="mt-[0.1em] h-[0.5em] w-[0.5em] opacity-50" strokeWidth={3} />
-                          </a>
-                        ) : (
-                          role.company
-                        )}
-                      </h3>
-                      <span className="flex items-center gap-2 text-xs font-black uppercase text-bone/50">
-                        {role.current && (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-signal/50 px-2 py-0.5 text-[10px] text-signal">
-                            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                              <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-signal" />
-                              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
-                            </span>
-                            Current
-                          </span>
-                        )}
-                        {role.period}
-                      </span>
-                    </div>
-                    <p className="experience-part mt-2 text-sm font-black uppercase text-bone/75 md:text-base">{role.role}</p>
-                    <p className="experience-part mt-2 text-xs font-black uppercase text-signal">{role.highlight}</p>
-                    <p className="experience-part mt-5 max-w-3xl text-base font-bold leading-tight text-bone/62 transition-all duration-500 md:text-lg">
-                      {role.body}
-                    </p>
-                    <div className="experience-part mt-5 flex flex-wrap gap-2">
-                      {role.stack.map((tool) => (
-                        <span
-                          key={tool}
-                          className={`rounded-full border px-3 py-1 text-[10px] font-black uppercase transition-colors duration-300 md:text-xs ${
-                            isActive ? "border-signal/35 text-signal" : "border-white/15 text-bone/55"
-                          }`}
-                        >
+                  <h3 className="exp-part mt-8 text-[clamp(32px,3.6vw,56px)] font-semibold leading-[1] tracking-[-0.035em]">
+                    {role.site ? (
+                      <a className="inline-flex items-start gap-1.5 transition-colors duration-300 hover:text-bone/60" href={role.site} target="_blank" rel="noreferrer">
+                        {role.company}
+                        <ArrowUpRight className="mt-[0.1em] h-[0.42em] w-[0.42em] opacity-40" strokeWidth={2.5} />
+                      </a>
+                    ) : (
+                      role.company
+                    )}
+                  </h3>
+                  <p className="exp-part mt-3 text-lg font-medium text-bone/80">{role.role}</p>
+                  <p className="exp-part mt-5 max-w-[56ch] text-[16px] leading-[1.65] text-bone/60">{role.body}</p>
+
+                  <div className="exp-part mt-auto flex flex-wrap items-center gap-2 pt-8">
+                    {role.links?.map((link) => (
+                      <a
+                        key={link.href}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-bone px-3.5 py-1.5 text-[12px] font-medium text-ink transition-opacity duration-300 hover:opacity-80"
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {link.label} <SwapIcon icon={ArrowUpRight} size={13} />
+                      </a>
+                    ))}
+                    {!role.links &&
+                      role.stack.map((tool) => (
+                        <span key={tool} className="rounded-full border border-black/12 px-3 py-1 text-[12px] font-medium text-bone/60">
                           {tool}
                         </span>
                       ))}
-                      {role.links?.map((link) => (
-                        <a
-                          key={link.href}
-                          className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-signal bg-signal px-3 py-1 text-[10px] font-black uppercase text-ink transition-colors duration-300 hover:border-bone hover:bg-bone md:text-xs"
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {link.label} <SwapIcon icon={ArrowUpRight} size={13} />
-                        </a>
-                      ))}
-                    </div>
                   </div>
                 </div>
 
-                <motion.div
-                  className="experience-progress absolute bottom-0 left-0 h-[3px] bg-signal"
-                  initial={false}
-                  animate={{ width: isActive ? "100%" : "0%" }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </motion.article>
-            );
-          })}
-        </div>
-
-        <aside className="experience-preview relative hidden lg:block">
-          <div className="sticky top-24 h-[min(600px,calc(100svh-8rem))] overflow-hidden border border-white/15 bg-[#0c0c0b]">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={active.company}
-                className="absolute inset-0"
-                initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-                animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                exit={{ scale: 1.06, transition: { duration: 0.9 } }}
-                transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-              >
-                <motion.div
-                  className="h-full w-full"
-                  initial={{ scale: 1.22 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <img
-                    className="experience-preview-img h-full w-full object-cover"
-                    style={active.imagePosition ? { objectPosition: active.imagePosition } : undefined}
-                    src={active.image}
-                    alt=""
-                  />
-                </motion.div>
-              </motion.div>
-            </AnimatePresence>
-            <div className="experience-preview-shade pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active.company}
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-7"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <p className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.16em] tabular-nums">
-                  <span>
-                    <span className="text-signal">{String(activeIndex + 1).padStart(2, "0")}</span>
-                    <span className="text-bone/45"> / {String(experience.length).padStart(2, "0")}</span>
-                  </span>
-                  <span className="h-px w-8 bg-white/25" aria-hidden="true" />
-                  {active.current && <span className="rounded-full bg-signal px-2.5 py-1 text-ink">Current role</span>}
-                </p>
-                <p className="mt-5 text-xs font-black uppercase tracking-[0.12em] text-signal">{active.highlight}</p>
-                <h3 className="mt-3 text-[clamp(28px,2.6vw,40px)] font-black leading-[0.95]">{active.company}</h3>
-                <p className="mt-3 text-base font-bold leading-snug text-bone/75">{active.role}</p>
-                <p className="mt-4 text-[11px] font-black uppercase tracking-[0.14em] text-bone/45">
-                  {active.period}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </aside>
+                <div className="exp-visual relative hidden min-h-0 overflow-hidden rounded-[22px] md:block">
+                  {role.visual ? (
+                    <img
+                      className="exp-visual-img absolute inset-0 h-full w-full scale-[1.12] object-cover object-left-top"
+                      style={role.visualPosition ? { objectPosition: role.visualPosition } : undefined}
+                      src={role.visual}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col bg-white p-8 lg:p-10">
+                      <p className="text-sm font-medium text-bone/45">{role.highlight}</p>
+                      <div className="flex flex-1 items-center justify-center pb-6 pt-4">
+                        {role.mock === "react" ? <ReactMock /> : <OpenSourceMock />}
+                      </div>
+                    </div>
+                  )}
+                  {role.visual && (
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-16">
+                      <p className="text-[13px] font-medium leading-snug text-white/90">{role.caption || role.highlight}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="exp-card-shade pointer-events-none absolute inset-0 rounded-[32px] bg-[#1d1d1f] opacity-0" aria-hidden="true" />
+            </div>
+          </article>
+        ))}
+        <div className="hidden h-[22vh] md:block" aria-hidden="true" />
       </div>
     </section>
   );
@@ -1506,62 +1261,55 @@ function Experience() {
 
 function Stack() {
   return (
-    <section id="stack" className="stack-section bg-[#080807] px-4 py-24 text-bone md:px-10 md:py-36">
-      <div className="rule-draw mb-12 grid gap-8 pb-10 md:mb-14 lg:grid-cols-[0.36fr_1fr] lg:items-start lg:gap-14">
-        <div className="lg:pt-2">
-          <p className="stack-label text-sm font-black uppercase text-bone/55">What I bring</p>
-          <p className="stack-kicker mt-5 text-xs font-black uppercase tracking-[0.18em] text-signal">
-            Four pillars · one delivery path
-          </p>
-        </div>
-        <div>
-          <h2 className="stack-title max-w-[23ch] text-[clamp(32px,4.6vw,72px)] font-black uppercase leading-[0.9]">
-            Bridging complex AI workflows and robust, user-centric applications.
-          </h2>
-          <p className="stack-lead mt-7 max-w-3xl text-lg font-bold leading-relaxed text-bone/62 md:text-xl">
-            Agentic workflows, RAG on cloud and local LLMs, full-stack MERN SaaS with Gemini, and Next.js apps
-            engineered for search.
-          </p>
-        </div>
+    <section id="stack" className="stack-section bg-[#ffffff] px-4 py-24 text-bone md:px-10 md:py-36">
+      <div className="rule-draw mb-4 grid gap-8 pb-10 md:mb-6 lg:grid-cols-[0.36fr_1fr] lg:items-start lg:gap-14">
+        <p className="stack-label text-sm font-medium text-bone/55 lg:pt-3">What I bring</p>
+        <h2 className="stack-title text-[clamp(32px,4.6vw,72px)] font-semibold tracking-[-0.035em] leading-[1.02]">
+          From product decision
+          <span className="block text-bone/40">to production app.</span>
+        </h2>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stackPillars.map(({ logo, title, body, tools }, index) => (
+      <div className="stack-ledger">
+        {stackPillars.map(({ logo, icons, title, body, tools }, index) => (
           <article
             key={title}
-            data-spotlight
-            className="stack-card group relative flex min-h-[360px] flex-col border border-white/15 bg-white/[0.035] p-6 backdrop-blur md:p-7"
+            className="stack-card group relative grid gap-x-10 gap-y-5 border-t border-black/12 py-9 md:py-11 lg:grid-cols-[0.36fr_1fr_0.62fr] lg:gap-x-14"
           >
-            <Spotlight />
-            <div className="stack-part relative flex items-start justify-between gap-4">
-              <div className="stack-logo">
-                <SkillLogo type={logo} />
-              </div>
-              <span className="stack-num text-[clamp(34px,4vw,54px)] font-black leading-none text-white/10 transition-colors duration-500 group-hover:text-signal/30">
+            <div className="stack-part flex items-center gap-4 lg:items-start">
+              <span className="stack-num text-[22px] leading-none text-bone/45 tabular-nums">
                 {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="stack-logo">
+                {icons ? (
+                  <span className="brand-cluster brand-cluster--row" aria-hidden="true">
+                    {icons.map((Icon, i) => (
+                      <Icon key={i} size={18} strokeWidth={1.9} />
+                    ))}
+                  </span>
+                ) : (
+                  <BrandCluster area={logo} size={18} className="brand-cluster--row" />
+                )}
               </span>
             </div>
 
-            <h3 className="stack-part relative mt-8 text-[clamp(21px,2.1vw,27px)] font-black uppercase leading-[0.95]">
-              {title}
-            </h3>
-
-            <p className="stack-part relative mt-4 flex-1 text-[15px] font-bold leading-relaxed text-bone/60">
-              {body}
-            </p>
-
-            <div className="stack-part relative mt-7 flex flex-wrap gap-2 border-t border-white/12 pt-5">
-              {tools.map((tool) => (
-                <span
-                  key={tool}
-                  className="rounded-full border border-white/15 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] text-bone/65 transition-colors duration-300 group-hover:border-signal/30 group-hover:text-bone/90"
-                >
-                  {tool}
-                </span>
-              ))}
+            <div className="grid gap-5 md:grid-cols-[1fr_1fr] md:gap-10">
+              <h3 className="stack-part stack-card-title text-[clamp(28px,3.1vw,46px)] font-semibold leading-[1] tracking-[-0.035em]">
+                {title}
+              </h3>
+              <p className="stack-part max-w-[44ch] text-[16px] leading-[1.6] text-bone/60 md:pt-1.5">{body}</p>
             </div>
+
+            <ul className="stack-part flex flex-wrap content-start gap-x-5 gap-y-1.5 text-[14px] text-bone/50 lg:justify-end lg:pt-2 lg:text-right">
+              {tools.map((tool) => (
+                <li key={tool} className="transition-colors duration-300 group-hover:text-bone/85">
+                  {tool}
+                </li>
+              ))}
+            </ul>
           </article>
         ))}
+        <div className="border-t border-black/12" aria-hidden="true" />
       </div>
     </section>
   );
@@ -1569,22 +1317,13 @@ function Stack() {
 
 function Services() {
   return (
-    <section className="service-section bg-paper px-4 py-24 text-ink md:px-10 md:py-36">
-      <div className="service-head rule-draw rule-draw--ink mb-12 pb-8 md:mb-16 md:pb-10">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <div>
-            <p className="service-head-label mb-5 text-sm font-black uppercase text-muted">
-              What I do
-            </p>
-            <h2 className="service-title text-[clamp(44px,8vw,132px)] font-black uppercase leading-[0.82]">
-              Capabilities
-            </h2>
-          </div>
-          <p className="service-head-lead max-w-md text-base font-bold leading-relaxed text-muted md:text-lg">
-            How I build agentic AI features, full-stack SaaS, and GenAI orchestration — each one
-            backed by something already running in production.
-          </p>
-        </div>
+    <section className="service-section bg-paper px-4 py-24 text-bone md:px-10 md:py-36">
+      <div className="service-head rule-draw mb-12 grid gap-8 pb-10 md:mb-16 lg:grid-cols-[0.36fr_1fr] lg:items-start lg:gap-14">
+        <p className="service-head-label text-sm font-medium text-bone/55 lg:pt-3">What I do</p>
+        <h2 className="service-title text-[clamp(32px,4.6vw,72px)] font-semibold tracking-[-0.035em] leading-[1.02]">
+          Three things I do well.
+          <span className="block text-bone/40">Each one already live.</span>
+        </h2>
       </div>
 
       <div className="grid gap-4 md:gap-5">
@@ -1594,7 +1333,7 @@ function Services() {
           return (
             <article
               key={service.title}
-              className="service-card group relative grid overflow-hidden border border-ink/15 bg-bone transition-colors duration-500 hover:border-signal/60 md:grid-cols-2"
+              className="service-card group relative grid overflow-hidden border border-bone/15 bg-ink transition-colors duration-500 hover:border-signal/60 md:grid-cols-2"
             >
               <div
                 className={`flex flex-col justify-center gap-9 p-6 md:p-10 lg:p-12 ${
@@ -1603,20 +1342,20 @@ function Services() {
               >
                 <div>
                   <div className="service-part flex items-center gap-4">
-                    <span className="service-index text-[clamp(30px,3.6vw,52px)] font-black leading-none text-signal">
+                    <span className="service-index text-[clamp(30px,3.6vw,52px)] font-semibold tracking-[-0.035em] leading-none text-signal">
                       {service.index}
                     </span>
-                    <span className="service-rule h-px flex-1 origin-left bg-ink/15" aria-hidden="true" />
-                    <span className="text-[10px] font-black uppercase tracking-[0.14em] text-muted md:text-xs">
+                    <span className="service-rule h-px flex-1 origin-left bg-bone/15" aria-hidden="true" />
+                    <span className="text-[12px] font-medium text-muted md:text-xs">
                       {service.kicker}
                     </span>
                   </div>
 
-                  <h3 className="service-part mt-8 max-w-[15ch] text-[clamp(27px,3.4vw,46px)] font-black leading-[0.98] tracking-tight">
+                  <h3 className="service-part mt-8 max-w-[15ch] text-[clamp(27px,3.4vw,46px)] font-semibold leading-[1.02] tracking-[-0.035em]">
                     {service.title}
                   </h3>
 
-                  <p className="service-part mt-5 max-w-lg text-base font-bold leading-relaxed text-muted md:text-lg">
+                  <p className="service-part mt-5 max-w-lg text-base font-normal leading-relaxed text-muted md:text-lg">
                     {service.body}
                   </p>
                 </div>
@@ -1626,17 +1365,17 @@ function Services() {
                     {service.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-full border border-ink/20 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] text-ink/70 transition-colors duration-300 group-hover:border-ink/45 group-hover:text-ink"
+                        className="rounded-full border border-bone/20 px-3 py-1.5 text-[12px] font-medium text-bone/70 transition-colors duration-300 group-hover:border-bone/45 group-hover:text-bone"
                       >
                         {tool}
                       </span>
                     ))}
                   </div>
-                  <p className="mt-6 flex items-center gap-2.5 border-t border-ink/12 pt-5 text-[11px] font-black uppercase tracking-[0.12em] text-ink/55">
+                  <p className="mt-6 flex items-center gap-2.5 border-t border-bone/12 pt-5 text-[12px] font-medium text-bone/55">
                     <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
                     {service.proofHref ? (
                       <a
-                        className="inline-flex items-center gap-1 text-ink underline decoration-ink/25 decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
+                        className="inline-flex items-center gap-1 text-bone underline decoration-bone/25 decoration-2 underline-offset-4 transition-colors hover:decoration-bone"
                         href={service.proofHref}
                         target="_blank"
                         rel="noreferrer"
@@ -1658,6 +1397,7 @@ function Services() {
                 <img
                   className="service-image absolute inset-x-0 top-[-20%] h-[140%] w-full scale-110 object-cover"
                   src={service.image}
+                  style={service.imagePosition ? { objectPosition: service.imagePosition } : undefined}
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -1677,20 +1417,20 @@ function Work() {
       <div className="work-pin flex min-h-screen flex-col justify-center px-4 py-20 md:px-10 md:py-24 lg:py-[72px]">
         <div className="mb-8 grid gap-6 md:mb-10 lg:grid-cols-[0.36fr_1fr] lg:items-end lg:gap-14">
           <div className="work-meta">
-            <p className="work-meta-item text-sm font-black uppercase text-bone/60">Featured Work</p>
-            <p className="work-meta-item mt-5 text-xs font-black uppercase tracking-[0.18em] text-signal">
-              {String(projects.length).padStart(2, "0")} projects · live &amp; open source
-              <span className="lg:hidden"> · swipe →</span>
+            <p className="work-meta-item text-sm font-medium text-bone/60">Featured Work</p>
+            <p className="work-meta-item mt-5 text-xs font-medium text-bone/45 lg:hidden">
+              Swipe →
             </p>
             <div className="work-meta-item mt-6 hidden max-w-[260px] items-center gap-3 lg:flex">
-              <span className="work-progress-track relative h-[2px] flex-1 overflow-hidden bg-white/15">
+              <span className="work-progress-track relative h-[2px] flex-1 overflow-hidden bg-black/15">
                 <span className="work-progress absolute inset-0 origin-left scale-x-0 bg-signal" />
               </span>
-              <span className="text-[10px] font-black uppercase tracking-[0.14em] text-bone/45">Scroll</span>
+              <span className="text-[12px] font-medium text-bone/45">Scroll</span>
             </div>
           </div>
-          <h2 className="work-headline max-w-[20ch] text-[clamp(32px,4.6vw,72px)] font-black leading-[0.92]">
-            Live products, verifiable code, and real-world impact.
+          <h2 className="work-headline text-[clamp(32px,4.6vw,72px)] font-semibold tracking-[-0.035em] leading-[1.02]">
+            Live products.
+            <span className="block text-bone/40">Code you can check.</span>
           </h2>
         </div>
         <div className="work-track flex gap-5 pb-2 will-change-transform">
@@ -1701,20 +1441,20 @@ function Work() {
               <article
                 key={project.title}
                 data-spotlight
-                className={`project-card group relative isolate grid h-[clamp(420px,58vh,640px)] w-[84vw] shrink-0 content-end overflow-hidden rounded-[2px] border border-white/10 bg-[#0d0d0c] p-5 sm:w-[72vw] md:w-[42vw] md:p-7 xl:w-[36vw] ${
+                className={`project-card group relative isolate grid h-[clamp(420px,58vh,640px)] w-[84vw] shrink-0 content-end overflow-hidden rounded-[2px] border border-black/10 bg-[#f5f5f7] p-5 sm:w-[72vw] md:w-[42vw] md:p-7 xl:w-[36vw] ${
                   project.screen ? "project-card--screen" : ""
                 }`}
               >
                 {project.screen ? (
                   // Product screenshots are light UIs: show them crisp in a browser frame
                   // rather than dimming them into a backdrop.
-                  <div className="project-frame absolute inset-x-5 bottom-0 top-5 -z-20 overflow-hidden rounded-t-[10px] border border-b-0 border-white/12 bg-[#161614] md:inset-x-7 md:top-7">
-                    <div className="flex h-8 items-center gap-1.5 border-b border-white/10 px-3" aria-hidden="true">
-                      <span className="h-2 w-2 rounded-full bg-white/20" />
-                      <span className="h-2 w-2 rounded-full bg-white/20" />
-                      <span className="h-2 w-2 rounded-full bg-white/20" />
-                      <span className="ml-3 truncate text-[10px] font-bold tracking-[0.04em] text-bone/45">
-                        {hostOf(project.live)}
+                  <div className="project-frame absolute inset-x-5 bottom-0 top-5 -z-20 overflow-hidden rounded-t-[10px] border border-b-0 border-black/12 bg-[#f5f5f7] md:inset-x-7 md:top-7">
+                    <div className="flex h-8 items-center gap-1.5 border-b border-black/10 px-3" aria-hidden="true">
+                      <span className="h-2 w-2 rounded-full bg-black/20" />
+                      <span className="h-2 w-2 rounded-full bg-black/20" />
+                      <span className="h-2 w-2 rounded-full bg-black/20" />
+                      <span className="ml-3 truncate text-[12px] font-medium text-bone/45">
+                        {project.domain || (project.live ? hostOf(project.live) : "Preview")}
                       </span>
                     </div>
                     <div className="h-[calc(100%-2rem)] overflow-hidden">
@@ -1748,7 +1488,7 @@ function Work() {
                   data-cursor-label="View"
                 />
                 <div className="project-body">
-                  <div className="mb-5 flex items-center justify-between border-b border-white/20 pb-4 text-xs font-black uppercase md:text-sm">
+                  <div className="mb-5 flex items-center justify-between border-b border-black/20 pb-4 text-xs font-medium md:text-sm">
                     <span className="text-signal">{String(position + 1).padStart(2, "0")}</span>
                     <span className="flex items-center gap-2">
                       {project.live && (
@@ -1760,12 +1500,12 @@ function Work() {
                       {project.type}
                     </span>
                   </div>
-                  <h3 className="text-[clamp(28px,3vw,48px)] font-black leading-[0.92]">{project.title}</h3>
-                  <p className="mt-4 max-w-xl text-[15px] font-bold leading-snug text-white/80 md:text-base">
+                  <h3 className="text-[clamp(28px,3vw,48px)] font-semibold tracking-[-0.035em] leading-[1.02]">{project.title}</h3>
+                  <p className="mt-4 max-w-xl text-[15px] font-normal leading-snug text-bone/80 md:text-base">
                     {project.impact}
                   </p>
                   <div className="relative z-20 mt-5 flex flex-wrap items-center gap-2.5">
-                    <span className="mr-1 text-[11px] font-black uppercase tracking-[0.06em] text-white/60">
+                    <span className="mr-1 text-[12px] font-medium text-bone/60">
                       {project.stack}
                     </span>
                     {project.live && (
@@ -1780,7 +1520,7 @@ function Work() {
                     )}
                     {!project.live && !project.repo && (
                       <a className="project-btn" href={project.href}>
-                        See role <SwapIcon icon={ArrowUpRight} size={14} />
+                        {project.cta || "See role"} <SwapIcon icon={ArrowUpRight} size={14} />
                       </a>
                     )}
                   </div>
@@ -1788,42 +1528,6 @@ function Work() {
               </article>
             );
           })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Principles() {
-  return (
-    <section className="principles-section bg-paper px-4 py-24 text-ink md:px-10 md:py-32">
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="principles-label mb-5 text-sm font-black uppercase text-muted">Principles</p>
-          <h2 className="principles-title max-w-[11ch] text-[clamp(40px,5.6vw,92px)] font-black uppercase leading-[0.86]">
-            How I work on a team.
-          </h2>
-          <p className="principles-lead mt-6 max-w-sm text-base font-bold leading-relaxed text-muted md:text-lg">
-            Four rules I hold myself to on every project, from first commit to production.
-          </p>
-        </div>
-        <div className="border-t border-ink/20">
-          {principles.map((principle, index) => (
-            <div
-              key={principle}
-              className="principle-row group relative grid gap-3 py-7 md:grid-cols-[72px_1fr] md:gap-4 md:py-9"
-            >
-              <span className="principle-line absolute bottom-0 left-0 h-px w-full origin-left bg-ink/20" aria-hidden="true" />
-              <span className="principle-num text-sm font-black uppercase text-muted transition-colors duration-300 group-hover:text-ink">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p className="principle-text text-[clamp(20px,2.2vw,34px)] font-black leading-[1.12] tracking-tight">
-                <span className="inline-block transition-transform duration-500 ease-out group-hover:translate-x-2">
-                  {principle}
-                </span>
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
@@ -1844,35 +1548,31 @@ function Closing() {
   };
 
   return (
-    <section id="contact" className="closing-stage relative overflow-hidden bg-bone px-4 py-24 text-ink md:px-10 md:py-36">
+    <section id="contact" className="closing-stage relative overflow-hidden bg-paper px-4 py-24 text-bone md:px-10 md:py-36">
       <div className="relative grid gap-12 lg:grid-cols-[1fr_0.72fr] lg:gap-16">
         <div>
-          <p className="closing-label mb-6 flex items-center gap-2.5 text-sm font-black uppercase text-muted">
+          <p className="closing-label mb-6 flex items-center gap-2.5 text-sm font-medium text-muted">
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-ink" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-ink" />
+              <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-bone" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-bone" />
             </span>
             Open to conversations
           </p>
-          <h2 className="closing-title max-w-5xl text-[clamp(48px,7.4vw,124px)] font-black uppercase leading-[0.84]">
-            Let&apos;s build something impactful.
+          <h2 className="closing-title max-w-5xl text-[clamp(48px,7.4vw,124px)] font-semibold tracking-[-0.035em] leading-[1.02]">
+            Let&apos;s build something together.
           </h2>
         </div>
 
         <div className="closing-side grid content-end gap-8">
-          <p className="closing-part text-[clamp(22px,2.4vw,36px)] font-black leading-tight">
-            Building health-tech AI at Think Health.
-          </p>
-          <p className="closing-part max-w-xl text-base font-bold leading-relaxed text-muted md:text-lg">
-            AI Full Stack Engineer in Pune, India. Always happy to talk about AI products, full-stack builds, and
-            interesting collaborations.
+          <p className="closing-part max-w-xl text-base font-normal leading-relaxed text-muted md:text-lg">
+            I&apos;m in Pune, India. Happy to talk about a role, a product idea or anything you&apos;re building with AI.
           </p>
 
           <div className="closing-part">
-            <p className="text-[11px] font-black uppercase tracking-[0.14em] text-muted">Email</p>
+            <p className="text-[12px] font-medium text-muted">Email</p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <a
-                className="text-[clamp(18px,1.9vw,26px)] font-black underline decoration-ink/25 decoration-2 underline-offset-[6px] transition-colors duration-300 hover:decoration-ink"
+                className="text-[clamp(18px,1.9vw,26px)] font-semibold tracking-[-0.035em] underline decoration-bone/25 decoration-2 underline-offset-[6px] transition-colors duration-300 hover:decoration-bone"
                 href={`mailto:${PROFILE.email}`}
               >
                 {PROFILE.email}
@@ -1880,7 +1580,7 @@ function Closing() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-ink/25 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.1em] transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-bone"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-bone/25 px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-ink"
               >
                 {copied ? <Check size={13} strokeWidth={3} /> : <Copy size={13} strokeWidth={3} />}
                 {copied ? "Copied" : "Copy"}
@@ -1894,7 +1594,7 @@ function Closing() {
           <div className="closing-part flex flex-wrap gap-3">
             <a
               data-magnetic
-              className="btn-fill btn-fill--signal inline-flex w-fit items-center gap-3 rounded-full border border-ink bg-ink px-6 py-4 text-sm font-black uppercase text-bone"
+              className="btn-fill btn-fill--signal inline-flex w-fit items-center gap-3 rounded-full border border-bone bg-bone px-6 py-4 text-sm font-medium text-ink"
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
@@ -1903,14 +1603,14 @@ function Closing() {
             </a>
             <a
               data-magnetic
-              className="btn-fill btn-fill--ink inline-flex w-fit items-center gap-3 rounded-full border border-ink/25 px-6 py-4 text-sm font-black uppercase text-ink"
+              className="btn-fill btn-fill--bone inline-flex w-fit items-center gap-3 rounded-full border border-bone/25 px-6 py-4 text-sm font-medium text-bone"
               href={`mailto:${PROFILE.email}`}
             >
               Email me <SwapIcon icon={Mail} size={18} axis="vertical" />
             </a>
             <a
               data-magnetic
-              className="btn-fill btn-fill--ink inline-flex w-fit items-center gap-3 rounded-full border border-ink/25 px-6 py-4 text-sm font-black uppercase text-ink"
+              className="btn-fill btn-fill--bone inline-flex w-fit items-center gap-3 rounded-full border border-bone/25 px-6 py-4 text-sm font-medium text-bone"
               href={PROFILE.mockInterviewLive}
               target="_blank"
               rel="noreferrer"
@@ -1933,23 +1633,23 @@ function Footer() {
   }, []);
 
   return (
-    <footer id="site-footer" className="bg-[#080807] px-4 pb-8 pt-12 text-bone md:px-10">
-      <div className="grid gap-10 border-t border-white/15 pt-10 lg:grid-cols-[1fr_auto] lg:items-end">
+    <footer id="site-footer" className="bg-[#ffffff] px-4 pb-8 pt-12 text-bone md:px-10">
+      <div className="grid gap-10 border-t border-black/15 pt-10 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="min-w-0">
           <a
-            className="footer-name block text-[clamp(44px,9vw,150px)] font-black uppercase leading-[0.84] tracking-[-0.04em] transition-colors duration-300 hover:text-signal"
+            className="footer-name block text-[clamp(44px,9vw,150px)] font-semibold leading-[1.02] tracking-[-0.035em] transition-colors duration-300 hover:text-signal"
             href={`mailto:${PROFILE.email}`}
           >
             Sagar Kadam
           </a>
-          <p className="mt-5 max-w-lg text-sm font-bold leading-relaxed text-bone/55">
+          <p className="mt-5 max-w-lg text-sm font-medium leading-relaxed text-bone/55">
             AI Full Stack Engineer at Think Health Care &amp; Safety · Previously SageAlpha · B.E. Computer
             Engineering (8.80 CGPA), 2026.
           </p>
         </div>
 
         <div className="grid gap-6">
-          <div className="flex flex-wrap gap-5 text-sm font-black uppercase">
+          <div className="flex flex-wrap gap-5 text-sm font-medium">
             {[
               ["LinkedIn", PROFILE.linkedin],
               ["GitHub", PROFILE.github],
@@ -1968,7 +1668,7 @@ function Footer() {
               </a>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-black uppercase tracking-[0.08em] text-bone/50">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] font-medium text-bone/50">
             <span className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
               Pune · {time} IST
@@ -1981,7 +1681,7 @@ function Footer() {
       </div>
 
       {/* Right padding keeps "Back to top" clear of the floating Ask launcher. */}
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pr-24 pt-6 text-[11px] font-black uppercase tracking-[0.12em] text-bone/40 md:pr-36">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pr-24 pt-6 text-[12px] font-medium text-bone/40 md:pr-36">
         <span>© {new Date().getFullYear()} Sagar Kadam · Designed &amp; engineered in Pune</span>
         <a className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-signal" href="#top">
           Back to top <SwapIcon icon={ArrowUp} size={14} axis="vertical" />
@@ -2059,12 +1759,14 @@ function useGsapAnimations(rootRef) {
       };
 
       // ---------- initial states ----------
-      gsap.set(".hero-top, .hero-kicker, .hero-panel, .hero-proof, .hero-bottom", { y: 40, opacity: 0 });
-      gsap.set(".hero-chip, .hero-tagline, .hero-panel-lead, .hero-panel-sub", { y: 24, opacity: 0 });
+      gsap.set(".hero-kicker", { y: 24, opacity: 0 });
+      gsap.set(".hero-panel-lead", { y: 24, opacity: 0 });
+      gsap.set(".hero-photo", { y: 40, scale: 0.96, opacity: 0 });
+      gsap.set(".hs-card", { y: 160, opacity: 0 });
+      gsap.set(".hs-chip", { y: 30, scale: 0.92, opacity: 0 });
       gsap.set(".hero-cta-item", { y: 20, opacity: 0 });
       gsap.set(".service-card, .stack-card, .skill-card", { y: 90, opacity: 0 });
-      gsap.set(".metric-card", { y: 50, opacity: 0 });
-      gsap.set(".stack-label, .stack-kicker, .stack-lead, .service-head-label, .service-head-lead", {
+      gsap.set(".stack-label, .service-head-label", {
         y: 28,
         opacity: 0,
       });
@@ -2072,18 +1774,13 @@ function useGsapAnimations(rootRef) {
       gsap.utils.toArray(".service-card").forEach((card, index) => {
         gsap.set(card, { x: index % 2 === 1 ? 60 : -60 });
       });
-      gsap.set(".skills-label, .skills-kicker, .skills-lead, .skills-marquee", { y: 36, opacity: 0 });
+      gsap.set(".skills-label", { y: 36, opacity: 0 });
       gsap.set(".about-line", { y: 50, opacity: 0 });
-      gsap.set(".about-lead, .about-sub, .about-label", { y: 28, opacity: 0 });
+      gsap.set(".about-lead, .about-label", { y: 28, opacity: 0 });
       gsap.set(".about-edu-card", { y: 40, opacity: 0 });
-      gsap.set(".about-highlight-bar", { scaleX: 0 });
-      gsap.set(".experience-label, .experience-kicker", { y: 36, opacity: 0 });
-      gsap.set(".experience-row", { x: -80, opacity: 0 });
-      gsap.set(".experience-timeline", { scaleY: 0 });
-      gsap.set(".experience-preview", { x: 40, opacity: 0 });
+      gsap.set(".experience-label", { y: 36, opacity: 0 });
       gsap.set(".work-meta-item", { y: 26, opacity: 0 });
       gsap.set(".project-card", { y: 120, rotate: 2, opacity: 0 });
-      gsap.set(".principles-label, .principles-lead", { y: 26, opacity: 0 });
       gsap.set(".closing-label, .closing-part", { y: 30, opacity: 0 });
 
       // ---------- hero ----------
@@ -2100,20 +1797,16 @@ function useGsapAnimations(rootRef) {
 
       const heroIntro = gsap
         .timeline({ paused: true, defaults: { ease: "power4.out" } })
-        .to(".hero-top", { y: 0, opacity: 1, duration: 0.6 }, 0)
-        .to(".hero-kicker", { y: 0, opacity: 1, duration: 0.6 }, 0.08)
-        .to(heroSplit.chars, { yPercent: 0, opacity: 1, rotateX: 0, duration: 1, stagger: 0.024 }, 0.12)
-        .to(".hero-panel", { y: 0, opacity: 1, duration: 0.8 }, 0.45)
-        .to(".hero-panel-lead", { y: 0, opacity: 1, duration: 0.7 }, 0.55)
-        .to(".hero-chip", { y: 0, opacity: 1, duration: 0.5, stagger: 0.04 }, 0.7)
-        .to(".hero-tagline", { y: 0, opacity: 1, duration: 0.6 }, 0.75)
-        .to(".hero-panel-sub", { y: 0, opacity: 1, duration: 0.6 }, 0.75)
-        .to(".hero-cta-item", { y: 0, opacity: 1, duration: 0.6, stagger: 0.07 }, 0.85)
-        .to(".hero-proof", { y: 0, opacity: 1, duration: 0.7 }, 1.0)
-        .to(".hero-bottom", { y: 0, opacity: 1, duration: 0.7 }, 1.1);
+        .to(".hero-kicker", { y: 0, opacity: 1, duration: 0.7 }, 0.05)
+        .to(heroSplit.chars, { yPercent: 0, opacity: 1, rotateX: 0, duration: 1, stagger: 0.012 }, 0.12)
+        .to(".hero-panel-lead", { y: 0, opacity: 1, duration: 0.8 }, 0.55)
+        .to(".hero-photo", { y: 0, scale: 1, opacity: 1, duration: 1.1, ease: "expo.out" }, 0.3)
+        .to(".hero-cta-item", { y: 0, opacity: 1, duration: 0.6, stagger: 0.07 }, 0.65)
+        .to(".hs-card", { y: 0, opacity: 1, duration: 1.4, ease: "expo.out", stagger: { each: 0.09, from: "center" } }, 0.55)
+        .to(".hs-chip", { y: 0, scale: 1, opacity: 1, duration: 0.9, stagger: 0.12, ease: "back.out(1.6)" }, 1.15);
 
-      gsap.utils.toArray(".hero-proof [data-count]").forEach((element) => {
-        heroIntro.add(countTo(element, 1.3).play(), 1.0);
+      gsap.utils.toArray(".hs-chip [data-count]").forEach((element) => {
+        heroIntro.add(countTo(element, 1.3).play(), 1.2);
       });
 
       const preloader = document.querySelector(".preloader");
@@ -2169,46 +1862,49 @@ function useGsapAnimations(rootRef) {
         heroIntro.play();
       }
 
-      const marquee = gsap.to(".marquee-track", { xPercent: -50, ease: "none", repeat: -1, duration: 22 });
-      let settleTimer;
-      ScrollTrigger.create({
-        trigger: ".hero-stage",
-        start: "top top",
-        end: "bottom top",
-        onUpdate: (self) => {
-          const direction = self.direction === 1 ? 1 : -1;
-          const boost = Math.min(Math.abs(self.getVelocity()) / 260, 5);
-          gsap.to(marquee, { timeScale: direction * (1 + boost), duration: 0.2, overwrite: true });
-          clearTimeout(settleTimer);
-          settleTimer = setTimeout(() => gsap.to(marquee, { timeScale: direction, duration: 0.8 }), 140);
-        },
-      });
-      cleanups.push(() => clearTimeout(settleTimer));
 
-      gsap.to(".hero-bg", {
-        yPercent: -6,
-        scale: 1.1,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero-stage", start: "top top", end: "bottom top", scrub: 1 },
+      // showcase: the fan starts tilted back and settles flat as it scrolls into view
+      gsap.fromTo(
+        ".hs-tilt",
+        { rotateX: 9, scale: 0.97 },
+        {
+          rotateX: 0,
+          scale: 1,
+          ease: "none",
+          scrollTrigger: { trigger: ".hero-showcase", start: "top bottom", end: "top 20%", scrub: true },
+        },
+      );
+      gsap.utils.toArray(".hs-card--left, .hs-card--far-left").forEach((card) => {
+        gsap.to(card, { xPercent: -7, ease: "none", scrollTrigger: { trigger: ".hero-showcase", start: "top 80%", end: "bottom top", scrub: true } });
+      });
+      gsap.utils.toArray(".hs-card--right, .hs-card--far-right").forEach((card) => {
+        gsap.to(card, { xPercent: 7, ease: "none", scrollTrigger: { trigger: ".hero-showcase", start: "top 80%", end: "bottom top", scrub: true } });
       });
 
       gsap.to(".hero-main", {
-        yPercent: -10,
-        opacity: 0.2,
+        yPercent: -8,
+        opacity: 0.25,
         ease: "none",
-        scrollTrigger: { trigger: ".hero-stage", start: "top top", end: "bottom top", scrub: true },
+        scrollTrigger: { trigger: ".hero-stage", start: "top top", end: "45% top", scrub: true },
       });
 
       if (finePointer) {
-        const hero = document.querySelector(".hero-stage");
-        const bgX = gsap.quickTo(".hero-bg", "x", { duration: 1.4, ease: "power3" });
-        const bgY = gsap.quickTo(".hero-bg", "y", { duration: 1.4, ease: "power3" });
+        const stage = document.querySelector(".hero-stage");
+        const movers = gsap.utils.toArray(".hs-card").map((card) => ({
+          depth: Number(card.dataset.depth) || 1,
+          x: gsap.quickTo(card.querySelector(".hs-par"), "x", { duration: 1.2, ease: "power3" }),
+          y: gsap.quickTo(card.querySelector(".hs-par"), "y", { duration: 1.2, ease: "power3" }),
+        }));
         const onMove = (event) => {
-          bgX((event.clientX / window.innerWidth - 0.5) * -28);
-          bgY((event.clientY / window.innerHeight - 0.5) * -18);
+          const nx = event.clientX / window.innerWidth - 0.5;
+          const ny = event.clientY / window.innerHeight - 0.5;
+          movers.forEach((m) => {
+            m.x(nx * -26 * m.depth);
+            m.y(ny * -16 * m.depth);
+          });
         };
-        hero.addEventListener("pointermove", onMove);
-        cleanups.push(() => hero.removeEventListener("pointermove", onMove));
+        stage.addEventListener("pointermove", onMove);
+        cleanups.push(() => stage.removeEventListener("pointermove", onMove));
       }
 
       // ---------- about ----------
@@ -2231,14 +1927,6 @@ function useGsapAnimations(rootRef) {
         scrollTrigger: { trigger: ".about-headline", start: "top 80%" },
       });
 
-      gsap.to(".about-highlight-bar", {
-        scaleX: 1,
-        duration: 0.9,
-        delay: 0.45,
-        ease: "power3.inOut",
-        scrollTrigger: { trigger: ".about-headline", start: "top 80%" },
-      });
-
       gsap.utils.toArray(".about-portrait").forEach((figure) => {
         gsap
           .timeline({ scrollTrigger: { trigger: figure, start: "top 85%" } })
@@ -2253,15 +1941,10 @@ function useGsapAnimations(rootRef) {
             { scale: 1, duration: 1.6, ease: "expo.out" },
             0,
           )
-          .fromTo(
-            figure.querySelectorAll(".about-badge"),
-            { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: "power3.out" },
-            0.75,
-          );
+;
       });
 
-      gsap.to(".about-lead, .about-sub", {
+      gsap.to(".about-lead", {
         y: 0,
         opacity: 1,
         duration: 0.85,
@@ -2276,33 +1959,14 @@ function useGsapAnimations(rootRef) {
         duration: 0.9,
         stagger: 0.12,
         ease: "power3.out",
-        scrollTrigger: { trigger: ".about-education", start: "top 82%" },
-      });
-
-      gsap.to(".metric-card", {
-        y: 0,
-        opacity: 1,
-        duration: 0.85,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".about-metrics", start: "top 85%" },
-      });
-
-      gsap.utils.toArray(".about-metrics [data-count]").forEach((element) => {
-        const tween = countTo(element, 1.6);
-        ScrollTrigger.create({
-          trigger: ".about-metrics",
-          start: "top 85%",
-          once: true,
-          onEnter: () => tween.play(),
-        });
+        scrollTrigger: { trigger: ".about-facts", start: "top 88%" },
       });
 
       // ---------- skills ----------
       drawRule(".skills-section");
       revealLines(".skills-title", ".skills-section", "top 72%");
 
-      gsap.to(".skills-label, .skills-kicker, .skills-lead, .skills-marquee", {
+      gsap.to(".skills-label", {
         y: 0,
         opacity: 1,
         duration: 0.85,
@@ -2311,7 +1975,7 @@ function useGsapAnimations(rootRef) {
         scrollTrigger: { trigger: ".skills-section", start: "top 75%" },
       });
 
-      gsap.to(".skill-card", {
+      if (document.querySelector(".skill-card")) gsap.to(".skill-card", {
         y: 0,
         opacity: 1,
         duration: 0.9,
@@ -2349,7 +2013,7 @@ function useGsapAnimations(rootRef) {
       // ---------- experience ----------
       drawRule(".experience-section");
 
-      gsap.to(".experience-label, .experience-kicker", {
+      gsap.to(".experience-label", {
         y: 0,
         opacity: 1,
         duration: 0.9,
@@ -2370,48 +2034,22 @@ function useGsapAnimations(rootRef) {
         },
       );
 
-      gsap.to(".experience-timeline", {
-        scaleY: 1,
-        ease: "none",
-        scrollTrigger: { trigger: ".experience-section", start: "top 70%", end: "bottom 20%", scrub: 1 },
-      });
-
-      gsap.to(".experience-preview", {
-        x: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "power4.out",
-        scrollTrigger: { trigger: ".experience-preview", start: "top 80%" },
-      });
-
-      gsap.utils.toArray(".experience-row").forEach((row) => {
-        gsap.to(row, {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power4.out",
-          scrollTrigger: { trigger: row, start: "top 85%" },
-        });
+      const expCards = gsap.utils.toArray(".exp-card");
+      expCards.forEach((card, i) => {
         gsap.fromTo(
-          row.querySelectorAll(".experience-part, .experience-index"),
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.06,
-            ease: "power3.out",
-            scrollTrigger: { trigger: row, start: "top 85%" },
-          },
+          card.querySelectorAll(".exp-part"),
+          { y: 32, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, stagger: 0.07, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 80%" } },
         );
-        const bg = row.querySelector(".experience-bg");
-        if (bg) {
-          gsap.to(bg, {
-            scale: 1.08,
-            ease: "none",
-            scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: 1 },
-          });
+        const img = card.querySelector(".exp-visual-img");
+        if (img) {
+          gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: true } });
         }
+        const next = expCards[i + 1];
+        if (!next || !window.matchMedia("(min-width: 768px)").matches) return;
+        const st = { trigger: next, start: "top bottom", end: () => `top ${104 + (i + 1) * 22}px`, scrub: true };
+        gsap.to(card.querySelector(".exp-card-inner"), { scale: 1 - (expCards.length - i) * 0.025, ease: "none", scrollTrigger: st });
+        gsap.to(card.querySelector(".exp-card-shade"), { opacity: 0.18, ease: "none", scrollTrigger: { ...st } });
       });
 
       // ---------- work ----------
@@ -2495,7 +2133,7 @@ function useGsapAnimations(rootRef) {
       // ---------- capabilities (services) ----------
       drawRule(".service-section");
 
-      gsap.to(".service-head-label, .service-head-lead", {
+      gsap.to(".service-head-label", {
         y: 0,
         opacity: 1,
         duration: 0.8,
@@ -2599,7 +2237,7 @@ function useGsapAnimations(rootRef) {
         },
       );
 
-      gsap.to(".stack-label, .stack-kicker, .stack-lead", {
+      gsap.to(".stack-label", {
         y: 0,
         opacity: 1,
         duration: 0.8,
@@ -2643,36 +2281,6 @@ function useGsapAnimations(rootRef) {
         );
       });
 
-      // ---------- principles ----------
-      revealLines(".principles-title", ".principles-section", "top 72%");
-
-      gsap.to(".principles-label, .principles-lead", {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        stagger: 0.14,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".principles-section", start: "top 74%" },
-      });
-
-      gsap.utils.toArray(".principle-row").forEach((row) => {
-        gsap
-          .timeline({ scrollTrigger: { trigger: row, start: "top 86%" } })
-          .fromTo(row.querySelector(".principle-line"), { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "power3.inOut" })
-          .fromTo(
-            row.querySelector(".principle-num"),
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
-            0.1,
-          )
-          .fromTo(
-            row.querySelector(".principle-text"),
-            { y: 34, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.85, ease: "power4.out" },
-            0.15,
-          );
-      });
-
       // ---------- closing ----------
       gsap.to(".closing-label", {
         y: 0,
@@ -2681,6 +2289,7 @@ function useGsapAnimations(rootRef) {
         ease: "power3.out",
         scrollTrigger: { trigger: ".closing-stage", start: "top 78%" },
       });
+
 
       const closingSplit = SplitText.create(".closing-title", { type: "words" });
       gsap.fromTo(
@@ -2771,7 +2380,6 @@ export default function App() {
           <Work />
           <Services />
           <Stack />
-          <Principles />
           <Closing />
         </main>
         <Footer />

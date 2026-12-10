@@ -1169,15 +1169,15 @@ function Experience() {
         </h2>
       </div>
 
-      <div className="experience-list grid gap-6 md:gap-0">
+      <div className="experience-list grid">
         {experience.map((role, index) => (
           <article
             key={role.company}
-            className="exp-card relative md:sticky md:h-[min(640px,calc(100svh-140px))] md:pb-8"
-            style={{ top: `${104 + index * 22}px`, zIndex: index + 1 }}
+            className="exp-card sticky top-[calc(72px+var(--i)*14px)] h-[calc(100svh-100px)] pb-4 md:top-[calc(104px+var(--i)*22px)] md:h-[min(640px,calc(100svh-140px))] md:pb-8"
+            style={{ "--i": index, zIndex: index + 1 }}
           >
             <div className="exp-card-inner relative h-full origin-top overflow-hidden rounded-[32px] border border-black/[0.06] bg-[#f5f5f7] will-change-transform">
-              <div className="grid h-full gap-10 p-7 md:grid-cols-[1.05fr_0.95fr] md:p-12 lg:gap-14 lg:p-14">
+              <div className="grid h-full grid-rows-[auto_minmax(0,1fr)] gap-6 p-6 md:grid-cols-[1.05fr_0.95fr] md:grid-rows-none md:gap-10 md:p-12 lg:gap-14 lg:p-14">
                 <div className="flex min-w-0 flex-col">
                   <div className="exp-part flex flex-wrap items-center gap-2.5 text-sm font-medium text-bone/55">
                     <span className="tabular-nums text-bone">{String(index + 1).padStart(2, "0")}</span>
@@ -1205,7 +1205,7 @@ function Experience() {
                     )}
                   </h3>
                   <p className="exp-part mt-3 text-lg font-medium text-bone/80">{role.role}</p>
-                  <p className="exp-part mt-5 max-w-[56ch] text-[16px] leading-[1.65] text-bone/60">{role.body}</p>
+                  <p className="exp-part mt-5 max-w-[56ch] text-[15px] leading-[1.6] text-bone/60 max-md:line-clamp-5 md:text-[16px] md:leading-[1.65]">{role.body}</p>
 
                   <div className="exp-part mt-auto flex flex-wrap items-center gap-2 pt-8">
                     {role.links?.map((link) => (
@@ -1228,7 +1228,7 @@ function Experience() {
                   </div>
                 </div>
 
-                <div className="exp-visual relative hidden min-h-0 overflow-hidden rounded-[22px] md:block">
+                <div className="exp-visual relative min-h-0 overflow-hidden rounded-[22px]">
                   {role.visual ? (
                     <img
                       className="exp-visual-img absolute inset-0 h-full w-full scale-[1.12] object-cover object-left-top"
@@ -1257,7 +1257,7 @@ function Experience() {
             </div>
           </article>
         ))}
-        <div className="hidden h-[22vh] md:block" aria-hidden="true" />
+        <div className="h-[16vh] md:h-[22vh]" aria-hidden="true" />
       </div>
     </section>
   );
@@ -2058,8 +2058,9 @@ function useGsapAnimations(rootRef) {
           gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: true } });
         }
         const next = expCards[i + 1];
-        if (!next || !window.matchMedia("(min-width: 768px)").matches) return;
-        const st = { trigger: next, start: "top bottom", end: () => `top ${104 + (i + 1) * 22}px`, scrub: true };
+        if (!next) return;
+        const md = () => window.matchMedia("(min-width: 768px)").matches;
+        const st = { trigger: next, start: "top bottom", end: () => `top ${md() ? 104 + (i + 1) * 22 : 72 + (i + 1) * 14}px`, scrub: true, invalidateOnRefresh: true };
         gsap.to(card.querySelector(".exp-card-inner"), { scale: 1 - (expCards.length - i) * 0.025, ease: "none", scrollTrigger: st });
         gsap.to(card.querySelector(".exp-card-shade"), { opacity: 0.18, ease: "none", scrollTrigger: { ...st } });
       });

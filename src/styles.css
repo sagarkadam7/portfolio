@@ -1698,35 +1698,28 @@ main:focus {
   }
 
   .experience-list {
-    gap: 0.75rem;
+    gap: 0;
   }
 
   .exp-card {
-    position: relative;
-    top: auto;
-    height: auto;
+    position: sticky;
+    top: calc(64px + var(--i) * 12px);
+    height: calc(100svh - 82px);
     min-height: 0;
-    padding-bottom: 0;
+    padding-bottom: 0.75rem;
   }
 
   .exp-card-inner {
-    height: auto;
+    height: 100%;
     border-radius: 1.35rem;
-  }
-
-  .exp-card-inner {
-    transform: none !important;
-  }
-
-  .exp-card-shade {
-    opacity: 0 !important;
+    transform-origin: top center;
   }
 
   .exp-card-inner > .grid {
-    height: auto;
-    grid-template-rows: auto auto;
-    gap: 1.25rem;
-    padding: 1.125rem;
+    height: 100%;
+    grid-template-rows: auto minmax(9rem, 1fr);
+    gap: 0.85rem;
+    padding: 1rem;
   }
 
   .exp-card h3 {
@@ -1740,13 +1733,13 @@ main:focus {
   }
 
   .exp-visual {
-    min-height: 12rem;
-    height: 12rem;
+    min-height: 9rem;
+    height: clamp(9rem, 22svh, 12rem);
     border-radius: 1rem;
   }
 
   .experience-list > [aria-hidden="true"] {
-    height: 1rem;
+    height: 16vh;
   }
 
   .stack-card {
@@ -1784,13 +1777,13 @@ main:focus {
   }
 
   .work-pin {
-    min-height: 0;
-    padding: 4.5rem 0 3.5rem;
+    min-height: 100svh;
+    padding: 4.75rem 0 1rem;
   }
 
   .work-pin > div:first-child {
-    margin: 0 1.125rem 1.5rem;
-    gap: 0.5rem;
+    margin: 0 1.125rem 1rem;
+    gap: 0.35rem;
   }
 
   .work-meta > p:nth-child(2) {
@@ -1798,27 +1791,19 @@ main:focus {
   }
 
   .work-track {
+    width: max-content;
     gap: 0.75rem;
-    padding: 0 1.125rem 1rem;
-    scroll-padding-inline: 1.125rem;
-    touch-action: pan-x pan-y;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-
-  .work-track::-webkit-scrollbar {
-    display: none;
+    padding: 0 1.125rem;
+    overflow: visible;
   }
 
   .project-card {
     width: min(86vw, 22rem);
-    min-height: 31rem;
-    height: auto;
+    min-height: 0;
+    height: clamp(390px, calc(100svh - 270px), 520px);
     max-height: none;
     border-radius: 1.25rem;
     padding: 1.125rem;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   .project-frame {

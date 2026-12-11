@@ -1435,10 +1435,10 @@ function Work() {
         <div className="mb-8 grid gap-6 md:mb-10 lg:grid-cols-[0.36fr_1fr] lg:items-end lg:gap-14">
           <div className="work-meta">
             <p className="work-meta-item text-sm font-medium text-bone/60">Featured Work</p>
-            <p className="work-meta-item mt-5 text-xs font-medium text-bone/45 lg:hidden">
-              Swipe →
+            <p className="work-meta-item mt-2 text-xs font-medium text-bone/45 lg:hidden">
+              Scroll to explore ↓
             </p>
-            <div className="work-meta-item mt-6 hidden max-w-[260px] items-center gap-3 lg:flex">
+            <div className="work-meta-item mt-3 flex max-w-[180px] items-center gap-3 md:mt-5 lg:mt-6 lg:max-w-[260px]">
               <span className="work-progress-track relative h-[2px] flex-1 overflow-hidden bg-black/15">
                 <span className="work-progress absolute inset-0 origin-left scale-x-0 bg-signal" />
               </span>
@@ -1453,7 +1453,7 @@ function Work() {
         <div
           className="work-track flex gap-5 pb-2 will-change-transform"
           role="region"
-          aria-label="Featured projects, swipe horizontally"
+          aria-label="Featured projects move horizontally as you scroll"
           tabIndex={0}
         >
           {projects.map((project, position) => {
@@ -2077,14 +2077,13 @@ function useGsapAnimations(rootRef) {
         }
       });
 
-      // The overlapping stack is a desktop treatment. On touch widths, cards
-      // stay in normal document flow and use their own entrance/image reveals.
+      // Keep the layered card stack on every viewport, with tighter phone offsets.
       const experienceStack = gsap.matchMedia();
-      experienceStack.add("(min-width: 768px)", () => {
+      const animateExperienceStack = (topBase, topStep) => {
         expCards.forEach((card, i) => {
           const next = expCards[i + 1];
           if (!next) return;
-          const endOffset = 104 + (i + 1) * 22;
+          const endOffset = topBase + (i + 1) * topStep;
           const st = {
             trigger: next,
             start: "top bottom",
@@ -2103,7 +2102,9 @@ function useGsapAnimations(rootRef) {
             scrollTrigger: { ...st },
           });
         });
-      });
+      };
+      experienceStack.add("(min-width: 768px)", () => animateExperienceStack(104, 22));
+      experienceStack.add("(max-width: 767px)", () => animateExperienceStack(64, 12));
 
       // ---------- work ----------
       revealLines(".work-headline", ".work-section", "top 70%");
@@ -2147,10 +2148,9 @@ function useGsapAnimations(rootRef) {
           },
         );
 
-        const desktopWorkMotion = gsap.matchMedia();
-        desktopWorkMotion.add("(min-width: 1024px)", () => {
+        const addPinnedWorkMotion = () => {
           const horizontal = gsap.to(track, {
-            x: () => -Math.max(0, track.scrollWidth - window.innerWidth + 40),
+            x: () => -Math.max(0, track.scrollWidth - window.innerWidth + 24),
             ease: "none",
             scrollTrigger: {
               trigger: ".work-pin",
@@ -2183,7 +2183,10 @@ function useGsapAnimations(rootRef) {
               },
             );
           });
-        });
+        };
+        const workMotion = gsap.matchMedia();
+        workMotion.add("(min-width: 1024px)", addPinnedWorkMotion);
+        workMotion.add("(max-width: 1023px)", addPinnedWorkMotion);
       }
 
       // ---------- capabilities (services) ----------

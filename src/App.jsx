@@ -857,6 +857,19 @@ function Hero() {
               </a>
             </span>
           </div>
+          <div className="hero-mobile-profile lg:hidden">
+            <div className="hero-mobile-profile__photo">
+              <img src="/img/sagar-cutout.webp" alt="" width="885" height="1330" fetchPriority="high" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-bone">Sagar Kadam</p>
+              <p className="mt-1 text-xs font-medium text-bone/55">AI engineer · Pune, India</p>
+              <p className="mt-3 flex items-center gap-2 text-xs font-medium text-bone/65">
+                <span className="exp-live h-1.5 w-1.5 shrink-0 rounded-full bg-[#34c759]" aria-hidden="true" />
+                Leading six products at Think Health
+              </p>
+            </div>
+          </div>
         </div>
         </div>
 
@@ -1422,10 +1435,10 @@ function Work() {
         <div className="mb-8 grid gap-6 md:mb-10 lg:grid-cols-[0.36fr_1fr] lg:items-end lg:gap-14">
           <div className="work-meta">
             <p className="work-meta-item text-sm font-medium text-bone/60">Featured Work</p>
-            <p className="work-meta-item mt-5 text-xs font-medium text-bone/45 lg:hidden">
-              Swipe →
+            <p className="work-meta-item mt-2 text-xs font-medium text-bone/45 lg:hidden">
+              Scroll to explore ↓
             </p>
-            <div className="work-meta-item mt-6 hidden max-w-[260px] items-center gap-3 lg:flex">
+            <div className="work-meta-item mt-3 flex max-w-[180px] items-center gap-3 md:mt-5 lg:mt-6 lg:max-w-[260px]">
               <span className="work-progress-track relative h-[2px] flex-1 overflow-hidden bg-black/15">
                 <span className="work-progress absolute inset-0 origin-left scale-x-0 bg-signal" />
               </span>
@@ -1437,7 +1450,12 @@ function Work() {
             <span className="block text-bone/40">Code you can check.</span>
           </h2>
         </div>
-        <div className="work-track flex gap-5 pb-2 will-change-transform">
+        <div
+          className="work-track flex gap-5 pb-2 will-change-transform"
+          role="region"
+          aria-label="Featured projects move horizontally as you scroll"
+          tabIndex={0}
+        >
           {projects.map((project, position) => {
             const primaryHref = project.live || project.href || project.repo;
             const isExternal = primaryHref.startsWith("http");
@@ -2057,13 +2075,36 @@ function useGsapAnimations(rootRef) {
         if (img) {
           gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: true } });
         }
-        const next = expCards[i + 1];
-        if (!next) return;
-        const md = () => window.matchMedia("(min-width: 768px)").matches;
-        const st = { trigger: next, start: "top bottom", end: () => `top ${md() ? 104 + (i + 1) * 22 : 72 + (i + 1) * 14}px`, scrub: true, invalidateOnRefresh: true };
-        gsap.to(card.querySelector(".exp-card-inner"), { scale: 1 - (expCards.length - i) * 0.025, ease: "none", scrollTrigger: st });
-        gsap.to(card.querySelector(".exp-card-shade"), { opacity: 0.18, ease: "none", scrollTrigger: { ...st } });
       });
+
+      // Keep the layered card stack on every viewport, with tighter phone offsets.
+      const experienceStack = gsap.matchMedia();
+      const animateExperienceStack = (topBase, topStep) => {
+        expCards.forEach((card, i) => {
+          const next = expCards[i + 1];
+          if (!next) return;
+          const endOffset = topBase + (i + 1) * topStep;
+          const st = {
+            trigger: next,
+            start: "top bottom",
+            end: () => `top ${endOffset}px`,
+            scrub: true,
+            invalidateOnRefresh: true,
+          };
+          gsap.to(card.querySelector(".exp-card-inner"), {
+            scale: 1 - (expCards.length - i) * 0.025,
+            ease: "none",
+            scrollTrigger: st,
+          });
+          gsap.to(card.querySelector(".exp-card-shade"), {
+            opacity: 0.18,
+            ease: "none",
+            scrollTrigger: { ...st },
+          });
+        });
+      };
+      experienceStack.add("(min-width: 768px)", () => animateExperienceStack(104, 22));
+      experienceStack.add("(max-width: 767px)", () => animateExperienceStack(64, 12));
 
       // ---------- work ----------
       revealLines(".work-headline", ".work-section", "top 70%");
@@ -2089,25 +2130,27 @@ function useGsapAnimations(rootRef) {
           scrollTrigger: { trigger: ".work-section", start: "top 70%" },
         });
 
-        const pinned = window.matchMedia("(min-width: 1024px)").matches;
-        // When pinned, photos settle oversized so they have room to drift inside the card.
-        const photoScale = pinned ? 1.16 : 1.02;
-
         gsap.fromTo(
           ".project-img",
           { scale: 1.32 },
           {
-            scale: (index, image) => (image.classList.contains("project-img--screen") ? 1 : photoScale),
+            // When pinned, photos settle oversized so they have room to drift inside the card.
+            scale: (index, image) =>
+              image.classList.contains("project-img--screen")
+                ? 1
+                : window.matchMedia("(min-width: 1024px)").matches
+                  ? 1.16
+                  : 1.02,
             duration: 1.8,
             stagger: 0.12,
             ease: "expo.out",
-            scrollTrigger: { trigger: ".work-section", start: "top 70%" },
+            scrollTrigger: { trigger: ".work-section", start: "top 70%", invalidateOnRefresh: true },
           },
         );
 
-        if (pinned) {
+        const addPinnedWorkMotion = () => {
           const horizontal = gsap.to(track, {
-            x: () => -Math.max(0, track.scrollWidth - window.innerWidth + 40),
+            x: () => -Math.max(0, track.scrollWidth - window.innerWidth + 24),
             ease: "none",
             scrollTrigger: {
               trigger: ".work-pin",
@@ -2140,7 +2183,10 @@ function useGsapAnimations(rootRef) {
               },
             );
           });
-        }
+        };
+        const workMotion = gsap.matchMedia();
+        workMotion.add("(min-width: 1024px)", addPinnedWorkMotion);
+        workMotion.add("(max-width: 1023px)", addPinnedWorkMotion);
       }
 
       // ---------- capabilities (services) ----------

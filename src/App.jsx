@@ -857,6 +857,19 @@ function Hero() {
               </a>
             </span>
           </div>
+          <div className="hero-mobile-profile lg:hidden">
+            <div className="hero-mobile-profile__photo">
+              <img src="/img/sagar-cutout.webp" alt="" width="885" height="1330" fetchPriority="high" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-bone">Sagar Kadam</p>
+              <p className="mt-1 text-xs font-medium text-bone/55">AI engineer · Pune, India</p>
+              <p className="mt-3 flex items-center gap-2 text-xs font-medium text-bone/65">
+                <span className="exp-live h-1.5 w-1.5 shrink-0 rounded-full bg-[#34c759]" aria-hidden="true" />
+                Leading six products at Think Health
+              </p>
+            </div>
+          </div>
         </div>
         </div>
 
@@ -1437,7 +1450,12 @@ function Work() {
             <span className="block text-bone/40">Code you can check.</span>
           </h2>
         </div>
-        <div className="work-track flex gap-5 pb-2 will-change-transform">
+        <div
+          className="work-track flex gap-5 pb-2 will-change-transform"
+          role="region"
+          aria-label="Featured projects, swipe horizontally"
+          tabIndex={0}
+        >
           {projects.map((project, position) => {
             const primaryHref = project.live || project.href || project.repo;
             const isExternal = primaryHref.startsWith("http");
@@ -2057,12 +2075,34 @@ function useGsapAnimations(rootRef) {
         if (img) {
           gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: true } });
         }
-        const next = expCards[i + 1];
-        if (!next) return;
-        const md = () => window.matchMedia("(min-width: 768px)").matches;
-        const st = { trigger: next, start: "top bottom", end: () => `top ${md() ? 104 + (i + 1) * 22 : 72 + (i + 1) * 14}px`, scrub: true, invalidateOnRefresh: true };
-        gsap.to(card.querySelector(".exp-card-inner"), { scale: 1 - (expCards.length - i) * 0.025, ease: "none", scrollTrigger: st });
-        gsap.to(card.querySelector(".exp-card-shade"), { opacity: 0.18, ease: "none", scrollTrigger: { ...st } });
+      });
+
+      // The overlapping stack is a desktop treatment. On touch widths, cards
+      // stay in normal document flow and use their own entrance/image reveals.
+      const experienceStack = gsap.matchMedia();
+      experienceStack.add("(min-width: 768px)", () => {
+        expCards.forEach((card, i) => {
+          const next = expCards[i + 1];
+          if (!next) return;
+          const endOffset = 104 + (i + 1) * 22;
+          const st = {
+            trigger: next,
+            start: "top bottom",
+            end: () => `top ${endOffset}px`,
+            scrub: true,
+            invalidateOnRefresh: true,
+          };
+          gsap.to(card.querySelector(".exp-card-inner"), {
+            scale: 1 - (expCards.length - i) * 0.025,
+            ease: "none",
+            scrollTrigger: st,
+          });
+          gsap.to(card.querySelector(".exp-card-shade"), {
+            opacity: 0.18,
+            ease: "none",
+            scrollTrigger: { ...st },
+          });
+        });
       });
 
       // ---------- work ----------
@@ -2089,23 +2129,26 @@ function useGsapAnimations(rootRef) {
           scrollTrigger: { trigger: ".work-section", start: "top 70%" },
         });
 
-        const pinned = window.matchMedia("(min-width: 1024px)").matches;
-        // When pinned, photos settle oversized so they have room to drift inside the card.
-        const photoScale = pinned ? 1.16 : 1.02;
-
         gsap.fromTo(
           ".project-img",
           { scale: 1.32 },
           {
-            scale: (index, image) => (image.classList.contains("project-img--screen") ? 1 : photoScale),
+            // When pinned, photos settle oversized so they have room to drift inside the card.
+            scale: (index, image) =>
+              image.classList.contains("project-img--screen")
+                ? 1
+                : window.matchMedia("(min-width: 1024px)").matches
+                  ? 1.16
+                  : 1.02,
             duration: 1.8,
             stagger: 0.12,
             ease: "expo.out",
-            scrollTrigger: { trigger: ".work-section", start: "top 70%" },
+            scrollTrigger: { trigger: ".work-section", start: "top 70%", invalidateOnRefresh: true },
           },
         );
 
-        if (pinned) {
+        const desktopWorkMotion = gsap.matchMedia();
+        desktopWorkMotion.add("(min-width: 1024px)", () => {
           const horizontal = gsap.to(track, {
             x: () => -Math.max(0, track.scrollWidth - window.innerWidth + 40),
             ease: "none",
@@ -2140,7 +2183,7 @@ function useGsapAnimations(rootRef) {
               },
             );
           });
-        }
+        });
       }
 
       // ---------- capabilities (services) ----------

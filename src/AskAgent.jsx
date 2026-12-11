@@ -78,7 +78,7 @@ function Launcher({ onOpen }) {
 
   return (
     <motion.div
-      className="fixed bottom-4 right-4 z-[70] md:bottom-8 md:right-8"
+      className="ask-launcher-wrap fixed bottom-4 right-4 z-[70] md:bottom-8 md:right-8"
       initial={{ opacity: 0, scale: 0.6, rotate: -40 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
       exit={{ opacity: 0, scale: 0.6, rotate: 40 }}

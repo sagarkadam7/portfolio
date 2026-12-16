@@ -193,7 +193,7 @@ export const KNOWLEDGE = [
   {
     id: "leadership",
     title: "Leadership & ownership",
-    section: "#stack",
+      section: "#skills",
     keywords:
       "leadership lead leader leads manage manager management ownership owner own team teams people stakeholder stakeholders client clients roadmap priorities decisions ceo cto founder responsibility senior",
     text: "At Think Health, Sagar leads six products: thinkhealth.in, AED SmartX, AED Inspect, GateSmartX, ActionReadyX and CPRSeekho. He agrees the scope with the business, decides what comes first, makes the build calls, ships, and keeps them running for clients. When something goes wrong, he's the one who answers for it.",

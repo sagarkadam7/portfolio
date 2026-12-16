@@ -1226,10 +1226,10 @@ function Experience() {
       </div>
 
       <div className="experience-list grid">
-        {experience.map((role, index) => (
+        {experience.flatMap((role, index) => [
           <article
             key={role.company}
-            className="exp-card sticky top-[calc(72px+var(--i)*14px)] h-[calc(100svh-100px)] pb-4 md:top-[calc(104px+var(--i)*22px)] md:h-[min(640px,calc(100svh-140px))] md:pb-8"
+            className="exp-card relative md:sticky md:top-[calc(104px+var(--i)*22px)] md:h-[min(640px,calc(100svh-140px))] md:pb-8"
             style={{ "--i": index, zIndex: index + 1 }}
           >
             <div className="exp-card-inner relative h-full origin-top overflow-hidden rounded-[32px] border border-black/[0.06] bg-[#f5f5f7] will-change-transform">
@@ -1261,7 +1261,7 @@ function Experience() {
                     )}
                   </h3>
                   <p className="exp-part mt-3 text-lg font-medium text-bone/80">{role.role}</p>
-                  <p className="exp-part mt-5 max-w-[56ch] text-[15px] leading-[1.6] text-bone/60 max-md:line-clamp-5 md:text-[16px] md:leading-[1.65]">{role.body}</p>
+                  <p className="exp-part mt-5 max-w-[56ch] text-[15px] leading-[1.6] text-bone/60 md:text-[16px] md:leading-[1.65]">{role.body}</p>
 
                   <div className="exp-part mt-auto flex flex-wrap items-center gap-2 pt-8">
                     {role.links?.map((link) => (
@@ -1311,8 +1311,9 @@ function Experience() {
               </div>
               <div className="exp-card-shade pointer-events-none absolute inset-0 rounded-[32px] bg-[#1d1d1f] opacity-0" aria-hidden="true" />
             </div>
-          </article>
-        ))}
+          </article>,
+          <div key={`space-${role.company}`} className="exp-scroll-space md:hidden" aria-hidden="true" />,
+        ])}
         <div className="h-[16vh] md:h-[22vh]" aria-hidden="true" />
       </div>
     </section>
@@ -2155,17 +2156,43 @@ function useGsapAnimations(rootRef) {
         }
       });
 
-      // Keep the layered card stack on every viewport, with tighter phone offsets.
+      // The next card drives the depth of the one underneath it.
       const experienceStack = gsap.matchMedia();
-      const animateExperienceStack = (topBase, topStep) => {
+      const animateExperienceStack = ({ conditions: { mobile } }) => {
+        // The spacers stay in normal flow, even when the cards are already stuck.
+        const resize = mobile && new window.ResizeObserver(() => ScrollTrigger.refresh());
+        // Late font loading can also move the section without resizing a card.
+        if (mobile) resize.observe(document.getElementById("main"));
         expCards.forEach((card, i) => {
+          const space = card.nextElementSibling;
+          if (mobile) {
+            const frame = card.querySelector(".exp-card-inner");
+            const content = frame.firstElementChild;
+            const overflow = () => Math.max(0, content.offsetHeight - frame.clientHeight);
+            const measure = () => { space.style.height = `${overflow()}px`; };
+            measure();
+            resize.observe(content);
+            resize.observe(frame);
+            // Short screens use the page scroll to read the entire role before the next arrives.
+            gsap.fromTo(content, { y: 0 }, {
+              y: () => -overflow(),
+              ease: "none",
+              scrollTrigger: {
+                trigger: space,
+                start: () => `top ${card.offsetHeight + parseFloat(window.getComputedStyle(card).top)}px`,
+                end: () => `+=${Math.max(1, overflow())}`,
+                onRefreshInit: measure,
+                invalidateOnRefresh: true,
+                scrub: true,
+              },
+            });
+          }
           const next = expCards[i + 1];
           if (!next) return;
-          const endOffset = topBase + (i + 1) * topStep;
           const st = {
-            trigger: next,
-            start: "top bottom",
-            end: () => `top ${endOffset}px`,
+            trigger: mobile ? space : next,
+            start: mobile ? "bottom bottom" : "top bottom",
+            end: () => `${mobile ? "bottom" : "top"} ${window.getComputedStyle(next).top}`,
             scrub: true,
             invalidateOnRefresh: true,
           };
@@ -2180,8 +2207,16 @@ function useGsapAnimations(rootRef) {
             scrollTrigger: { ...st },
           });
         });
+        return () => {
+          if (!mobile) return;
+          resize.disconnect();
+          expCards.forEach((card) => card.nextElementSibling.style.removeProperty("height"));
+        };
       };
-      experienceStack.add("(min-width: 768px)", () => animateExperienceStack(104, 22));
+      experienceStack.add({
+        desktop: "(min-width: 768px)",
+        mobile: "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+      }, animateExperienceStack);
 
       // ---------- work ----------
       revealLines(".work-headline", ".work-section", "top 70%");

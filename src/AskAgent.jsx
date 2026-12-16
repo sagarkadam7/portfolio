@@ -184,7 +184,7 @@ function renderRich(text) {
   });
 }
 
-export default function AskAgent() {
+export default function AskAgent({ onOpenChange }) {
   const [open, setOpen] = useState(false);
   const [launcherReady, setLauncherReady] = useState(false);
   const [messages, setMessages] = useState([WELCOME]);
@@ -194,6 +194,7 @@ export default function AskAgent() {
   const remoteAvailable = useRef(true);
   const listRef = useRef(null);
   const inputRef = useRef(null);
+  const panelRef = useRef(null);
   const messagesRef = useRef(messages);
   messagesRef.current = messages;
 
@@ -323,8 +324,37 @@ export default function AskAgent() {
     };
   }, [ask]);
 
+  useEffect(() => { onOpenChange?.(open); }, [open, onOpenChange]);
+
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 200);
+    if (!open) return undefined;
+    const previousFocus = document.activeElement;
+    const panel = panelRef.current;
+    const frame = requestAnimationFrame(() => {
+      if (window.matchMedia("(pointer: coarse)").matches) panelRef.current?.querySelector("button")?.focus();
+      else inputRef.current?.focus();
+    });
+    const trapFocus = (event) => {
+      if (event.key !== "Tab") return;
+      const items = [...(panelRef.current?.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])') || [])];
+      if (!items.length) return;
+      if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault();
+        items.at(-1).focus();
+      } else if (!event.shiftKey && document.activeElement === items.at(-1)) {
+        event.preventDefault();
+        items[0].focus();
+      }
+    };
+    window.addEventListener("keydown", trapFocus);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", trapFocus);
+      if (previousFocus instanceof window.HTMLElement && previousFocus.isConnected &&
+          (panel?.contains(document.activeElement) || document.activeElement === document.body)) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    };
   }, [open]);
 
   useEffect(() => {
@@ -354,9 +384,24 @@ export default function AskAgent() {
 
       <AnimatePresence>
         {open && (
+          <motion.div
+            className="ask-backdrop fixed inset-0 z-[75]"
+            data-lenis-prevent
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {open && (
           <motion.section
+            ref={panelRef}
+            data-lenis-prevent
             className="ask-panel fixed inset-x-3 bottom-3 z-[80] flex h-[min(78svh,640px)] flex-col overflow-hidden rounded-2xl border border-black/15 bg-[#f5f5f7]/95 text-bone shadow-[0_30px_90px_rgba(0,0,0,0.165)] backdrop-blur-xl md:inset-x-auto md:bottom-8 md:right-8 md:w-[420px]"
             role="dialog"
+            aria-modal="true"
             aria-label="Ask Sagar's AI assistant"
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

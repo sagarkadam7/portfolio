@@ -30,6 +30,8 @@ import AskAgent from "./AskAgent.jsx";
 import SkillsTunnel from "./SkillsTunnel.jsx";
 import { BrandCluster } from "./brands.jsx";
 import { openAskAgent } from "./askEvents.js";
+import { SectionDock } from "./SectionNavigation.jsx";
+import { useCurrentSection } from "./useCurrentSection.js";
 
 const PROFILE = {
   email: "sagarkadam8081@gmail.com",
@@ -62,8 +64,18 @@ const hasFinePointer = () =>
 function scrollToTarget(selector) {
   const target = document.querySelector(selector);
   if (!target) return;
-  if (lenis) lenis.scrollTo(target, { duration: 1.4 });
+  if (lenis && !prefersReducedMotion()) lenis.scrollTo(target, { duration: 0.7 });
   else target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+
+function navigateToSection(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+  const heading = target.querySelector("h1, h2") || target;
+  if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
+  scrollToTarget(hash);
 }
 
 const hostOf = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
@@ -84,6 +96,7 @@ const navLinks = [
   ["Stack", "#stack"],
   ["Contact", "#contact"],
 ];
+const mobileNavLinks = [...navLinks.slice(0, 4), ["Services", "#services"], ...navLinks.slice(4)];
 
 const experience = [
   {
@@ -425,24 +438,29 @@ function useSmoothScroll(enabled) {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    const onClick = (event) => {
-      const link = event.target.closest('a[href^="#"]');
-      if (!link || link.hasAttribute("data-menu-link") || link.classList.contains("skip-link")) return;
-      const hash = link.getAttribute("href");
-      if (hash.length < 2 || !document.querySelector(hash)) return;
-      event.preventDefault();
-      scrollToTarget(hash);
-    };
-    document.addEventListener("click", onClick);
-
     return () => {
-      document.removeEventListener("click", onClick);
       gsap.ticker.remove(raf);
       gsap.ticker.lagSmoothing(500, 33);
       instance.destroy();
       lenis = null;
     };
   }, [enabled]);
+}
+
+function useSectionLinks() {
+  useEffect(() => {
+    const onClick = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest?.('a[href^="#"]');
+      if (!link || link.hasAttribute("data-menu-link") || link.classList.contains("skip-link")) return;
+      const hash = link.getAttribute("href");
+      if (!document.getElementById(hash.slice(1))) return;
+      event.preventDefault();
+      navigateToSection(hash);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 }
 
 function useMagnetic() {
@@ -630,10 +648,9 @@ function Cursor() {
   );
 }
 
-function Header({ menuOpen, onToggleMenu }) {
+function Header({ menuOpen, onToggleMenu, active }) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -648,25 +665,12 @@ function Header({ menuOpen, onToggleMenu }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const sections = document.querySelectorAll("main > section");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id || "");
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <header
+      inert={menuOpen}
       className={`site-header pointer-events-none fixed left-0 top-0 z-50 flex w-full items-start justify-between px-5 py-5 text-bone md:px-10 ${
         hidden && !menuOpen ? "is-hidden" : ""
-      } ${scrolled && !menuOpen ? "is-scrolled" : ""}`}
+      } ${scrolled && !menuOpen ? "is-scrolled" : ""} ${menuOpen ? "is-inactive" : ""}`}
     >
       <a className="nav-glass pointer-events-auto grid text-lg font-semibold leading-[0.82]" href="#top" aria-label="Home">
         <span>Sagar</span>
@@ -688,6 +692,14 @@ function Header({ menuOpen, onToggleMenu }) {
           );
         })}
       </nav>
+      <div className="pointer-events-auto flex items-center gap-2 md:hidden">
+      <button
+        type="button"
+        className="mobile-ask-button"
+        onClick={() => openAskAgent()}
+      >
+        <AgentGlyph size={19} /> Ask AI
+      </button>
       <button
         type="button"
         className="pointer-events-auto flex h-10 items-center gap-2 rounded-full border border-black/15 bg-white/75 px-4 text-[12px] font-medium backdrop-blur-xl md:hidden"
@@ -698,54 +710,85 @@ function Header({ menuOpen, onToggleMenu }) {
         {menuOpen ? "Close" : "Menu"}
         {menuOpen ? <X size={15} strokeWidth={3} /> : <Menu size={15} strokeWidth={3} />}
       </button>
+      </div>
     </header>
   );
 }
 
 function MobileMenu({ open, onClose }) {
-  const firstLinkRef = useRef(null);
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onChange = () => { if (desktop.matches && open) onClose(); };
+    onChange();
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, [open, onClose]);
 
   useEffect(() => {
     if (!open) return undefined;
     lenis?.stop();
     document.documentElement.style.overflow = "hidden";
-    const focusTimer = setTimeout(() => firstLinkRef.current?.focus(), 350);
-    const onKey = (event) => event.key === "Escape" && onClose();
+    const previousFocus = document.activeElement;
+    const focusFrame = requestAnimationFrame(() => closeRef.current?.focus());
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const items = [...(dialogRef.current?.querySelectorAll("a[href], button:not([disabled])") || [])];
+      if (!items.length) return;
+      if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault();
+        items.at(-1).focus();
+      } else if (!event.shiftKey && document.activeElement === items.at(-1)) {
+        event.preventDefault();
+        items[0].focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
-      clearTimeout(focusTimer);
+      window.cancelAnimationFrame(focusFrame);
       lenis?.start();
       document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", onKey);
+      if (previousFocus instanceof window.HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 
   const go = (event, href) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     onClose();
-    // Wait for the menu effect cleanup to restart Lenis before scrolling.
-    setTimeout(() => scrollToTarget(href), 60);
+    // Let the menu release the scroll lock before navigating.
+    setTimeout(() => navigateToSection(href), 0);
   };
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={dialogRef}
           id="mobile-menu"
-          className="fixed inset-0 z-[45] flex flex-col justify-between overflow-y-auto bg-[#ffffff] px-5 pb-8 pt-28 text-bone md:hidden"
+          className="fixed inset-0 z-[55] flex flex-col gap-6 overflow-y-auto bg-[#ffffff] px-5 pb-8 pt-5 text-bone md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
           initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
-          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         >
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-semibold tracking-tight">Sagar Kadam</span>
+            <button ref={closeRef} type="button" className="mobile-ask-button" onClick={onClose} aria-label="Close menu">
+              <X size={16} /> Close
+            </button>
+          </div>
           <nav className="grid gap-1" aria-label="Mobile navigation">
-            {navLinks.map(([label, href], index) => (
+            {mobileNavLinks.map(([label, href], index) => (
               <div key={href} className="overflow-hidden border-b border-black/10">
                 <motion.a
-                  ref={index === 0 ? firstLinkRef : undefined}
                   href={href}
                   data-menu-link
                   onClick={(event) => go(event, href)}
@@ -753,7 +796,7 @@ function MobileMenu({ open, onClose }) {
                   initial={{ y: "110%" }}
                   animate={{ y: "0%" }}
                   exit={{ y: "110%" }}
-                  transition={{ duration: 0.7, delay: 0.18 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.2, delay: index * 0.015, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <span className="text-xs font-medium text-signal">{String(index + 1).padStart(2, "0")}</span>
                   {label}
@@ -766,7 +809,7 @@ function MobileMenu({ open, onClose }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, delay: 0.55 }}
+            transition={{ duration: 0.2 }}
           >
             <a href={`mailto:${PROFILE.email}`} className="text-bone">
               {PROFILE.email}
@@ -1334,7 +1377,7 @@ function Stack() {
 
 function Services() {
   return (
-    <section className="service-section bg-paper px-4 py-24 text-bone md:px-10 md:py-36">
+    <section id="services" className="service-section bg-paper px-4 py-24 text-bone md:px-10 md:py-36">
       <div className="service-head rule-draw mb-12 grid gap-8 pb-10 md:mb-16 lg:grid-cols-[0.36fr_1fr] lg:items-start lg:gap-14">
         <p className="service-head-label text-sm font-medium text-bone/55 lg:pt-3">What I do</p>
         <h2 className="service-title text-[clamp(32px,4.6vw,72px)] font-semibold tracking-[-0.035em] leading-[1.02]">
@@ -1429,14 +1472,40 @@ function Services() {
 }
 
 function Work() {
+  const trackRef = useRef(null);
+  const [projectIndex, setProjectIndex] = useState(0);
+
+  const syncProjects = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const cards = [...track.children];
+    const firstLeft = cards[0]?.offsetLeft || 0;
+    const position = track.scrollLeft + firstLeft;
+    let nearest = 0;
+    cards.forEach((card, index) => {
+      if (Math.abs(card.offsetLeft - position) < Math.abs(cards[nearest].offsetLeft - position)) nearest = index;
+    });
+    setProjectIndex(nearest);
+  };
+
+  const moveProject = (direction) => {
+    const track = trackRef.current;
+    const next = track?.children[projectIndex + direction];
+    if (!next) return;
+    track.scrollTo({
+      left: next.offsetLeft - track.children[0].offsetLeft,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  };
+
   return (
     <section id="work" className="work-section overflow-hidden bg-ink text-bone">
       <div className="work-pin flex min-h-screen flex-col justify-center px-4 py-20 md:px-10 md:py-24 lg:py-[72px]">
         <div className="mb-8 grid gap-6 md:mb-10 lg:grid-cols-[0.36fr_1fr] lg:items-end lg:gap-14">
           <div className="work-meta">
             <p className="work-meta-item text-sm font-medium text-bone/60">Featured Work</p>
-            <p className="work-meta-item mt-2 text-xs font-medium text-bone/45 lg:hidden">
-              Scroll to explore ↓
+            <p className="work-meta-item mt-2 text-xs font-medium text-bone/45 md:hidden">
+              Swipe to explore →
             </p>
             <div className="work-meta-item mt-3 flex max-w-[180px] items-center gap-3 md:mt-5 lg:mt-6 lg:max-w-[260px]">
               <span className="work-progress-track relative h-[2px] flex-1 overflow-hidden bg-black/15">
@@ -1450,7 +1519,16 @@ function Work() {
             <span className="block text-bone/40">Code you can check.</span>
           </h2>
         </div>
+        <div className="work-controls" aria-label="Project controls">
+          <span aria-live="polite">{String(projectIndex + 1).padStart(2, "0")} / {projects.length}</span>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => moveProject(-1)} disabled={projectIndex === 0} aria-label="Previous project">←</button>
+            <button type="button" onClick={() => moveProject(1)} disabled={projectIndex === projects.length - 1} aria-label="Next project">→</button>
+          </div>
+        </div>
         <div
+          ref={trackRef}
+          onScroll={syncProjects}
           className="work-track flex gap-5 pb-2 will-change-transform"
           role="region"
           aria-label="Featured projects move horizontally as you scroll"
@@ -2065,7 +2143,7 @@ function useGsapAnimations(rootRef) {
       );
 
       const expCards = gsap.utils.toArray(".exp-card");
-      expCards.forEach((card, i) => {
+      expCards.forEach((card) => {
         gsap.fromTo(
           card.querySelectorAll(".exp-part"),
           { y: 32, opacity: 0 },
@@ -2104,7 +2182,6 @@ function useGsapAnimations(rootRef) {
         });
       };
       experienceStack.add("(min-width: 768px)", () => animateExperienceStack(104, 22));
-      experienceStack.add("(max-width: 767px)", () => animateExperienceStack(64, 12));
 
       // ---------- work ----------
       revealLines(".work-headline", ".work-section", "top 70%");
@@ -2186,7 +2263,7 @@ function useGsapAnimations(rootRef) {
         };
         const workMotion = gsap.matchMedia();
         workMotion.add("(min-width: 1024px)", addPinnedWorkMotion);
-        workMotion.add("(max-width: 1023px)", addPinnedWorkMotion);
+        workMotion.add("(min-width: 768px) and (max-width: 1023px)", addPinnedWorkMotion);
       }
 
       // ---------- capabilities (services) ----------
@@ -2411,10 +2488,13 @@ export default function App() {
     }
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const activeSection = useCurrentSection();
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const toggleMenu = useCallback(() => setMenuOpen((open) => !open), []);
 
   useSmoothScroll(motionEnabled);
+  useSectionLinks();
   useGsapAnimations(rootRef);
   useMagnetic();
   useSpotlight();
@@ -2429,8 +2509,9 @@ export default function App() {
         <ScrollProgress />
         <Cursor />
         <div className="grain" aria-hidden="true" />
-        <Header menuOpen={menuOpen} onToggleMenu={toggleMenu} />
+        <Header menuOpen={menuOpen} onToggleMenu={toggleMenu} active={activeSection} />
         <MobileMenu open={menuOpen} onClose={closeMenu} />
+        <SectionDock active={activeSection} hidden={menuOpen || assistantOpen} />
         <main id="main" tabIndex={-1}>
           <Hero />
           <Manifesto />
@@ -2442,7 +2523,7 @@ export default function App() {
           <Closing />
         </main>
         <Footer />
-        <AskAgent />
+        <AskAgent onOpenChange={setAssistantOpen} />
       </div>
     </MotionConfig>
   );

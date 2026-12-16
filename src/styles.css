@@ -1697,49 +1697,115 @@ main:focus {
     margin-top: 1rem;
   }
 
-  .experience-list {
-    gap: 0;
-  }
-
   .exp-card {
-    position: sticky;
-    top: calc(64px + var(--i) * 12px);
-    height: calc(100svh - 82px);
-    min-height: 0;
     padding-bottom: 0.75rem;
   }
 
   .exp-card-inner {
-    height: 100%;
+    height: auto;
     border-radius: 1.35rem;
-    transform-origin: top center;
+  }
+
+  .exp-card-shade {
+    border-radius: inherit;
   }
 
   .exp-card-inner > .grid {
-    height: 100%;
-    grid-template-rows: auto minmax(9rem, 1fr);
+    height: auto;
+    grid-template-rows: auto 1fr;
     gap: 0.85rem;
     padding: 1rem;
   }
 
+  .exp-card .exp-part:first-child {
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+  }
+
+  .exp-card .exp-part:first-child > .rounded-full {
+    padding-inline: 0.5rem;
+  }
+
   .exp-card h3 {
-    margin-top: 1.1rem;
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    margin-top: 0.9rem;
+    font-size: clamp(1.5rem, 6.4vw, 2rem);
+    line-height: 1.08;
+  }
+
+  .exp-card h3 + p {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .exp-card p.mt-5 {
+    margin-top: 0.8rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   .exp-card .exp-part.mt-auto {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
     padding-top: 0;
   }
 
   .exp-visual {
-    min-height: 9rem;
-    height: clamp(9rem, 22svh, 12rem);
+    min-height: clamp(9rem, 20svh, 12rem);
     border-radius: 1rem;
   }
 
-  .experience-list > [aria-hidden="true"] {
-    height: 16vh;
+  .exp-visual > .bg-white {
+    padding: 0.875rem;
+    justify-content: center;
+  }
+
+  .exp-visual .mock-float-b {
+    display: none;
+  }
+
+  .exp-visual .mock-float > :first-child {
+    padding: 0.75rem;
+  }
+
+  .exp-visual .mock-float .font-mono {
+    font-size: clamp(9px, 2.7vw, 11px);
+  }
+
+  .exp-visual:has(.mock-float) {
+    min-height: 19rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .exp-card {
+      --stack-top: calc(64px + var(--i) * 12px);
+      --dock-gap: calc(80px + max(10px, env(safe-area-inset-bottom, 0px)));
+      position: sticky;
+      top: var(--stack-top);
+      padding-bottom: calc(var(--dock-gap) + 1rem);
+    }
+
+    .exp-card-inner {
+      height: calc(100svh - var(--stack-top) - var(--dock-gap));
+      overflow: clip;
+    }
+
+    /* Preserve the inset while longer descriptions move through the card. */
+    .exp-card-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      border-block: 1rem solid #f5f5f7;
+    }
+
+    .exp-card-shade {
+      z-index: 2;
+    }
+
+    .exp-card-inner > .grid {
+      min-height: 100%;
+    }
   }
 
   .stack-card {
@@ -1966,11 +2032,6 @@ main:focus {
 
 @media (max-width: 767px) {
   .st-rail { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-  .exp-card { position: relative; top: auto; height: auto; }
-  .exp-card-inner, .exp-card-inner > .grid { height: auto; }
-  .exp-card-inner > .grid { grid-template-rows: auto auto; }
-  .exp-card .exp-visual { min-height: 190px; }
-  .exp-card p { -webkit-line-clamp: unset; }
   .work-pin { min-height: auto; padding: 5rem 0 3rem; }
   .work-pin > div:first-child { margin-bottom: 0.5rem; }
   .work-meta .work-meta-item:last-child { display: none; }

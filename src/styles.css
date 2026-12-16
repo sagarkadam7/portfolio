@@ -1871,3 +1871,139 @@ main:focus {
 }
 .st-orbit { z-index: 3; }
 .st-core { display: none; }
+
+.site-header.is-hidden:focus-within {
+  transform: none;
+}
+
+.site-header.is-inactive {
+  visibility: hidden;
+}
+
+.mobile-ask-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid rgba(29, 29, 31, 0.13);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(18px);
+}
+
+.section-dock { display: none; }
+.section-dock[hidden] { display: none !important; }
+.ask-backdrop { background: rgba(29, 29, 31, 0.23); }
+
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .section-dock {
+    position: fixed;
+    z-index: 40;
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    max-width: 510px;
+    margin-inline: auto;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 27px;
+    background: rgba(250, 250, 252, 0.92);
+    box-shadow: 0 12px 36px -12px rgba(29, 29, 31, 0.3), 0 1px 5px rgba(29, 29, 31, 0.08);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+  }
+  .section-dock a {
+    display: flex;
+    min-width: 0;
+    min-height: 56px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border-radius: 21px;
+    color: #56565c;
+    font-size: clamp(10px, 2.8vw, 12px);
+    font-weight: 550;
+    line-height: 1.2;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .section-dock__icon {
+    display: grid;
+    width: 36px;
+    height: 28px;
+    place-items: center;
+    border-radius: 999px;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .section-dock a[aria-current="location"] { color: #1d1d1f; font-weight: 700; }
+  .section-dock a[aria-current="location"] .section-dock__icon { background: #1d1d1f; color: white; }
+  .section-dock a[aria-current="location"] svg { animation: dock-select 200ms ease-out; }
+  .section-dock a:focus-visible, .mobile-ask-button:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 2px; }
+  .ask-launcher-wrap { display: none !important; }
+  #site-footer { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  .ask-panel { bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+}
+
+@keyframes dock-select {
+  50% { transform: translateY(-2px) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-dock a[aria-current="location"] svg { animation: none; }
+  .section-dock__icon, .site-header { transition: none; }
+}
+
+.work-controls { display: none; }
+
+@media (max-width: 767px) {
+  .st-rail { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .exp-card { position: relative; top: auto; height: auto; }
+  .exp-card-inner, .exp-card-inner > .grid { height: auto; }
+  .exp-card-inner > .grid { grid-template-rows: auto auto; }
+  .exp-card .exp-visual { min-height: 190px; }
+  .exp-card p { -webkit-line-clamp: unset; }
+  .work-pin { min-height: auto; padding: 5rem 0 3rem; }
+  .work-pin > div:first-child { margin-bottom: 0.5rem; }
+  .work-meta .work-meta-item:last-child { display: none; }
+  .work-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 1.125rem 0.75rem;
+    color: #56565c;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .work-controls button {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(29, 29, 31, 0.16);
+    border-radius: 50%;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    font-size: 18px;
+  }
+  .work-controls button:disabled { opacity: 0.35; }
+  .work-track {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 1.125rem;
+    scrollbar-width: none;
+    padding: 0.25rem max(1.125rem, calc(100vw - min(86vw, 22rem) - 1.125rem)) 0.5rem 1.125rem;
+  }
+  .work-track::-webkit-scrollbar { display: none; }
+  .work-track .project-card { scroll-snap-align: start; }
+}

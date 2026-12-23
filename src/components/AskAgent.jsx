@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { useCallback, useEffect, useRef, useState } from "react";
 import AgentGlyph from "./AgentGlyph.jsx";
-import { localAnswer, retrieve } from "./data/knowledge.js";
-import { ASK_OPEN_EVENT } from "./askEvents.js";
+import { localAnswer, retrieve } from "../data/knowledge.js";
+import { ASK_OPEN_EVENT } from "../lib/askEvents.js";
 
 const PORTRAIT = "/sagar-hero.png";
 const HINT_KEY = "sk-ask-hint";
@@ -113,7 +113,7 @@ function Launcher({ onOpen }) {
               <button
                 type="button"
                 onClick={() => setHint(false)}
-                className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full text-bone/45 transition-colors hover:text-bone"
+                className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full text-muted transition-colors hover:text-bone"
                 aria-label="Dismiss"
               >
                 <X size={13} strokeWidth={2.8} />
@@ -423,7 +423,7 @@ export default function AskAgent({ onOpenChange }) {
                       Online
                     </span>
                   </p>
-                  <p className="mt-1 text-[10px] font-medium text-bone/45">
+                  <p className="mt-1 text-[10px] font-medium text-muted">
                     {engine === "claude" ? "Live · Claude · cites sources" : "Grounded in his portfolio"}
                   </p>
                 </div>
@@ -463,7 +463,7 @@ export default function AskAgent({ onOpenChange }) {
                       {message.pending && !message.text ? (
                         <span className="inline-flex items-center gap-2 text-signal" aria-label="Thinking">
                           <AgentGlyph size={20} />
-                          <span className="text-[10px] font-medium text-bone/50">
+                          <span className="text-[10px] font-medium text-muted">
                             Retrieving
                           </span>
                         </span>
@@ -483,7 +483,7 @@ export default function AskAgent({ onOpenChange }) {
                               target={external && !href.startsWith("mailto:") ? "_blank" : undefined}
                               rel={external ? "noreferrer" : undefined}
                               onClick={external ? undefined : () => setOpen(false)}
-                              className="inline-flex items-center gap-1 rounded-full border border-black/12 px-2.5 py-1 text-[10px] font-medium text-bone/55 transition-colors hover:border-signal/60 hover:text-signal"
+                              className="inline-flex items-center gap-1 rounded-full border border-black/12 px-2.5 py-1 text-[10px] font-medium text-muted transition-colors hover:border-signal/60 hover:text-signal"
                             >
                               {external ? external.label : source.title}
                               <ArrowUpRight size={11} strokeWidth={3} />
@@ -523,7 +523,7 @@ export default function AskAgent({ onOpenChange }) {
                   onChange={(event) => setInput(event.target.value)}
                   maxLength={400}
                   placeholder="Ask about his work, stack, projects…"
-                  className="min-w-0 flex-1 bg-transparent text-sm font-medium text-bone placeholder:text-bone/35 focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-sm font-medium text-bone placeholder:text-muted focus:outline-none"
                   aria-label="Your question"
                 />
                 <button
@@ -535,7 +535,7 @@ export default function AskAgent({ onOpenChange }) {
                   <ArrowUp size={17} strokeWidth={3} />
                 </button>
               </div>
-              <p className="mt-2 px-2 text-[10px] font-medium text-bone/35">
+              <p className="mt-2 px-2 text-[10px] font-medium text-muted">
                 Answers come only from Sagar&apos;s portfolio. For anything else, email {" "}
                 <a className="underline hover:text-bone" href="mailto:sagarkadam8081@gmail.com">
                   sagarkadam8081@gmail.com

@@ -9,14 +9,15 @@ const vendor = {
   gsap: ["gsap", "lenis"],
 };
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   server: {
     port: 5173,
   },
   build: {
+    copyPublicDir: !isSsrBuild,
     rollupOptions: {
-      output: {
+      output: isSsrBuild ? {} : {
         manualChunks(id) {
           if (!id.includes("node_modules")) return undefined;
           for (const [name, pkgs] of Object.entries(vendor)) {
@@ -27,4 +28,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

@@ -1,6 +1,6 @@
-import { BY_AREA } from "./brandMarks.js";
+import { BY_AREA } from "../data/brandMarks.js";
 
-export function BrandIcon({ icon, size = 16, className = "" }) {
+export default function BrandIcon({ icon, size = 16, className = "" }) {
   return (
     <svg
       className={`brand-icon ${className}`}

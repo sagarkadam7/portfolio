@@ -68,11 +68,11 @@
 .gd-visitor { display: flex; align-items: center; gap: 14px; padding: 20px 0 12px; color: #6e6e73; }
 .gd-avatar { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border-radius: 50%; background: #e6e6eb; color: #1d1d1f; font-weight: 600; }
 .gd-name { color: #1d1d1f; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
-.gd-row { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; min-height: 42px; opacity: 0.35; transition: opacity 0.4s ease; }
+.gd-row { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; min-height: 42px; }
 .gd-row dt { color: #6e6e73; }
-.gd-row dd { font-weight: 500; }
+.gd-row dd { font-weight: 500; opacity: 0; transition: opacity 0.4s ease; }
 .gd-row .gd-note { display: flex; align-items: center; gap: 6px; color: #1f7a35; font-size: 13px; clip-path: inset(0 100% 0 0); transition: clip-path 0.5s var(--ease-out) 0.1s; }
-.gd-row[data-on="true"] { opacity: 1; }
+.gd-row[data-on="true"] dd { opacity: 1; }
 .gd-row[data-on="true"] .gd-note { clip-path: inset(0); }
 .gd-id { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gd-id s { position: relative; color: transparent; text-decoration: none; }
@@ -165,7 +165,7 @@
 .sc-scan { position: absolute; inset: 0; opacity: 0; background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0.55) 98%, #ffffff 100%); transform: translateY(-100%); }
 li[data-state="reading"] .sc-scan { opacity: 1; animation: sc-scan 0.7s cubic-bezier(0.4, 0, 0.3, 1) both; }
 @keyframes sc-scan { to { transform: translateY(100%); } }
-.sc-mark { position: absolute; right: 8px; top: 8px; display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: #1f8a3b; color: #ffffff; transform: scale(0); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.sc-mark { position: absolute; right: 8px; top: 8px; display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: #1f8a3b; color: #ffffff; transform: scale(0); transition: transform 0.4s var(--ease-out); }
 li[data-state="good"] .sc-mark, li[data-state="bad"] .sc-mark { transform: scale(1); }
 li[data-state="bad"] .sc-mark { background: #d70015; }
 .sc-swap { display: inline-flex; min-height: 44px; align-items: center; gap: 12px; margin-top: 12px; color: #f5f5f7; font-size: 15px !important; font-weight: 500 !important; text-align: left; }

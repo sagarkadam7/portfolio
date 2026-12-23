@@ -60,7 +60,7 @@ export default function GateDemo({ playing }) {
           </p>
           <p className="gd-inside">
             Inside now
-            <span className="gd-count" aria-label={answer === "in" ? "4" : "3"}>
+            <span className="gd-count" role="img" aria-label={answer === "in" ? "4" : "3"}>
               <span data-up={answer === "in"} aria-hidden="true">
                 <i>3</i>
                 <i>4</i>
@@ -84,7 +84,7 @@ export default function GateDemo({ playing }) {
             on={step >= 3}
             label="Aadhaar"
             value={
-              <span className="gd-id" aria-label="Ends in 4821">
+              <span className="gd-id" role="img" aria-label="Ends in 4821">
                 <s>XXXX</s> <s>XXXX</s> 4821
               </span>
             }

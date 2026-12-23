@@ -28,8 +28,8 @@ export default function Header({ menuOpen, onToggleMenu, active }) {
         hidden && !menuOpen ? "is-hidden" : ""
       } ${scrolled && !menuOpen ? "is-scrolled" : ""} ${menuOpen ? "is-inactive" : ""}`}
     >
-      <a className="nav-glass pointer-events-auto grid text-lg font-semibold leading-[0.82]" href="#top" aria-label="Sagar Kadam, back to top">
-        <span>Sagar</span>
+      <a className="nav-glass pointer-events-auto grid text-lg font-semibold leading-[0.82]" href="#top">
+        <span>Sagar </span>
         <span>Kadam</span>
       </a>
       <nav className="nav-glass pointer-events-auto hidden gap-9 text-sm font-medium md:flex" aria-label="Main navigation">

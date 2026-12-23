@@ -50,7 +50,7 @@ export const KNOWLEDGE = [
     link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
     keywords:
       "thinkhealth.in think health website site rebuild wix next.js nextjs seo lighthouse performance city pages schema structured data",
-    text: "Sagar rebuilt thinkhealth.in, Think Health's website, moving it from Wix to Next.js. In Lighthouse mobile tests every page scores 100 for SEO, home-page performance went from 55 to 89 and load time (LCP) from 13 s to 3.6 s. He added 8 city pages and rich structured data (Organization, LocalBusiness, Course, FAQ and more).",
+    text: "Sagar rebuilt thinkhealth.in, Think Health's website, moving it from Wix to Next.js. In Lighthouse mobile tests every page scores 100 for SEO, home-page performance went from 55 to 99 and the main content now loads in under 2 seconds instead of 13. He added 8 city pages and rich structured data (Organization, LocalBusiness, Course, FAQ and more).",
   },
   {
     id: "gatesmartx",
@@ -59,7 +59,7 @@ export const KNOWLEDGE = [
     link: { label: "gatesmartx.com", href: "https://gatesmartx.com" },
     keywords:
       "gatesmartx gate smartx premium hotel live client visitor visitors management security guard register whatsapp approval events material pass courier multi-tenant hotel office",
-    text: "GateSmartX, built by Sagar for Think Health, replaces the paper gate register. Visitors, event guests, material passes and couriers are checked in at the gate and approved by the host on WhatsApp in one tap, with a live view of who is on the premises. Each client runs its own private copy on its own address. It was built for one of India's premium hotels and is running live at their property. Live at gatesmartx.com.",
+    text: "GateSmartX, built by Sagar for Think Health, replaces the paper gate register. Visitors, event guests, material passes and couriers are checked in at the gate and approved by the host on WhatsApp in one tap, with a live view of who is on the premises. WhatsApp is the main channel, and Telegram, SMS and email work too. The first 8 Aadhaar digits are hidden before anything is saved, and each client runs its own private copy, so data never mixes. It is live at 10 five-star hotels across India. Site: gatesmartx.com.",
   },
   {
     id: "actionreadyx",
@@ -184,6 +184,13 @@ export const KNOWLEDGE = [
     text: `The best way to reach Sagar is email at ${CONTACT.email} or LinkedIn (linkedin.com/in/sagar-kadam-engineer7). His code is on GitHub at github.com/sagarkadam7. He's based in Pune, India and open to conversations.`,
   },
   {
+    id: "decisions",
+    title: "Decisions behind the products",
+    section: "#demos",
+    keywords: "decision decisions tradeoff trade-off architecture design choice reasoning safeguard privacy demo demos engineering judgement judgment",
+    text: "GateSmartX: hosts approve on WhatsApp, so there is no app to install, and Aadhaar digits are hidden before saving. AED Inspect: six guided photos read one label at a time, and a model it doesn't know goes to a person, not a guess. ActionReadyX: people reply SAFE on WhatsApp and the count stays open until every name is accounted for. You can try working models of all three in the Demos section.",
+  },
+  {
     id: "principles",
     title: "How he works",
     section: "#contact",
@@ -201,7 +208,7 @@ export const KNOWLEDGE = [
 ];
 
 const STOPWORDS = new Set(
-  "a an the is are was were be been being his he him her sagar kadam what which who whom whose how where when why does do did can could would should will to of in on for with and or at by from about any has have had it its this that these those me you your i my we our tell know show give list some there here also just than then them they as into more most much many very please does doing done get got".split(
+  "a an the is are was were be been being his he him her sagar kadam what which who whom whose how where when why does do did can could would should will to of in on for with and or at by from about any has have had it its this that these those me you your i my we our tell know show give list some there here also just than then them they as into more most much many very please does doing done worked best get got".split(
     " ",
   ),
 );

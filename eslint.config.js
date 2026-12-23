@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default [
-  { ignores: ["dist"] },
+  { ignores: ["dist", "dist-server"] },
   js.configs.recommended,
   {
     files: ["**/*.{js,jsx}"],
@@ -21,6 +21,7 @@ export default [
         setInterval: "readonly",
         clearInterval: "readonly",
         fetch: "readonly",
+        performance: "readonly",
         AbortController: "readonly",
         TextDecoder: "readonly",
         CustomEvent: "readonly",
@@ -59,5 +60,13 @@ export default [
         TextEncoder: "readonly",
       },
     },
+  },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: { globals: { console: "readonly" } },
+  },
+  {
+    files: ["src/entry-server.jsx"],
+    rules: { "react-refresh/only-export-components": "off" },
   },
 ];

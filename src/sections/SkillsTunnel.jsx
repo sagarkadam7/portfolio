@@ -7,9 +7,10 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { openAskAgent } from "./askEvents.js";
-import { brandFor } from "./brandMarks.js";
-import { BrandIcon } from "./brands.jsx";
+import BrandIcon from "../components/BrandIcon.jsx";
+import { brandFor } from "../data/brandMarks.js";
+import { openAskAgent } from "../lib/askEvents.js";
+import { scrollToTarget } from "../lib/scroll.js";
 
 // Work and tooling photos that fly past while the six skill chapters play.
 const PHOTOS = [
@@ -18,16 +19,6 @@ const PHOTOS = [
   ),
   "/projects/aedsmartx.webp",
   "/projects/aed-inspect.webp",
-];
-
-// Each chapter has its own light: accent colour and the giant word behind the art.
-const LOOK = [
-  { acc: "#1d1d1f", word: "AGENTS" },
-  { acc: "#1d1d1f", word: "MODELS" },
-  { acc: "#1d1d1f", word: "RAG" },
-  { acc: "#1d1d1f", word: "MERN" },
-  { acc: "#1d1d1f", word: "SEO" },
-  { acc: "#1d1d1f", word: "SHIP" },
 ];
 
 const SPAN = 0.42; // share of the scroll one photo takes to fly from far away to past the camera
@@ -70,10 +61,10 @@ const Check = () => (
 
 /**
  * Scroll-driven skills tunnel: the stage pins while photos fly past and the six
- * skill chapters take turns in the middle. Each chapter: copy on the left, its
- * icon core with orbiting tools in front of a giant word on the right.
+ * skill chapters take turns in the middle. Each chapter: copy on the left, a
+ * giant word with its tools in orbit on the right.
  */
-export default function SkillsTunnel({ groups, renderLogo, onJump }) {
+export default function SkillsTunnel({ groups }) {
   const root = useRef(null);
   const N = groups.length;
   const { scrollYProgress } = useScroll({ target: root, offset: ["start start", "end end"] });
@@ -131,7 +122,7 @@ export default function SkillsTunnel({ groups, renderLogo, onJump }) {
     const el = root.current;
     if (!el) return;
     const run = el.offsetHeight - window.innerHeight;
-    onJump(el.getBoundingClientRect().top + window.scrollY + run * ((k + 0.5) / N));
+    scrollToTarget(el.getBoundingClientRect().top + window.scrollY + run * ((k + 0.5) / N), { duration: 1.2 });
   };
 
   return (
@@ -145,13 +136,11 @@ export default function SkillsTunnel({ groups, renderLogo, onJump }) {
         <div className="st-center">
           {groups.map((g, k) => {
             const on = k === cur;
-            const look = LOOK[k % LOOK.length];
             const orbit = g.skills.slice(0, 6);
             return (
               <article
                 key={g.label}
                 className={`st-chap ${on ? "is-on" : ""}`}
-                style={{ "--acc": look.acc }}
                 aria-hidden={!on}
                 inert={!on}
               >
@@ -183,8 +172,8 @@ export default function SkillsTunnel({ groups, renderLogo, onJump }) {
                   </div>
                 </div>
 
-                <div className="st-art" aria-hidden="true" style={{ "--len": look.word.length }}>
-                  <span className="st-word">{look.word}</span>
+                <div className="st-art" aria-hidden="true" style={{ "--len": g.word.length }}>
+                  <span className="st-word">{g.word}</span>
                   <span className="st-disc" />
                   <div className="st-orbit" style={{ "--n": orbit.length }}>
                     {orbit.map((s, j) => (
@@ -196,7 +185,6 @@ export default function SkillsTunnel({ groups, renderLogo, onJump }) {
                       </span>
                     ))}
                   </div>
-                  <div className="st-core">{renderLogo(g.logo)}</div>
                 </div>
               </article>
             );

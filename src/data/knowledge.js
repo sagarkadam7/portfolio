@@ -18,12 +18,20 @@ export const KNOWLEDGE = [
   },
   {
     id: "now",
-    title: "Current role · Think Health",
+    title: "Where he works now · Think Health",
     section: "#experience",
     link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
     keywords:
-      "current job role now today work working employer company think health care safety full stack engineer present building",
+      "current job role now today work working employer company experience think health healthcare care safety full stack engineer present building",
     text: "Sagar is currently an AI Full Stack Engineer at Think Health Care & Safety in Pune, a health and safety company that supplies AEDs and first-aid kits and runs certified safety training. He leads product and engineering there, from scoping and priorities to build decisions and running things in production. He rebuilt thinkhealth.in and built AED SmartX, AED Inspect, GateSmartX, ActionReadyX and CPRSeekho.",
+  },
+  {
+    id: "products",
+    title: "Products and projects",
+    section: "#work",
+    keywords:
+      "products product projects project portfolio apps built builds shipped made list examples everything all biggest achievement achievements",
+    text: "At Think Health, Sagar leads and builds GateSmartX (live at 10 five-star hotels), AED SmartX (10,000+ accounts), AED Inspect, ActionReadyX, thinkhealth.in and CPRSeekho. At SageAlpha he built Call IQ. He also made the AI Mock Interview platform and an automated media pipeline. Each one has a card in the Work section, and four have a demo you can play with.",
   },
   {
     id: "aed-smartx",
@@ -168,7 +176,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "earlier",
-    title: "Earlier experience",
+    title: "Earlier roles",
     section: "#experience",
     keywords:
       "internship internships scalefull gssoc girlscript open source contributor react intern experience history earlier year years",
@@ -192,7 +200,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "principles",
-    title: "How he works",
+    title: "How he leads",
     section: "#contact",
     keywords: "principle principles how work team approach value values philosophy process culture",
     text: "How he leads the work: start with the business problem and pick the tech after. Make the call, write down why, and own the result. Keep clients and teammates in the loop, with short updates and no surprises. If there's AI in it, show where answers come from and what happens when it fails. And stay with it from scope to support, so nothing gets dropped.",
@@ -208,7 +216,7 @@ export const KNOWLEDGE = [
 ];
 
 const STOPWORDS = new Set(
-  "a an the is are was were be been being his he him her sagar kadam what which who whom whose how where when why does do did can could would should will to of in on for with and or at by from about any has have had it its this that these those me you your i my we our tell know show give list some there here also just than then them they as into more most much many very please does doing done worked best get got".split(
+  "a an the is are was were be been being his he him her sagar kadam what which who whom whose how where when why does do did can could would should will to of in on for with and or at by from about any has have had it its this that these those me you your i my we our tell know show give list some there here also just than then them they as into more most much many very please does doing done worked use uses used using best get got see want like need looking look let make".split(
     " ",
   ),
 );
@@ -223,21 +231,45 @@ export function tokenize(text) {
   return text
     .toLowerCase()
     .replace(/\.js\b/g, "js")
+    .replace(/['’](s|re|ve|ll|d|m|t)\b/g, "")
     .split(/[^a-z0-9+#]+/)
-    .filter((token) => token && !STOPWORDS.has(token))
+    .filter((token) => token.length > 1 && !STOPWORDS.has(token))
     .map(stem);
 }
 
 // BM25 over title + keywords (weighted double) + text.
 const docs = KNOWLEDGE.map((chunk) => tokenize(`${chunk.title} ${chunk.keywords} ${chunk.keywords} ${chunk.text}`));
+const titles = KNOWLEDGE.map((chunk) => new Set(tokenize(chunk.title)));
 const avgLength = docs.reduce((sum, doc) => sum + doc.length, 0) / docs.length;
 const documentFrequency = new Map();
 docs.forEach((doc) => {
   new Set(doc).forEach((term) => documentFrequency.set(term, (documentFrequency.get(term) || 0) + 1));
 });
 
+// Rare words say more about a question than common ones.
+const weight = (term) => {
+  const df = documentFrequency.get(term) || 0;
+  return Math.log(1 + (docs.length - df + 0.5) / (df + 0.5));
+};
+
+// "How does the gate work?" is about the gate. "Where does he work?" really is about work.
+const FILLER = new Set(["work", "open"]);
+function termsOf(query) {
+  const all = [...new Set(tokenize(query))];
+  const telling = all.filter((term) => !FILLER.has(term));
+  return telling.length ? telling : all;
+}
+
+/** How much of the question one note covers, from 0 to 1. Words my notes never use count double. */
+function coverage(query, chunk) {
+  const doc = docs[KNOWLEDGE.indexOf(chunk)];
+  const terms = termsOf(query);
+  const sum = (list) => list.reduce((total, term) => total + weight(term) * (documentFrequency.has(term) ? 1 : 2), 0);
+  return sum(terms.filter((term) => doc.includes(term))) / sum(terms);
+}
+
 export function retrieve(query, limit = 3) {
-  const terms = [...new Set(tokenize(query))];
+  const terms = termsOf(query);
   if (!terms.length) return [];
   const k1 = 1.2;
   const b = 0.75;
@@ -245,11 +277,11 @@ export function retrieve(query, limit = 3) {
     .map((doc, index) => {
       let score = 0;
       for (const term of terms) {
-        const df = documentFrequency.get(term);
-        if (!df) continue;
         const tf = doc.filter((token) => token === term).length;
-        const idf = Math.log(1 + (docs.length - df + 0.5) / (df + 0.5));
-        score += (idf * tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * doc.length) / avgLength));
+        if (!tf) continue;
+        score += (weight(term) * tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * doc.length) / avgLength));
+        // A note named after the thing asked about beats one that only mentions it.
+        if (titles[index].has(term) && weight(term) > 0.9) score += weight(term) * 1.5;
       }
       return { chunk: KNOWLEDGE[index], score };
     })
@@ -271,7 +303,8 @@ export function localAnswer(question) {
   }
 
   const results = retrieve(trimmed, 3);
-  if (!results.length || results[0].score < 1) {
+  // Touching on one word of the question is not the same as answering it.
+  if (!results.length || results[0].score < 1 || coverage(trimmed, results[0].chunk) < 0.36) {
     return {
       text: `I don't have that in Sagar's portfolio. I can tell you about his current work at Think Health, his AI stack (agents, LLMs, RAG), his projects, or how to contact him. You can also email him at ${CONTACT.email}.`,
       sources: [KNOWLEDGE.find((chunk) => chunk.id === "contact")],
@@ -281,7 +314,7 @@ export function localAnswer(question) {
   const [top, second] = results;
   const picked = [top.chunk];
   // Only merge a second passage when it is nearly as relevant; otherwise answers get repetitive.
-  if (second && second.score >= top.score * 0.85) picked.push(second.chunk);
+  if (second && second.score >= top.score * 0.9) picked.push(second.chunk);
   return { text: picked.map((chunk) => chunk.text).join(" "), sources: picked };
 }
 

@@ -1,12 +1,10 @@
 import {
-  siAnthropic,
   siClaude,
   siCursor,
   siExpress,
   siGithubcopilot,
   siGooglegemini,
   siGooglesearchconsole,
-  siHuggingface,
   siLangchain,
   siLanggraph,
   siLighthouse,
@@ -52,16 +50,6 @@ const BY_SKILL = {
   "GitHub Copilot": siGithubcopilot,
   v0: siV0,
   Perplexity: siPerplexity,
-};
-
-// Four marks per skill area, shown together as the area's badge.
-export const BY_AREA = {
-  agentic: [siLanggraph, siLangchain, siModelcontextprotocol, siAnthropic],
-  llm: [siOllama, siMeta, siClaude, siGooglegemini],
-  rag: [siPostgresql, siHuggingface, siLangchain, siOllama],
-  mern: [siMongodb, siExpress, siReact, siNodedotjs],
-  seo: [siNextdotjs, siVercel, siGooglesearchconsole, siLighthouse],
-  frontend: [siClaude, siCursor, siGithubcopilot, siV0],
 };
 
 export const brandFor = (skill) => BY_SKILL[skill];

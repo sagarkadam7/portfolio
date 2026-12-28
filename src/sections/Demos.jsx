@@ -1,24 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
-import SectionHead from "../components/SectionHead.jsx";
 import { LINKS } from "../data/content.js";
-import AskDemo from "./demos/AskDemo.jsx";
-import EvacuateDemo from "./demos/EvacuateDemo.jsx";
-import GateDemo from "./demos/GateDemo.jsx";
 import InspectDemo from "./demos/InspectDemo.jsx";
 import "./demos/demos.css";
 
+// The first demo ships with the page. The rest download when the section comes into view.
+const later = [
+  () => import("./demos/GateDemo.jsx"),
+  () => import("./demos/EvacuateDemo.jsx"),
+  () => import("./demos/AskDemo.jsx"),
+];
+const [GateDemo, EvacuateDemo, AskDemo] = later.map(lazy);
+
 const demos = [
-  {
-    id: "gate",
-    name: "GateSmartX",
-    line: "Approve a hotel visitor from WhatsApp.",
-    link: { label: "gatesmartx.com", href: LINKS.gateSmartx },
-    Demo: GateDemo,
-    problem: "A paper register can't tell you who is inside.",
-    decision: "The host says yes on WhatsApp. There is no app to install and no password to remember.",
-    safeguard: "Eight Aadhaar digits are blacked out before anything is saved, and every hotel runs its own private copy.",
-  },
   {
     id: "inspect",
     name: "AED Inspect",
@@ -28,6 +22,16 @@ const demos = [
     problem: "A defibrillator tests itself, but it can't see that its spare pads have expired.",
     decision: "Six guided photos, matched to the exact model. The AI reads one label at a time.",
     safeguard: "If a model isn't on the list, it goes to a person on the team instead of a guess.",
+  },
+  {
+    id: "gate",
+    name: "GateSmartX",
+    line: "Approve a hotel visitor from WhatsApp.",
+    link: { label: "gatesmartx.com", href: LINKS.gateSmartx },
+    Demo: GateDemo,
+    problem: "A paper register can't tell you who is inside.",
+    decision: "The host says yes on WhatsApp. There is no app to install and no password to remember.",
+    safeguard: "Eight Aadhaar digits are blacked out before anything is saved, and every hotel runs its own private copy.",
   },
   {
     id: "evacuate",
@@ -59,19 +63,22 @@ export default function Demos() {
   const tabRefs = useRef([]);
   const demo = demos[active];
 
-  // Nothing plays until there is someone looking at it.
+  // Nothing plays until there is someone looking at it, and it rests when they leave.
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        setSeen(true);
+        entry.target.toggleAttribute("data-resting", !entry.isIntersecting);
+        if (entry.intersectionRatio >= 0.35) setSeen(true);
       },
-      { threshold: 0.35 },
+      { threshold: [0, 0.35] },
     );
     observer.observe(stageRef.current);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (seen) later.forEach((load) => load());
+  }, [seen]);
 
   const onKeyDown = (event) => {
     const last = demos.length - 1;
@@ -90,8 +97,11 @@ export default function Demos() {
   };
 
   return (
-    <section id="demos" className="demos-section relative bg-ink px-4 py-24 text-bone md:px-10 md:py-32">
-      <SectionHead name="demos" className="mb-8 md:mb-10" label="Demos" title="Try what I built." tail="See why it works this way." />
+    <section id="demos" className="demos">
+      <div className="dm-head">
+        <h2 className="section-title demos-title">Don&apos;t take my word for it.</h2>
+        <p>Four things I built, working on this page. Press anything.</p>
+      </div>
 
       <div ref={stageRef} className="dm-stage">
         <div className="dm-tabs" role="tablist" aria-label="Products to try" onKeyDown={onKeyDown}>
@@ -119,7 +129,9 @@ export default function Demos() {
         <div className="dm-panel" id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${demo.id}`}>
           <p className="dm-line">{demo.line}</p>
           <div className="dm-view" key={`${demo.id}-${take}`}>
-            <demo.Demo playing={seen} />
+            <Suspense fallback={null}>
+              <demo.Demo playing={seen} />
+            </Suspense>
           </div>
           <div className="dm-foot">
             <span>{demo.real ? "Real search, running on your device" : "Working model with sample data"}</span>

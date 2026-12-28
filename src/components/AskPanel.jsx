@@ -1,21 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, X } from "lucide-react";
-import AgentGlyph from "./AgentGlyph.jsx";
 import { localAnswer, retrieve } from "../data/knowledge.js";
 import { useDialog } from "../lib/useDialog.js";
 
-const SUGGESTIONS = [
-  "What is he building right now?",
-  "What's his AI stack?",
-  "Tell me about AED Inspect",
-  "How can I contact him?",
-];
-
-const WELCOME = {
-  role: "assistant",
-  text: "Hi, I'm Sagar's AI assistant. Ask me about his work, his AI stack, his projects, or how to reach him.",
-  sources: [],
-};
+const SUGGESTIONS = ["What is Sagar building now?", "How does the RAG here work?", "Tell me about AED Inspect", "How do I hire Sagar?"];
 
 const LINK_PATTERN =
   /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+|\b(?:[\w-]+\.)+(?:com|in|ai|app|net|dev)(?:\/[^\s)]*)?)/g;
@@ -63,7 +51,7 @@ function Sources({ items, onLeave }) {
 
 export default function AskPanel({ open, question, onClose }) {
   const dialogRef = useDialog(open);
-  const [messages, setMessages] = useState([WELCOME]);
+  const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [engine, setEngine] = useState("local");
@@ -136,9 +124,7 @@ export default function AskPanel({ open, question, onClose }) {
       setBusy(true);
       setInput("");
 
-      const history = [...messagesRef.current, { role: "user", text }]
-        .filter((message) => message !== WELCOME)
-        .map((message) => ({ role: message.role, content: message.text }));
+      const history = [...messagesRef.current, { role: "user", text }].map((message) => ({ role: message.role, content: message.text }));
 
       setMessages((current) => [
         ...current,
@@ -174,11 +160,14 @@ export default function AskPanel({ open, question, onClose }) {
     listRef.current.scrollTop = listRef.current.scrollHeight;
   }, [messages]);
 
+  // Each question becomes a headline with its answer under it.
+  const turns = messages.flatMap((message, index) => (message.role === "user" ? [{ asked: message.text, reply: messages[index + 1] }] : []));
+
   return (
     <dialog
       ref={dialogRef}
       className="ask-panel"
-      aria-label="Ask Sagar's AI assistant"
+      aria-label="Ask about my work"
       data-lenis-prevent
       onClose={onClose}
       // The dialog's own box is only hit when the click lands on the backdrop.
@@ -186,42 +175,32 @@ export default function AskPanel({ open, question, onClose }) {
     >
       <div className="ask-body">
         <header>
-          <img src="/img/sagar-avatar.webp" alt="" width="44" height="44" />
-          <div>
-            <p>Sagar&apos;s AI</p>
-            <p>{engine === "claude" ? "Claude, answering from his notes" : "Answers from his notes"}</p>
-          </div>
-          <button type="button" onClick={onClose} aria-label="Close assistant">
-            <X size={18} strokeWidth={2.2} />
+          <p>{engine === "claude" ? "Claude, reading only my notes" : "Answered from my own notes"}</p>
+          <button type="button" onClick={onClose} aria-label="Close">
+            <X size={26} strokeWidth={2.2} />
           </button>
         </header>
 
         <div ref={listRef} className="ask-list" aria-live="polite">
-          {messages.map((message, index) => (
-            <div key={index} className="ask-message" data-from={message.role}>
-              <div className="ask-bubble">
-                {message.pending && !message.text ? (
-                  <span className="inline-flex items-center gap-2 text-muted">
-                    <AgentGlyph size={20} busy /> Searching his notes
-                  </span>
-                ) : (
-                  <RichText text={message.text} />
-                )}
+          {!turns.length && (
+            <>
+              <h2>Ask me anything about the work.</h2>
+              <div className="ask-suggestions">
+                {SUGGESTIONS.map((suggestion) => (
+                  <button key={suggestion} type="button" onClick={() => ask(suggestion)}>
+                    {suggestion} <ArrowUpRight size={24} strokeWidth={2.2} aria-hidden="true" />
+                  </button>
+                ))}
               </div>
-              {message.role === "assistant" && !message.pending && message.sources.length > 0 && (
-                <Sources items={message.sources} onLeave={onClose} />
-              )}
-            </div>
-          ))}
-          {messages.length === 1 && (
-            <div className="ask-suggestions">
-              {SUGGESTIONS.map((suggestion) => (
-                <button key={suggestion} type="button" onClick={() => ask(suggestion)}>
-                  {suggestion}
-                </button>
-              ))}
-            </div>
+            </>
           )}
+          {turns.map(({ asked, reply }, index) => (
+            <section key={index} className="ask-turn">
+              <h3>{asked}</h3>
+              <p>{reply?.text ? <RichText text={reply.text.replace(/'/g, "’")} /> : "Reading my notes"}</p>
+              {reply && !reply.pending && reply.sources.length > 0 && <Sources items={reply.sources} onLeave={onClose} />}
+            </section>
+          ))}
         </div>
 
         <form
@@ -235,13 +214,13 @@ export default function AskPanel({ open, question, onClose }) {
             value={input}
             onChange={(event) => setInput(event.target.value)}
             maxLength={400}
-            placeholder="Ask about his work"
+            placeholder={turns.length ? "Ask something else" : "Type a question"}
             aria-label="Your question"
             autoComplete="off"
             enterKeyHint="send"
           />
           <button type="submit" disabled={busy || !input.trim()} aria-label="Send question">
-            <ArrowUp size={18} strokeWidth={2.6} />
+            <ArrowUp size={24} strokeWidth={2.4} />
           </button>
         </form>
       </div>

@@ -1,3 +1,4 @@
+import { Fragment, useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import SwapIcon from "../components/SwapIcon.jsx";
 import { earlierRoles, experience } from "../data/content.js";
@@ -36,7 +37,7 @@ function Sheet({ role }) {
   const [bg, fg] = role.tone ?? ["#e6e6e8", "#1d1d1f"];
   return (
     <article className="xp-sheet" style={{ "--bg": bg, "--fg": fg }}>
-      <div className="xp-inner">
+      <div className="xp-inner scrub scrub--cover">
         <div className="xp-copy">
           <p className="xp-when">
             {role.current && <span className="exp-live" aria-hidden="true" />}
@@ -57,17 +58,32 @@ function Sheet({ role }) {
           <figcaption>{role.caption}</figcaption>
         </figure>
       </div>
-      <div className="xp-shade" aria-hidden="true" />
+      <div className="xp-shade scrub scrub--cover" aria-hidden="true" />
     </article>
   );
 }
 
 export default function Experience() {
+  const rootRef = useRef(null);
+
+  // Each sheet holds still once its last line has been read, so it needs to know its own height.
+  useEffect(() => {
+    const resized = new window.ResizeObserver((entries) => {
+      entries.forEach(({ target }) => target.style.setProperty("--h", `${target.offsetHeight}px`));
+    });
+    rootRef.current.querySelectorAll(".xp-sheet").forEach((sheet) => resized.observe(sheet));
+    return () => resized.disconnect();
+  }, []);
+
   return (
-    <section id="experience" className="xp">
+    <section id="experience" ref={rootRef} className="xp">
       <h2 className="section-title xp-title">From intern to leading six products.</h2>
-      {experience.map((role) => (
-        <Sheet key={role.company} role={role} />
+      {experience.map((role, index) => (
+        <Fragment key={role.company}>
+          {/* Marks where the next sheet starts to slide over the one before it. */}
+          {index > 0 && <span className="xp-next" data-scrub="cover" aria-hidden="true" />}
+          <Sheet role={role} />
+        </Fragment>
       ))}
       <div className="xp-earlier">
         <h3>And where it started.</h3>

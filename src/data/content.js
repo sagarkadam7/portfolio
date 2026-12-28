@@ -34,7 +34,7 @@ export const mobileNavLinks = [...navLinks.slice(0, 4), ["How I work", "#stack"]
 
 // Every product has a 1280 and a 640 px shot in /img/products. The ones with a public site
 // also have a sharper one and a phone-sized one, captured from the live page.
-const SHARP = ["gatesmartx", "aedsmartx", "aed-inspect", "thinkhealth", "calliq"];
+const SHARP = ["gatesmartx", "aedsmartx", "aed-inspect", "actionreadyx", "thinkhealth", "calliq", "mock-interview"];
 export const shot = (name) => ({
   src: `/img/products/${name}-1280.webp`,
   srcSet: [640, 1280, ...(SHARP.includes(name) ? [1920] : [])].map((w) => `/img/products/${name}-${w}.webp ${w}w`).join(", "),
@@ -52,7 +52,7 @@ export const experience = [
     results: [
       { name: "GateSmartX", href: LINKS.gateSmartx, text: "Live at 10 five-star hotels" },
       { name: "AED SmartX", href: LINKS.aedSmartx, text: "10,000+ accounts registered" },
-      { name: "AED Inspect", href: LINKS.aedInspect, text: "AI checks a defibrillator in 3 minutes" },
+      { name: "AED Inspect", href: LINKS.aedInspect, text: "AI reads six photos in 3 minutes" },
       { name: "ActionReadyX", href: LINKS.actionReadyx, text: "Live at a premium hotel" },
       { name: "thinkhealth.in", href: LINKS.thinkHealth, text: "Off Wix. Mobile speed 55 to 99" },
       { name: "CPRSeekho", text: "Online CPR course, launching soon" },
@@ -93,6 +93,7 @@ export const earlierRoles = [
 // Strongest proof first. Private client work links to the live product, not to code.
 export const projects = [
   {
+    id: "gatesmartx",
     title: "GateSmartX",
     tone: ["#0f0e0a", "#f6f1e4"],
     phone: true,
@@ -104,6 +105,7 @@ export const projects = [
     live: LINKS.gateSmartx,
   },
   {
+    id: "aedsmartx",
     title: "AED SmartX",
     tone: ["#dfecf0", "#0a3a4d"],
     phone: true,
@@ -111,26 +113,32 @@ export const projects = [
     image: "aedsmartx",
     host: "aedsmartx.com",
     status: "10,000+ accounts",
-    text: "Marriott, Hyatt and Oberoi hotels use it to look after their defibrillators. Inspections, expiry alerts, training certificates and compliance in one place.",
+    text: "Marriott, Hyatt and Oberoi hotels run their safety equipment on it. Inspections, expiry alerts, training certificates and compliance in one place.",
     stack: "Full Stack · Health Tech · SaaS",
     live: LINKS.aedSmartx,
   },
   {
+    id: "aed-inspect",
     title: "AED Inspect",
-    tone: ["#f6f7fa", "#1d1d1f"],
+    tone: ["#0b4350", "#f0fafb"],
     phone: true,
+    whole: "phone",
     image: "aed-inspect",
+    film: true,
     host: "inspector.aedsmartx.com",
     status: "Live, free to use",
-    text: "Photograph six parts of a defibrillator. The AI reads every label, says whether it would work in an emergency, and emails a PDF report.",
+    text: "Take six photos of a life-saving device. The AI reads every label, says whether it would work in an emergency, and emails a PDF report.",
     stack: "AI Vision · PDF Reports",
     live: LINKS.aedInspect,
   },
   {
+    id: "actionreadyx",
     title: "ActionReadyX",
-    tone: ["#0b1526", "#eef4ff"],
-    at: "0 0",
+    tone: ["#f79a1e", "#1c0709"],
+    phone: true,
+    whole: "always",
     image: "actionreadyx",
+    film: true,
     host: "ActionReadyX",
     status: "Live at a premium hotel",
     text: "Who can respond right now? A live response board, a one-tap evacuation alert, and a muster count that runs until everyone is safe.",
@@ -138,6 +146,7 @@ export const projects = [
     live: LINKS.actionReadyx,
   },
   {
+    id: "thinkhealth",
     title: "thinkhealth.in",
     tone: ["#02070f", "#f2f6fb"],
     phone: true,
@@ -150,6 +159,7 @@ export const projects = [
     live: LINKS.thinkHealth,
   },
   {
+    id: "calliq",
     title: "Call IQ",
     tone: ["#190d23", "#fbeef8"],
     at: "0 0",
@@ -161,6 +171,7 @@ export const projects = [
     live: LINKS.callIq,
   },
   {
+    id: "cprseekho",
     title: "CPRSeekho",
     tone: ["#4d4030", "#fbf5ea"],
     at: "20% 0",
@@ -172,10 +183,13 @@ export const projects = [
     cta: { label: "Ask for a demo", href: "#contact" },
   },
   {
+    id: "interview",
     title: "AI Mock Interview",
-    tone: ["#f3eef7", "#1d1426"],
-    at: "0 0",
+    tone: ["#5423c4", "#f6f1ff"],
+    phone: true,
+    whole: "always",
     image: "mock-interview",
+    film: true,
     host: "InterviewAI",
     status: "Live, code on GitHub",
     text: "Paste in a job description and Gemini runs a technical interview built around it, scores your answers and hands you a PDF report.",
@@ -184,8 +198,10 @@ export const projects = [
     repo: "https://github.com/sagarkadam7/mock-interview-ai",
   },
   {
+    id: "pipeline",
     title: "Automated Media Pipeline",
     tone: ["#ffffff", "#1d1d1f"],
+    at: "82% 0",
     picture: "/img/pipeline-yt.svg",
     host: "Script to YouTube",
     status: "A person approves",
@@ -236,6 +252,15 @@ export const skillSteps = [
     label: "RAG + GenAI",
     title: "Context-aware AI systems",
     body: "AI that answers from your own documents instead of guessing. The assistant on this site works the same way: it only answers from notes I wrote.",
+    // What every answer goes through. The model beside the text plays these six in order.
+    pipeline: [
+      ["Split", "Cut by meaning, with a little overlap"],
+      ["Embed", "Each piece becomes a point in pgvector (HNSW)"],
+      ["Search", "By keyword (BM25) and by meaning, merged with RRF"],
+      ["Rerank", "A cross-encoder reads the top 50 and keeps 5"],
+      ["Answer", "Only from those 5, source shown. No match, no answer"],
+      ["Test", "Recall@5 and faithfulness, on a fixed question set"],
+    ],
     tools: ["LlamaIndex", "pgvector", "Pinecone", "Chroma", "Embeddings", "Reranking"],
     proof: { label: "Ask the AI on this site", ask: "How does Sagar build RAG?" },
   },
@@ -294,10 +319,10 @@ export const principles = [
     proof: { label: "See the role", href: "#experience" },
   },
   {
-    say: "If there's AI in it, show where answers come from",
+    say: "If there’s AI in it, show where answers come from",
     then: "and what happens when it fails.",
-    note: "The assistant here names the notes it used, and says so when it doesn't know.",
-    proof: { label: "Try to trip it up", ask: "What is Sagar's favourite film?" },
+    note: "The assistant here names the notes it used, and says so when it doesn’t know.",
+    proof: { label: "Try to trip it up", ask: "What is Sagar’s favourite film?" },
   },
   {
     say: "Stay with it from scope to support,",

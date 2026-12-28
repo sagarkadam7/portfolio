@@ -1,3 +1,4 @@
+import "./pulse.css";
 import { drawLetter, setLine } from "./letters.js";
 
 const REST = 190;

@@ -27,7 +27,7 @@ export default function Contact() {
     <section id="contact" className="end">
       <div className="end-copy">
         <h2 className="section-title end-title">Got something that has to work?</h2>
-        <p className="end-say">A role, a product, or an AI you can&apos;t trust yet. Write to me.</p>
+        <p className="end-say">A role, a product, or an AI you can’t trust yet. Write to me.</p>
         <div className="end-mail">
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
           <button type="button" onClick={copyEmail}>

@@ -50,7 +50,7 @@ export default function Measured() {
   return (
     <div className="measured">
       <div className="measured-intro">
-        <h3>This page has vital signs too.</h3>
+        <h3>This page passes its own test.</h3>
         <p>Measured on your device, just now.</p>
         <Proof label="Read its code" href="https://github.com/sagarkadam7/portfolio" />
       </div>

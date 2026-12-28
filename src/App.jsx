@@ -7,7 +7,9 @@ import SectionDock from "./components/SectionDock.jsx";
 import { useSectionLinks } from "./lib/scroll.js";
 import { useCurrentSection } from "./lib/useCurrentSection.js";
 import { useEagerImages } from "./lib/useEagerImages.js";
-import { useSiteMotion } from "./motion/useSiteMotion.js";
+import { useScrub } from "./lib/useScrub.js";
+import { useSmoothScroll } from "./lib/useSmoothScroll.js";
+import { useReveals } from "./motion/useReveals.js";
 import About from "./sections/About.jsx";
 import Contact from "./sections/Contact.jsx";
 import Demos from "./sections/Demos.jsx";
@@ -27,7 +29,9 @@ export default function App() {
 
   useSectionLinks();
   useEagerImages();
-  useSiteMotion(rootRef);
+  useSmoothScroll();
+  useScrub(rootRef);
+  useReveals(rootRef);
 
   return (
     <div ref={rootRef} className="min-h-screen bg-ink font-display text-bone">

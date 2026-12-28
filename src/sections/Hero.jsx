@@ -1,84 +1,151 @@
-import { useRef } from "react";
-import { ArrowDown } from "lucide-react";
-import SwapIcon from "../components/SwapIcon.jsx";
-import PulseName from "../pulse/PulseName.jsx";
-import Word from "../pulse/Word.jsx";
-import { useOpening } from "../pulse/useOpening.js";
-import "../pulse/pulse.css";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { scenes } from "../hero/scenes.js";
+import { useStage } from "../hero/useStage.js";
+import { prefersReducedMotion } from "../lib/device.js";
+import "../hero/hero.css";
 
-// Each line rises out of its own mask, so the lines are set by hand.
-function Lines({ children }) {
+const HOLD = 320; // a press longer than this pauses the film instead of turning the page
+const label = ({ word, join = " " }) => word.join(join);
+
+function Word({ word, join, wide, long }) {
+  let n = 0;
   return (
-    <p className="pl-big">
-      {children.map((line, i) => (
-        <span key={line} className="pl-row" style={{ "--i": i }}>
-          <span>{line} </span>
+    <span className="hero-word" style={{ "--wide": wide, "--long": long, "--lines": word.length, "--gap": join === "" ? "-0.17em" : "0.1em" }}>
+      {word.map((part) => (
+        <span className="hero-line" key={part}>
+          {[...part].map((letter) => (
+            <i key={n} style={{ "--n": n++ }}>
+              {letter}
+            </i>
+          ))}
         </span>
       ))}
-    </p>
+    </span>
+  );
+}
+
+function Screen({ kind, src }) {
+  return (
+    <div className={`hero-side is-${kind} scrub`}>
+      <div className="hero-screen">
+        <img src={`/img/${src}.webp`} alt="" draggable="false" loading={kind === "computer" ? "lazy" : undefined} />
+      </div>
+    </div>
   );
 }
 
 export default function Hero() {
-  const rootRef = useRef(null);
-  useOpening(rootRef);
+  const stageRef = useRef(null);
+  const press = useRef({ at: 0, x: 0 });
+  const [{ now, was }, setScene] = useState({ now: 0, was: -1 });
+  const [ready, setReady] = useState(false); // the other scenes load once the first one is up
+  const [seen, setSeen] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [held, setHeld] = useState(false);
+  useStage(stageRef);
+
+  const go = (index) => {
+    const next = (index + scenes.length) % scenes.length;
+    setScene((scene) => (scene.now === next ? scene : { now: next, was: scene.now }));
+  };
+
+  useEffect(() => {
+    if (prefersReducedMotion()) setPaused(true);
+    const load = () => setTimeout(() => setReady(true), 300);
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true });
+    const observer = new IntersectionObserver(([{ isIntersecting }]) => setSeen(isIntersecting), { threshold: 0.45 });
+    observer.observe(stageRef.current);
+    return () => {
+      window.removeEventListener("load", load);
+      observer.disconnect();
+    };
+  }, []);
+
+  // Unpack the next scene's pictures during this one, so the cut never waits for them.
+  useEffect(() => {
+    if (!ready) return;
+    const next = scenes[(now + 1) % scenes.length].id;
+    stageRef.current.querySelectorAll(`[data-scene="${next}"] img`).forEach((image) => image.decode?.().catch(() => {}));
+  }, [ready, now]);
+
+  const scene = scenes[now];
+  const shown = ready ? scenes : scenes.slice(0, 1);
+  const stateOf = (index) => (index === now ? "on" : index === was ? "out" : "off");
+  const running = ready && seen && !paused && !held;
+
+  const onPointerDown = (event) => {
+    press.current = { at: event.timeStamp, x: event.clientX };
+    setHeld(true);
+  };
+  const onPointerUp = (event) => {
+    setHeld(false);
+    const { at, x } = press.current;
+    const moved = event.clientX - x;
+    if (Math.abs(moved) > 40) go(now + (moved < 0 ? 1 : -1));
+    else if (event.timeStamp - at < HOLD) go(now + (event.clientX < window.innerWidth * 0.32 ? -1 : 1));
+  };
 
   return (
-    <section id="top" ref={rootRef} className="pulse">
-      <div className="pulse-stage" data-step="0">
-        <div className="pl-cover">
-          <img
-            className="pl-me"
-            src="/img/sagar-studio.webp"
-            srcSet="/img/sagar-studio-560.webp 560w, /img/sagar-studio.webp 885w"
-            sizes="(max-width: 767px) 92vw, 62svh"
-            alt="Sagar Kadam"
-            width="885"
-            height="1096"
-            fetchPriority="high"
-          />
-          <p className="pl-copy">
-            My software keeps defibrillators ready at Marriott, Hyatt and Oberoi hotels.
-          </p>
-          <PulseName />
-          <div className="pl-base">
-            <h1>
-              <span className="sr-only">Sagar Kadam, </span>AI Full Stack Engineer
-            </h1>
-            <p>I lead six products at Think Health. One runs the gate at ten five-star hotels.</p>
-            <div className="pl-go">
-              <a data-magnetic href="#demos">
-                Try what I built <SwapIcon icon={ArrowDown} axis="vertical" />
-              </a>
-              <a href="#contact">Talk to me</a>
-            </div>
+    <section id="top" className="hero" data-scrub="exit" data-tone={scene.fg === "#ffffff" ? "light" : "dark"}>
+      <div ref={stageRef} className="hero-stage" data-running={running} style={{ "--fg": scene.fg }}>
+        <h1 className="hero-lead">
+          I’m Sagar, an AI full stack engineer. I build
+          <span className="sr-only"> {scenes.slice(0, -1).map(label).join(", ")}.</span>
+        </h1>
+
+        <div className="hero-view" aria-hidden="true" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => setHeld(false)}>
+          {shown.map((item, index) => (
+            <span key={item.id} className="hero-ground" data-state={stateOf(index)} style={{ background: item.bg }} />
+          ))}
+          <div className="hero-words scrub" data-depth="-9">
+            {shown.map((item, index) => (
+              <div key={item.id} className="hero-slot" data-state={stateOf(index)} style={{ color: item.fg }}>
+                <Word {...item} />
+              </div>
+            ))}
+          </div>
+          <div className="hero-sets" data-depth="10">
+            {shown.map(({ id, computer }, index) => (
+              <div key={id} className="hero-slot" data-scene={id} data-state={stateOf(index)}>
+                {computer && (
+                  <>
+                    <Screen kind="computer" src={computer} />
+                    <Screen kind="second" src={`stage/${id}-2`} />
+                    <Screen kind="phone" src={`stage/${id}-1`} />
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="hero-me scrub" data-depth="20">
+            <picture key={now % 2} className={was < 0 ? "is-first" : ""}>
+              <source type="image/avif" srcSet="/img/sagar-studio.avif" />
+              <img src="/img/sagar-studio.webp" alt="" width="885" height="1096" fetchPriority="high" draggable="false" />
+            </picture>
           </div>
         </div>
 
-        <div className="pl-story">
-          <span className="pl-line" aria-hidden="true" />
-          <p className="pl-clock" aria-hidden="true">
-            0:00
-          </p>
-          <div className="pl-beat">
-            <Lines>{["When a heart stops,", "the clock starts."]}</Lines>
-            <p className="pl-small">
-              Every minute without CPR or a shock, the chance of survival falls by 7 to 10%.{" "}
-              <cite>American Heart Association</cite>
-            </p>
+        <div className="hero-bar">
+          <a className="hero-now" href={scene.href}>
+            <span>
+              <b>{scene.name}</b>
+              <span>{scene.fact}</span>
+            </span>
+            <ArrowUpRight strokeWidth={2.2} aria-hidden="true" />
+          </a>
+          <div className="hero-tabs" role="group" aria-label="What I build">
+            {scenes.map((item, index) => (
+              <button key={item.id} type="button" aria-pressed={index === now} onClick={() => go(index)}>
+                <i data-state={index === now ? "on" : index < now ? "done" : "off"} onAnimationEnd={() => go(now + 1)} />
+                <span>{label(item)}</span>
+              </button>
+            ))}
           </div>
-          <div className="pl-beat">
-            <Lines>{["There's a defibrillator", "on the wall.", "Will it work?"]}</Lines>
-            <p className="pl-small">Batteries run down. Pads expire. Usually nobody finds out until someone needs it.</p>
-          </div>
-          <div className="pl-beat">
-            <Lines>{["I built the AI", "that answers that."]}</Lines>
-            <p className="pl-small">AED Inspect reads six photos and tells you in three minutes.</p>
-          </div>
-          <div className="pl-ready">
-            <span className="sr-only">Ready.</span>
-            <Word text="READY" />
-          </div>
+          <button type="button" className="hero-pause" onClick={() => setPaused(!paused)} aria-label={paused ? "Play" : "Pause"}>
+            {paused ? <Play size={18} fill="currentColor" strokeWidth={0} /> : <Pause size={18} fill="currentColor" strokeWidth={0} />}
+          </button>
         </div>
       </div>
     </section>

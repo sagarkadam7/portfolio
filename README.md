@@ -4,12 +4,12 @@ Portfolio of Sagar Kadam, AI full stack engineer. Live at [www.sagarkadam.in](ht
 
 ## Worth a look
 
-- **A name with a pulse** ([`src/pulse`](src/pulse)): the big letters are drawn in code, not a font file. A beat runs along the line and every A becomes a spike. Nothing runs between beats.
-- **Playable demos** ([`src/sections/demos`](src/sections/demos)): working models of AED Inspect, GateSmartX and ActionReadyX, with sample data.
-- **The stack, in 3D** ([`src/sections/skills`](src/sections/skills)): plain CSS 3D. One function turns the scroll position into the whole model.
+- **A landing cut like a title sequence** ([`src/hero`](src/hero)): one portrait stands still while the scene behind it changes: the word, the colour and real screens of the product. Every move is a transform, so it holds up on old graphics cards. Swipe, tap or use the tabs to change scene.
+- **Demos that play like short films** ([`src/sections/demos`](src/sections/demos)): five working models with sample data. Each one runs by itself, and stops the moment you take over.
+- **The stack, in 3D** ([`src/sections/skills`](src/sections/skills)): plain CSS 3D. One function turns the scroll position into the whole model, and the RAG layer walks a real question through split, embed, search, rerank, answer and test.
 - **Ask my AI** ([`api/ask.js`](api/ask.js), [`src/data/knowledge.js`](src/data/knowledge.js)): a question is matched against written notes, and the model answers only from the notes that match. It declines questions the notes don't cover. If the model is unavailable, the same search answers in the browser.
 - **Static HTML first** ([`scripts/prerender.mjs`](scripts/prerender.mjs)): the build renders the whole page to HTML, so it reads before any JavaScript arrives. It also writes `sitemap.xml` and `llms.txt`.
-- **Motion that stays out of the way** ([`src/motion`](src/motion)): one function per section, loaded after the page is on screen and set up in separate tasks so the page keeps responding. Scrolling only ever changes transform and opacity. All of it is skipped when the visitor prefers reduced motion.
+- **Motion the browser runs** ([`src/lib/useScrub.js`](src/lib/useScrub.js)): scroll scenes are CSS scroll-driven animations on transform and opacity only, so they stay smooth on old graphics cards. A small script covers browsers without them. All of it is skipped when the visitor prefers reduced motion.
 
 ## Run it
 
@@ -29,9 +29,10 @@ The assistant's model needs `ANTHROPIC_API_KEY` in the Vercel project settings. 
 | `src/data` | All site text: projects, roles, skills, assistant notes |
 | `src/sections` | One file per page section |
 | `src/components` | Shared pieces: header, menus, chat |
-| `src/pulse` | The opening scene and the drawn name |
-| `src/motion` | Scroll and entrance animation |
+| `src/hero` | The landing |
+| `src/pulse` | The drawn name in the header and footer |
+| `src/motion` | Entrance animation |
 | `src/lib` | Scrolling, dialog and device helpers |
 | `api` | The assistant endpoint, a Vercel Edge function |
 
-Built with React 19, Vite, Tailwind CSS, GSAP and Lenis.
+Built with React 19, Vite, Tailwind CSS and Lenis.

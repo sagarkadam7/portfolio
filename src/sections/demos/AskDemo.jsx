@@ -1,81 +1,127 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import { KNOWLEDGE, localAnswer, retrieve } from "../../data/knowledge.js";
 import { openAskAgent } from "../../lib/askEvents.js";
 
-const EXAMPLES = ["Who uses AED SmartX?", "Has he worked with RAG?", "How does the gate system work?"];
+const EXAMPLES = ["What has Sagar built with agents?", "How does the gate system work?", "Has Sagar worked with RAG?"];
+const SHOWN = 3;
 
-// Not a simulation: this runs the same search the site's assistant uses, on every keystroke.
+// Loose paper: the same tilt every time, so nothing jumps between renders.
+const tilt = KNOWLEDGE.map((_, i) => ((i * 37) % 11) - 5);
+
 function search(question) {
   const started = performance.now();
-  const matches = retrieve(question, 3);
-  const elapsed = performance.now() - started;
-  return { matches, elapsed, answer: question.trim() ? localAnswer(question).text : "" };
+  const matches = retrieve(question, SHOWN);
+  return { matches, elapsed: performance.now() - started };
 }
 
-export default function AskDemo() {
-  const [question, setQuestion] = useState(EXAMPLES[0]);
-  const { matches, elapsed, answer } = useMemo(() => search(question), [question]);
+// Not a simulation: every keystroke runs the same search the site's assistant uses, and the
+// notes move to where it ranked them.
+export default function AskDemo({ playing }) {
+  const [question, setQuestion] = useState("");
+  const [settled, setSettled] = useState("");
+  const [example, setExample] = useState(0);
+  const [mine, setMine] = useState(false); // the visitor has taken over
+  const { matches, elapsed } = useMemo(() => search(question), [question]);
+  const answer = useMemo(() => (settled ? localAnswer(settled) : null), [settled]);
   const best = matches[0]?.score || 1;
+  const place = new Map(matches.map(({ chunk, score }, index) => [chunk.id, { index, share: score / best }]));
+
+  // Until someone types, the questions type themselves.
+  useEffect(() => {
+    if (!playing || mine) return undefined;
+    const goal = EXAMPLES[example];
+    const next = () => {
+      if (question === goal) {
+        if (example === EXAMPLES.length - 1) return;
+        setExample(example + 1);
+        setQuestion("");
+      } else setQuestion(goal.slice(0, question.length + 1));
+    };
+    const timer = setTimeout(next, question === goal ? 4600 : question ? 42 : 500);
+    return () => clearTimeout(timer);
+  }, [playing, mine, question, example]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(question.trim()), question ? 260 : 0);
+    return () => clearTimeout(timer);
+  }, [question]);
+
+  const ask = (text) => {
+    setMine(true);
+    setQuestion(text);
+  };
 
   return (
-    <div className="ak">
+    <div className="rg">
       <form
-        className="ak-box"
+        className="rg-box"
         onSubmit={(event) => {
           event.preventDefault();
           if (question.trim()) openAskAgent(question);
         }}
       >
-        <Search size={20} strokeWidth={2.2} aria-hidden="true" />
+        <Search size={22} strokeWidth={2.4} aria-hidden="true" />
         <input
           value={question}
-          onChange={(event) => setQuestion(event.target.value)}
+          onFocus={() => setMine(true)}
+          onChange={(event) => ask(event.target.value)}
           maxLength={200}
-          placeholder="Type a question about my work"
-          aria-label="Type a question about my work"
+          placeholder="Ask about my work"
+          aria-label="Ask about my work"
           autoComplete="off"
           enterKeyHint="send"
         />
       </form>
-      <div className="ak-examples">
-        {EXAMPLES.map((example) => (
-          <button key={example} type="button" aria-pressed={question === example} onClick={() => setQuestion(example)}>
-            {example}
+      <div className="rg-chips">
+        {EXAMPLES.map((text) => (
+          <button key={text} type="button" aria-pressed={question === text} onClick={() => ask(text)}>
+            {text}
           </button>
         ))}
       </div>
 
-      <div className="ak-out">
-        <div className="ak-matches">
-          <p className="ak-label">
-            Best matches
-            <span suppressHydrationWarning>
-              {KNOWLEDGE.length} notes searched in {elapsed < 0.1 ? "under 0.1" : elapsed.toFixed(1)} ms
-            </span>
-          </p>
-          <ol>
-            {matches.map(({ chunk, score }) => (
-              <li key={chunk.id}>
-                <span>
-                  {chunk.title}
-                  <em>{score.toFixed(1)}</em>
-                </span>
-                <i style={{ transform: `scaleX(${score / best})` }} />
+      <div className="rg-field" data-found={matches.length > 0}>
+        <ul>
+          {KNOWLEDGE.map(({ id, title }, i) => {
+            const match = place.get(id);
+            return (
+              <li
+                key={id}
+                data-match={match ? "" : undefined}
+                aria-hidden={!match}
+                style={{ "--col": i % 4, "--line": Math.floor(i / 4), "--tilt": `${tilt[i]}deg`, "--rank": match?.index, "--share": match?.share ?? 0 }}
+              >
+                <span>{title}</span>
+                <i />
               </li>
-            ))}
-          </ol>
-          {!matches.length && <p className="ak-none">No match, so it will not guess.</p>}
-        </div>
-        <div className="ak-answer" aria-live="polite">
-          <p className="ak-label">Answer</p>
-          <p>{answer || "Type a question and the answer appears here."}</p>
-          {question.trim() && (
-            <button type="button" onClick={() => openAskAgent(question)}>
-              Continue in chat <ArrowUpRight size={15} strokeWidth={2.4} aria-hidden="true" />
-            </button>
-          )}
-        </div>
+            );
+          })}
+        </ul>
+        <p>
+          {KNOWLEDGE.length} notes searched in {elapsed < 0.1 ? "under 0.1" : elapsed.toFixed(1)} ms
+        </p>
+      </div>
+
+      <div className="rg-answer" aria-live="polite">
+        {answer ? (
+          <>
+            <p key={settled}>
+              {answer.text.split(" ").map((word, i) => (
+                <span key={i} style={{ "--n": Math.min(i, 60) }}>
+                  {word}{" "}
+                </span>
+              ))}
+            </p>
+            <div>
+              <button type="button" onClick={() => openAskAgent(settled)}>
+                Continue in chat <ArrowUpRight size={16} strokeWidth={2.6} aria-hidden="true" />
+              </button>
+            </div>
+          </>
+        ) : (
+          <p className="rg-idle">The answer is built from these notes, and nothing else.</p>
+        )}
       </div>
     </div>
   );

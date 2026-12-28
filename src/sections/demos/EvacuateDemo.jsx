@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { ShieldCheck, Siren } from "lucide-react";
 import { prefersReducedMotion } from "../../lib/device.js";
 
@@ -36,7 +35,7 @@ export default function EvacuateDemo() {
 
   useEffect(() => () => show.current?.kill(), []);
 
-  const walk = (index) => {
+  const walk = (gsap, index) => {
     const person = crowd[index];
     const dot = map.current.querySelector(`[data-person="${index}"]`);
     const stairs = 262;
@@ -57,13 +56,15 @@ export default function EvacuateDemo() {
       });
   };
 
-  const run = (indexes, seconds, onComplete) => {
+  const run = async (indexes, seconds, onComplete) => {
+    const { default: gsap } = await import("gsap");
+    if (!map.current) return; // the visitor has already moved on
     const timeline = gsap.timeline({ onComplete });
     const [from, to] = seconds;
     const time = { value: from };
     let last = 0;
     indexes.forEach((index, order) => {
-      const own = walk(index);
+      const own = walk(gsap, index);
       const at = indexes.length > MISSING ? crowd[index].wait : order * 0.25;
       timeline.add(own, at);
       last = Math.max(last, at + own.duration());

@@ -1,34 +1,34 @@
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductShot from "../components/ProductShot.jsx";
 import SwapIcon from "../components/SwapIcon.jsx";
 import { projects, smallerBuilds } from "../data/content.js";
 import { openAskAgent } from "../lib/askEvents.js";
 import { prefersReducedMotion } from "../lib/device.js";
+import "./work.css";
 
-const CARD_COUNT = projects.length + 1;
+const COUNT = projects.length + 1;
 
-function Actions({ project }) {
-  const { live, repo, cta, title } = project;
+function Links({ title, live, repo, cta, label = "Open" }) {
   return (
-    <div className="project-actions">
+    <div className="wk-links">
       {live && (
-        <a className="project-btn project-btn--primary" href={live} target="_blank" rel="noreferrer" aria-label={`Open ${title}`}>
-          Open <SwapIcon icon={ArrowUpRight} size={15} strokeWidth={2.4} />
+        <a href={live} target="_blank" rel="noreferrer" aria-label={`Open ${title}`}>
+          {label} <SwapIcon icon={ArrowUpRight} size={17} strokeWidth={2.2} />
         </a>
       )}
       {repo && (
-        <a className="project-btn" href={repo} target="_blank" rel="noreferrer" aria-label={`${title} code on GitHub`}>
-          Code <SwapIcon icon={ExternalLink} size={14} strokeWidth={2.4} />
+        <a href={repo} target="_blank" rel="noreferrer" aria-label={`${title} code on GitHub`}>
+          Code <SwapIcon icon={ArrowUpRight} size={17} strokeWidth={2.2} />
         </a>
       )}
       {cta?.href && (
-        <a className="project-btn" href={cta.href}>
-          {cta.label} <SwapIcon icon={ArrowDown} size={15} strokeWidth={2.4} axis="vertical" />
+        <a href={cta.href}>
+          {cta.label} <SwapIcon icon={ArrowDown} size={17} strokeWidth={2.2} axis="vertical" />
         </a>
       )}
       {cta?.ask && (
-        <button type="button" className="project-btn" onClick={() => openAskAgent(cta.ask)}>
+        <button type="button" onClick={() => openAskAgent(cta.ask)}>
           {cta.label}
         </button>
       )}
@@ -36,49 +36,40 @@ function Actions({ project }) {
   );
 }
 
-function ProjectCard({ project }) {
-  const { title, image, picture, host, status, text, stack, live } = project;
-  const sizes = "(max-width: 767px) 84vw, (max-width: 1023px) 62vw, 40vw";
-  const media = (
-    <>
-      <span className="project-bar" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <em>{host}</em>
-      </span>
-      <span className="project-screen">
-        {image ? (
-          <ProductShot name={image} sizes={sizes} className="project-img" loading="lazy" />
-        ) : (
-          <img className="project-img" src={picture} alt="" width="1280" height="800" loading="lazy" decoding="async" />
-        )}
-      </span>
-    </>
+// Each product fills its panel in its own colours, so there is no frame around it.
+function Panel({ project }) {
+  const { title, image, picture, phone, tone, at, status, text, stack, live, host } = project;
+  const screen = image ? (
+    <picture>
+      {phone && <source media="(max-width: 767px)" srcSet={`/img/products/${image}-phone.webp`} />}
+      <ProductShot name={image} sizes="(max-width: 767px) 150vw, 72vw" loading="lazy" />
+    </picture>
+  ) : (
+    <img src={picture} alt="" width="1280" height="800" loading="lazy" decoding="async" />
   );
 
   return (
-    <article className="project-card">
-      {/* The buttons below are the labelled links; this one just makes the picture clickable. */}
+    <article className="wk-panel" style={{ "--bg": tone[0], "--fg": tone[1], "--at": at }}>
+      {/* The link below is the labelled one; this just makes the picture clickable. */}
       {live ? (
-        <a className="project-shot" href={live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" data-cursor-label="Open">
-          {media}
+        <a className="wk-screen" href={live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+          {screen}
         </a>
       ) : (
-        <div className="project-shot">{media}</div>
+        <div className="wk-screen">{screen}</div>
       )}
-      <div className="project-copy">
-        <div className="project-head">
-          <h3>{title}</h3>
-          <p className="project-status">
-            {live && <span className="exp-live h-1.5 w-1.5 shrink-0 rounded-full bg-[#34c759]" aria-hidden="true" />}
+      <div className="wk-copy">
+        <div>
+          <p className="wk-status">
+            {live && <span aria-hidden="true" />}
             {status}
           </p>
+          <h3>{title}</h3>
         </div>
-        <p className="project-text">{text}</p>
-        <div className="project-foot">
-          <Actions project={project} />
-          <p className="project-stack">{stack}</p>
+        <div>
+          <p className="wk-text">{text}</p>
+          <p className="wk-stack">{stack}</p>
+          <Links {...project} label={host} />
         </div>
       </div>
     </article>
@@ -87,16 +78,16 @@ function ProjectCard({ project }) {
 
 function SmallerBuilds() {
   return (
-    <article className="project-card project-card--list">
-      <h3>Smaller builds</h3>
+    <article className="wk-panel wk-panel--list">
+      <h3>And three small ones.</h3>
       <ul>
-        {smallerBuilds.map(({ title, text, live, repo }) => (
-          <li key={title}>
+        {smallerBuilds.map((build) => (
+          <li key={build.title}>
             <div>
-              <p className="font-semibold">{title}</p>
-              <p className="text-[15px] text-muted">{text}</p>
+              <p>{build.title}</p>
+              <p>{build.text}</p>
             </div>
-            <Actions project={{ title, live, repo }} />
+            <Links {...build} />
           </li>
         ))}
       </ul>
@@ -110,10 +101,10 @@ export default function Work() {
 
   // Phones swipe the row natively; this keeps the counter and arrows in step with it.
   const sync = () => {
-    const cards = [...trackRef.current.children];
-    const position = trackRef.current.scrollLeft + cards[0].offsetLeft;
-    const distance = (card) => Math.abs(card.offsetLeft - position);
-    setCurrent(cards.reduce((best, card, index) => (distance(card) < distance(cards[best]) ? index : best), 0));
+    const panels = [...trackRef.current.children];
+    const position = trackRef.current.scrollLeft + panels[0].offsetLeft;
+    const distance = (panel) => Math.abs(panel.offsetLeft - position);
+    setCurrent(panels.reduce((best, panel, index) => (distance(panel) < distance(panels[best]) ? index : best), 0));
   };
 
   const move = (direction) => {
@@ -127,42 +118,34 @@ export default function Work() {
   };
 
   return (
-    <section id="work" className="work-section overflow-hidden bg-ink text-bone">
-      <div className="work-pin">
-        <div className="work-head">
-          <div className="work-meta">
-            <p className="work-meta-item text-sm font-medium text-muted">Work</p>
-            <div className="work-meta-item work-progress-row" aria-hidden="true">
-              <span className="work-progress-track">
-                <span className="work-progress" />
+    <section id="work" className="wk">
+      <div className="wk-pin">
+        <div className="wk-rail">
+          <div className="wk-title">
+            <h2 className="section-title">Real products. Go and open them.</h2>
+            <div className="wk-controls" role="group" aria-label="Project controls">
+              <span aria-live="polite">
+                {current + 1} of {COUNT}
               </span>
-              Scroll
+              <button type="button" onClick={() => move(-1)} disabled={current === 0} aria-label="Previous project">
+                <ArrowLeft size={18} strokeWidth={2} />
+              </button>
+              <button type="button" onClick={() => move(1)} disabled={current === COUNT - 1} aria-label="Next project">
+                <ArrowRight size={18} strokeWidth={2} />
+              </button>
             </div>
           </div>
-          <h2 className="work-headline section-title">
-            Live products.
-            <span className="block text-bone/50">Code you can check.</span>
-          </h2>
-        </div>
-        <div className="work-controls" role="group" aria-label="Project controls">
-          <span aria-live="polite">
-            {current + 1} of {CARD_COUNT}
-          </span>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => move(-1)} disabled={current === 0} aria-label="Previous project">
-              <ArrowLeft size={18} strokeWidth={2} />
-            </button>
-            <button type="button" onClick={() => move(1)} disabled={current === CARD_COUNT - 1} aria-label="Next project">
-              <ArrowRight size={18} strokeWidth={2} />
-            </button>
+          <div ref={trackRef} onScroll={sync} className="wk-track" role="region" aria-label="Projects" tabIndex={0}>
+            {projects.map((project) => (
+              <Panel key={project.title} project={project} />
+            ))}
+            <SmallerBuilds />
           </div>
         </div>
-        <div ref={trackRef} onScroll={sync} className="work-track" role="region" aria-label="Projects" tabIndex={0}>
-          {projects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-          <SmallerBuilds />
-        </div>
+        <span className="wk-line" aria-hidden="true" />
+        <span className="wk-dot" aria-hidden="true">
+          <i />
+        </span>
       </div>
     </section>
   );

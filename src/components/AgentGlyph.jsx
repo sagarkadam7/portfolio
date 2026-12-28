@@ -1,12 +1,8 @@
-// Sagar's AI, drawn as a small silver orb: a slow highlight turns around it and a soft core breathes.
-export default function AgentGlyph({ size = 24, animated = true, className = "" }) {
+// The assistant answers for me, so it wears my face. The green dot beats only while it is thinking.
+export default function AgentGlyph({ size = 24, busy = false, className = "" }) {
   return (
-    <span
-      className={`agent-orb ${animated ? "is-animated" : ""} ${className}`}
-      style={{ width: size, height: size }}
-      aria-hidden="true"
-    >
-      <i />
+    <span className={`face ${busy ? "is-busy" : ""} ${className}`} style={{ width: size, height: size }} aria-hidden="true">
+      <img src="/img/sagar-face.webp" alt="" width="160" height="160" />
     </span>
   );
 }

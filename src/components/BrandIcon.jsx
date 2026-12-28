@@ -1,5 +1,3 @@
-import { BY_AREA } from "../data/brandMarks.js";
-
 export default function BrandIcon({ icon, size = 16, className = "" }) {
   return (
     <svg
@@ -8,21 +6,9 @@ export default function BrandIcon({ icon, size = 16, className = "" }) {
       height={size}
       viewBox="0 0 24 24"
       fill="currentColor"
-      role="img"
-      aria-label={icon.title}
+      aria-hidden="true"
     >
       <path d={icon.path} />
     </svg>
-  );
-}
-
-export function BrandCluster({ area, size = 28, className = "" }) {
-  const icons = BY_AREA[area] || [];
-  return (
-    <span className={`brand-cluster ${className}`}>
-      {icons.map((icon) => (
-        <BrandIcon key={icon.slug} icon={icon} size={size} />
-      ))}
-    </span>
   );
 }

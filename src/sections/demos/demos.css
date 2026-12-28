@@ -1,14 +1,16 @@
-/* The one dark room on the page: products are lit, everything else steps back. */
+/* The same dark room as the end of the opening: products are lit, everything else steps back. */
+.demos { position: relative; background: #0b0b0c; padding: clamp(40px, 6vw, 110px) 40px clamp(72px, 8vw, 150px); color: #f5f5f7; }
+.dm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(48px, 6vw, 110px); }
+.dm-head h2 { max-width: 9em; }
+.dm-head p { max-width: 26ch; margin: 0 0 0.4em; color: #a7a7ad; font-size: clamp(17px, 1.4vw, 28px); line-height: 1.35; }
 .dm-stage {
   --line: rgba(255, 255, 255, 0.13);
   --dim: #a7a7ad;
   --ok: #34c759;
   display: grid;
-  overflow: hidden;
-  border-radius: 32px;
-  background: radial-gradient(90% 80% at 68% 0%, #37373d 0%, #1d1d1f 60%, #161618 100%);
-  color: #f5f5f7;
 }
+/* Off screen, nothing in here keeps moving. */
+.dm-stage[data-resting] *, .dm-stage[data-resting] *::before, .dm-stage[data-resting] *::after { animation-play-state: paused !important; }
 .dm-stage :focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 .dm-stage button { font: inherit; cursor: pointer; }
 
@@ -24,17 +26,18 @@
 .dm-foot a:hover, .dm-foot button:hover { opacity: 0.7; }
 
 @media (min-width: 1024px) {
-  .dm-stage { grid-template-columns: 0.36fr 1fr; gap: 56px; min-height: 650px; padding: 48px 48px 24px; }
+  .dm-stage { grid-template-columns: 0.36fr 1fr; gap: 56px; min-height: clamp(580px, 33vw, 900px); }
   .dm-tabs { display: flex; flex-direction: column; }
-  .dm-tab { border-top: 1px solid var(--line); padding: 20px 0; }
-  .dm-tab-name { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.1; }
+  .dm-tab { border-top: 2px solid var(--line); padding: 20px 0; transition: color 0.3s ease, border-color 0.3s ease; }
+  .dm-tab[aria-selected="true"] { border-color: #f5f5f7; }
+  .dm-tab-name { font-size: clamp(26px, 2.2vw, 50px); line-height: 1.05; }
   .dm-tab-line { display: grid; max-height: 0; overflow: hidden; color: var(--dim); font-size: 15px; line-height: 1.45; opacity: 0; transition: max-height 0.5s var(--ease-out), opacity 0.4s ease, margin 0.5s var(--ease-out); }
   .dm-tab[aria-selected="true"] .dm-tab-line { max-height: 48px; margin-top: 8px; opacity: 1; }
   .dm-line { display: none; }
   .dm-foot { margin-top: 20px; }
 }
 @media (max-width: 1023px) {
-  .dm-stage { gap: 18px; border-radius: 28px; padding: 14px 16px 8px; }
+  .dm-stage { gap: 18px; }
   .dm-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; border-radius: 18px; background: rgba(255, 255, 255, 0.07); padding: 4px; }
   .dm-tab { min-height: 44px; border-radius: 14px; text-align: center; font-size: 14px; }
   .dm-tab[aria-selected="true"] { background: #f5f5f7; color: #1d1d1f; }
@@ -43,16 +46,15 @@
   .dm-foot { margin-top: 10px; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
-  .dm-stage { padding: 24px 28px 12px; }
   .dm-tabs { grid-template-columns: repeat(4, 1fr); }
 }
 
 .dm-notes { display: grid; gap: 0 56px; margin: 40px 0 0; }
-.dm-note { border-top: 1px solid rgba(29, 29, 31, 0.14); padding: 18px 0 22px; }
+.dm-note { border-top: 1px solid rgba(255, 255, 255, 0.2); padding: 18px 0 22px; }
 .dm-note dt { font-size: 15px; font-weight: 600; }
-.dm-note dd { margin: 6px 0 0; max-width: 44ch; color: #6e6e73; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.dm-note dd { margin: 6px 0 0; max-width: 44ch; color: #a7a7ad; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
 @media (min-width: 768px) { .dm-notes { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 767px) { .dm-notes { margin-top: 24px; } }
+@media (max-width: 767px) { .dm-notes { margin-top: 24px; } .demos { padding: 8px 16px 72px; } }
 
 /* ---------- GateSmartX ---------- */
 .gd { display: grid; color: #1d1d1f; font-size: 14px; }
@@ -104,7 +106,7 @@
 .gd-phone > header { display: flex; align-items: center; gap: 10px; background: #f7f5f2; padding: 16px 16px 11px; color: #6e6e73; font-size: 12px; line-height: 1.3; }
 .gd-phone b { display: block; color: #1d1d1f; font-size: 14px; }
 .gd-msg b { display: inline; }
-.gd-avatar--gate { width: 34px; height: 34px; background: #1d1d1f; color: #ffffff; font-size: 11px; }
+.gd-avatar--gate { width: 34px; height: 34px; background: #1d1d1f; color: #ffffff; font-size: 12px; }
 .gd-chat { display: flex; flex-direction: column; gap: 6px; padding: 14px 12px 16px; }
 .gd-msg, .gd-reply, .gd-choices { animation: gd-pop 0.5s var(--ease-out) both; }
 @keyframes gd-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
@@ -112,13 +114,14 @@
 .gd-msg-meta { margin-top: 6px !important; color: #6e6e73; font-size: 13px; }
 .gd-reply { align-self: flex-end; border-radius: 14px 4px 14px 14px; background: #d9fdd3; padding: 9px 13px !important; }
 .gd-msg--after { padding: 11px 13px !important; animation-delay: 0.45s; }
-.gd-choices { display: grid; gap: 5px; animation-delay: 0.25s; }
+.gd-choices { isolation: isolate; display: grid; gap: 5px; animation-delay: 0.25s; }
 .gd-choices button { min-height: 44px; border-radius: 12px; background: #ffffff; color: #00664f; font-weight: 600; transition: background-color 0.2s, transform 0.2s; }
 .gd-choices button:hover { background: #f3f3f0; }
 .gd-choices button:active { transform: scale(0.97); }
-.gd-choices .gd-yes { background: #00664f; color: #ffffff; animation: gd-nudge 2.2s ease-in-out 1s infinite; }
+.gd-choices .gd-yes { position: relative; background: #00664f; color: #ffffff; }
+.gd-choices .gd-yes::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #00664f; opacity: 0; animation: gd-nudge 2.2s ease-out 1s 6; }
 .gd-choices .gd-yes:hover { background: #005542; }
-@keyframes gd-nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(0, 102, 79, 0.45); } 60% { box-shadow: 0 0 0 9px rgba(0, 102, 79, 0); } }
+@keyframes gd-nudge { 0% { opacity: 0.45; } 60%, 100% { opacity: 0; transform: scale(1.06, 1.3); } }
 .gd-quiet { margin: auto !important; color: #6b665e; font-size: 13px; }
 .dm-hint { color: #ffffff; font-size: 15px; font-weight: 600; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.5s var(--ease-out); }
 .dm-hint[data-on="true"] { opacity: 1; transform: none; }

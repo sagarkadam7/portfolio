@@ -25,6 +25,8 @@ export default [
         AbortController: "readonly",
         TextDecoder: "readonly",
         CustomEvent: "readonly",
+        URL: "readonly",
+        cancelAnimationFrame: "readonly",
         requestAnimationFrame: "readonly",
       },
       parserOptions: {

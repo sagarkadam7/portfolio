@@ -28,6 +28,12 @@ export default [
         URL: "readonly",
         cancelAnimationFrame: "readonly",
         requestAnimationFrame: "readonly",
+        ResizeObserver: "readonly",
+        Response: "readonly",
+        DOMException: "readonly",
+        DecompressionStream: "readonly",
+        createImageBitmap: "readonly",
+        structuredClone: "readonly",
       },
       parserOptions: {
         ecmaVersion: "latest",
@@ -66,6 +72,10 @@ export default [
   {
     files: ["scripts/**/*.mjs"],
     languageOptions: { globals: { console: "readonly" } },
+  },
+  {
+    files: ["tools/**/*.js"],
+    languageOptions: { globals: { hotel: "readonly", location: "readonly", URLSearchParams: "readonly" } },
   },
   {
     files: ["src/entry-server.jsx"],

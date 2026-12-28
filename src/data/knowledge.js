@@ -264,13 +264,17 @@ function termsOf(query) {
 function coverage(query, chunk) {
   const doc = docs[KNOWLEDGE.indexOf(chunk)];
   const terms = termsOf(query);
+  if (!terms.length) return 1;
   const sum = (list) => list.reduce((total, term) => total + weight(term) * (documentFrequency.has(term) ? 1 : 2), 0);
   return sum(terms.filter((term) => doc.includes(term))) / sum(terms);
 }
 
+// "Who is Sagar?" has no rare word in it, but it is the one question that must never fail.
+const ABOUT_SAGAR = /\b(sagar|kadam|he|him|his|she|her|they|them|you|yourself|this (guy|person|site))\b/i;
+
 export function retrieve(query, limit = 3) {
   const terms = termsOf(query);
-  if (!terms.length) return [];
+  if (!terms.length) return ABOUT_SAGAR.test(query) ? [{ chunk: KNOWLEDGE.find((chunk) => chunk.id === "about"), score: 5 }] : [];
   const k1 = 1.2;
   const b = 0.75;
   return docs

@@ -26,14 +26,14 @@ function pose(at, count) {
   let z = 0;
   let height = 0;
   const plates = Array.from({ length: count }, (_, i) => {
-    const landed = ease((at - i + 0.92) / 0.68);
+    const landed = ease((at - i + 0.64) / 0.5); // it waits until the layer below has been read
     const settled = ease((at - i - 0.2) / 0.62);
     if (i > 0) {
       const gap = mix(mix(HOVER, TIGHT, settled), SOLID, turn);
       z += gap;
       height += gap * landed;
     }
-    return { z: z + DROP * (1 - landed), opacity: clamp(landed * 2.2) };
+    return { z: z + DROP * (1 - landed), opacity: clamp(landed * 2.2), here: landed > 0.94 };
   });
   return {
     plates,
@@ -61,9 +61,10 @@ export function useStackScroll(rootRef, count, onStep) {
       const next = pose(at, count);
       rig.style.transform = `translateY(calc(var(--u) * ${next.lift.toFixed(3)})) rotateX(${next.tilt.toFixed(2)}deg) rotateZ(${next.spin.toFixed(2)}deg) scale(${next.scale.toFixed(4)})`;
       plates.forEach(([plate, back, face], i) => {
-        const { z, opacity } = next.plates[i];
+        const { z, opacity, here } = next.plates[i];
         plate.style.transform = `translateZ(calc(var(--u) * ${z.toFixed(3)}))`;
         plate.style.visibility = opacity > 0 ? "visible" : "hidden";
+        plate.dataset.here = here;
         back.style.opacity = opacity;
         face.style.opacity = opacity;
       });

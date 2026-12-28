@@ -22,6 +22,17 @@
 .xp-shade { position: absolute; inset: 0; background: #0b0b0c; opacity: 0; pointer-events: none; }
 .xp-sheet :focus-visible { outline-color: currentColor; }
 
+/* The next sheet slides over this one, which sinks into the dark. */
+.xp { timeline-scope: --cover; }
+.xp-next { display: block; height: 0; view-timeline: --cover block; }
+.scrub.scrub--cover { animation-timeline: --cover; animation-range: cover; }
+.xp-shade { --kf: xp-shade; }
+.xp-inner { --kf: xp-sink; }
+.xp-next ~ .xp-sheet .scrub.scrub--cover { animation: none; }
+@keyframes xp-shade { to { opacity: 0.62; } }
+@keyframes xp-sink { to { transform: translate3d(0, -7%, 0); } }
+@media (prefers-reduced-motion: reduce) { .scrub.scrub--cover { animation: none; } }
+
 /* A sheet taller than the screen first scrolls to its last line, then holds. */
 @media (prefers-reduced-motion: no-preference) {
   .xp-sheet { position: sticky; top: min(0px, calc(100svh - var(--h, 9999px))); }

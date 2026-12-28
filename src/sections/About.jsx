@@ -11,7 +11,7 @@ export default function About() {
             Software in <span className="whitespace-nowrap">five-star</span> hotels.
           </span>
         </h2>
-        <p className="about-lead">I&apos;m Sagar, an AI full stack engineer in Pune. I lead products and I build them myself.</p>
+        <p className="about-lead">I’m Sagar, an AI full stack engineer in Pune. I lead products and I build them myself.</p>
         <dl className="about-facts">
           {education.map(({ k, v, s }) => (
             <div key={v} className="about-fact">

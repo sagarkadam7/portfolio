@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 import { prefersReducedMotion } from "./device.js";
 
-// Desktop gets a smooth scroller once the motion code has loaded (see motion/start.js).
-// Until then, and always on touch screens, the browser scrolls natively.
+// Desktop gets a smooth scroller (see useSmoothScroll.js). Touch screens scroll natively.
 let scroller = null;
 
 export const setScroller = (instance) => {
@@ -11,14 +10,15 @@ export const setScroller = (instance) => {
 export const pauseScroll = () => scroller?.stop();
 export const resumeScroll = () => scroller?.start();
 
-export function scrollToTarget(target, { duration = 0.7, immediate = false } = {}) {
+export function scrollToTarget(target, { duration, immediate = false } = {}) {
   const element = typeof target === "string" ? document.querySelector(target) : target;
   if (element === null) return;
   const behavior = immediate || prefersReducedMotion() ? "instant" : "smooth";
   if (scroller) {
-    // The page may have just grown, and the scroller stops at the length it last measured.
-    scroller.resize();
-    scroller.scrollTo(element, { duration, immediate });
+    // Further away takes a little longer, so a long jump is a glide and not a blur.
+    const distance = Math.abs(typeof element === "number" ? element - window.scrollY : element.getBoundingClientRect().top);
+    const seconds = duration ?? Math.min(1.7, 0.7 + distance / 9000);
+    scroller.scrollTo(element, { duration: seconds, easing: (t) => 1 - (1 - t) ** 4, immediate });
   } else if (typeof element === "number") window.scrollTo({ top: element, behavior });
   else element.scrollIntoView({ behavior });
 }

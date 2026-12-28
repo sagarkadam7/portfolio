@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const CHECK = 180; // seconds AED Inspect needs for one defibrillator
+const CHECK = 180; // seconds AED Inspect needs for one full inspection
 
 const spell = (seconds) => {
   const minutes = Math.floor(seconds / 60);
@@ -23,10 +23,10 @@ export default function Visit() {
   const checked = Math.floor(seconds / CHECK);
   return (
     <p className="end-visit">
-      You&apos;ve been here <b>{spell(seconds)}</b>.{" "}
-      {checked === 0 && `In another ${spell(CHECK - seconds)}, my AI would have checked a defibrillator.`}
-      {checked === 1 && "My AI could have checked a defibrillator by now."}
-      {checked > 1 && `My AI could have checked ${checked} defibrillators by now.`}
+      You’ve been here <b>{spell(seconds)}</b>.{" "}
+      {checked === 0 && `In another ${spell(CHECK - seconds)}, my AI would have finished a full safety inspection.`}
+      {checked === 1 && "My AI could have finished a full safety inspection by now."}
+      {checked > 1 && `My AI could have finished ${checked} full safety inspections by now.`}
     </p>
   );
 }

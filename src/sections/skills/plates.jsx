@@ -1,6 +1,7 @@
 // The drawing on each layer of the stack. Every plate is 560 by 350; the bottom 50 is
 // the edge that stays visible once another layer lands on top, so the name goes there.
 import { brandFor } from "../../data/brandMarks.js";
+import { CLOSEST, LINKS, NOTES, QUESTION, WALK } from "./notes.js";
 
 function Mark({ name, x, y, size }) {
   return (
@@ -42,33 +43,16 @@ function Models() {
   );
 }
 
-// A fixed scatter of notes, identical on the server and in the browser.
-const QUESTION = { x: 300, y: 152 };
-const NOTES = (() => {
-  let seed = 7;
-  const next = () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-  return Array.from({ length: 98 }, (_, i) => {
-    const x = Math.round(38 + (i % 14) * 37 + (next() - 0.5) * 26);
-    const y = Math.round(36 + Math.floor(i / 14) * 38 + (next() - 0.5) * 26);
-    return { x, y, r: 2.5 + Math.round(next() * 3) / 2, far: Math.hypot(x - QUESTION.x, y - QUESTION.y) };
-  }).sort((a, b) => a.far - b.far);
-})();
-// The three closest notes that sit in clearly different directions.
-const CLOSEST = NOTES.reduce((picked, note) => {
-  const angle = Math.atan2(note.y - QUESTION.y, note.x - QUESTION.x);
-  const apart = picked.every((other) => Math.cos(angle - other.angle) < 0.1);
-  return note.far > 40 && picked.length < 3 && apart ? [...picked, { ...note, angle }] : picked;
-}, []);
-
 function Knowledge() {
   return (
     <>
+      <path className="sk-links" d={LINKS} />
       {NOTES.filter(({ far }) => far > 20).map(({ x, y, r }) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="currentColor" opacity="0.42" />
       ))}
+      <path className="sk-walk" pathLength="1" d={`M${WALK.map(({ x, y }) => `${x} ${y}`).join(" L")}`} />
+      <text x={WALK[0].x} y={WALK[0].y + (WALK[0].y < 150 ? -12 : 24)} fontSize="15" fontWeight="600" textAnchor="end">start</text>
+      <text x={QUESTION.x + 66} y={QUESTION.y + 84} fontSize="15" fontWeight="600">closest 3</text>
       <circle className="sk-ring" cx={QUESTION.x} cy={QUESTION.y} r="88" />
       {CLOSEST.map(({ x, y }) => (
         <g key={x}>

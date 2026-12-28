@@ -1,0 +1,129 @@
+/* The landing: I stand still, and the scene behind me cuts from one kind of work to the next.
+   Back to front: colour, word, the product's own screens, me. Scrolling pulls the layers apart. */
+.hero { position: relative; height: 100svh; view-timeline: --scrub block; min-height: 300px; background: #0b0b0c; }
+.hero-stage {
+  --pad: 16px;
+  --bar: 104px;
+  --top: 136px;                                     /* where the word may start */
+  --line: max(37svh, 218px);                        /* what it stands on */
+  --room: calc(var(--line) - var(--top));
+  --me: min(118vw, 62svh);
+  --glide: 4.6s cubic-bezier(0.07, 0.84, 0.14, 1);  /* arrives fast, then never quite stops */
+  position: relative; height: 100%; overflow: clip; color: var(--fg);
+}
+.hero-view { position: absolute; inset: 0 0 var(--bar); overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.hero-view > *, .hero-slot { position: absolute; inset: 0; pointer-events: none; }
+
+.hero-lead { position: absolute; z-index: 2; top: 80px; right: var(--pad); left: var(--pad); font-size: clamp(18px, 5.5vw, 30px); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; text-align: center; text-wrap: balance; pointer-events: none; transition: color 0.12s 0.36s; }
+
+.hero-ground[data-state="off"], .hero-slot[data-state="off"] { visibility: hidden; }
+.hero-ground[data-state="on"] { z-index: 1; }
+.hero-words, .hero-sets, .hero-me { z-index: 2; }
+
+.hero-word { position: absolute; bottom: calc(100% - var(--line)); right: 0; left: 0; display: grid; justify-items: center; font-size: min(calc(91vw / var(--long)), calc(var(--room) / (0.74 + 0.84 * (var(--lines) - 1)))); font-weight: 600; line-height: 0.84; letter-spacing: -0.055em; white-space: nowrap; margin-bottom: -0.075em; }
+.hero-line { display: block; overflow: clip; margin: -0.1em 0 -0.18em; padding: 0.1em 0.06em 0.18em; }
+.hero-line i { display: inline-block; font-style: normal; }
+.hero-line i:last-child { letter-spacing: 0; }
+
+.hero-side { --out: 1; position: absolute; top: calc(var(--line) + 2.6svh); }
+.hero-side.is-computer { display: none; }
+.hero-side.is-second { --out: -1; left: -2vw; }
+.hero-side.is-phone { right: -2vw; }
+.hero-screen { width: calc(var(--tall) * 0.5); height: var(--tall); overflow: hidden; border: 4px solid #0b0b0c; border-radius: 20px; background: #0b0b0c; box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.45); transform: perspective(900px) rotateY(calc(var(--out) * -24deg)) rotate(calc(var(--out) * 3deg)); --tall: min(80vw, 42svh); }
+.hero-screen img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+
+.hero-me { transform-origin: 50% 100%; }
+.hero-me picture { position: absolute; top: calc(var(--line) - var(--me) * 0.075); left: 50%; width: var(--me); margin-left: calc(var(--me) * -0.485); transform-origin: 48% 12%; }
+.hero-me img { width: 100%; max-width: none; height: auto; }
+
+.hero-bar { position: absolute; z-index: 3; inset: auto 0 0; display: grid; height: var(--bar); grid-template-columns: minmax(0, 1fr) 48px; align-items: center; background: #0b0b0c; padding: 14px 8px 0 var(--pad); color: #ffffff; }
+.hero-now { display: flex; min-height: 60px; align-items: center; gap: 12px; }
+.hero-now > span { display: grid; }
+.hero-now b { font-size: 21px; font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; }
+.hero-now span span { color: #c9c9ce; font-size: 15px; line-height: 1.3; }
+.hero-now svg { width: 24px; height: 24px; flex: none; transition: transform 0.35s var(--ease-out); }
+.hero-now:hover svg { transform: translate(3px, -3px); }
+.hero-tabs { position: absolute; top: 0; right: var(--pad); left: var(--pad); display: flex; gap: 5px; }
+.hero-tabs button { position: relative; flex: 1; height: 14px; color: inherit; pointer-events: none; }
+.hero-tabs button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero-tabs i { position: absolute; top: 11px; right: 0; left: 0; height: 3px; overflow: hidden; border-radius: 2px; background: rgba(255, 255, 255, 0.28); }
+.hero-tabs i::before { content: ""; position: absolute; inset: 0; border-radius: 2px; background: #ffffff; transform: scaleX(0); transform-origin: 0 50%; }
+.hero-tabs i[data-state="done"]::before { transform: none; }
+.hero-pause { display: grid; width: 48px; height: 48px; place-items: center; }
+.hero-bar :is(a, button) { scroll-margin-bottom: -100px; }  /* the dock is not here yet */
+.hero-bar :focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; border-radius: 4px; }
+
+/* Wider than tall: the word fits on one line, and the left screen is a computer. */
+@media (min-aspect-ratio: 1/1) {
+  .hero-stage { --pad: 40px; --bar: clamp(60px, 11svh, 108px); --top: clamp(84px, 15.6svh, 178px); --line: 45.5svh; --me: min(88svh, 74vw); }
+  .hero-lead { top: clamp(58px, 10.2svh, 118px); font-size: clamp(17px, 3.1svh, 40px); }
+  .hero-word { display: flex; justify-content: center; font-size: min(calc(88vw / var(--wide)), calc(var(--room) / 0.72)); }
+  .hero-line + .hero-line { margin-left: var(--gap); }
+  .hero-side { top: calc(var(--line) + 5svh); }
+  .hero-side.is-computer { --out: -1; display: block; left: 1vw; }
+  .hero-side.is-second { --out: 1; right: 2.5vw; left: auto; margin-top: 6svh; }
+  .hero-side.is-phone { right: calc(4vw + 25svh); }
+  .hero-screen { border-width: 7px; border-radius: 22px; transform: perspective(1700px) rotateY(calc(var(--out) * -30deg)) rotate(calc(var(--out) * 1.5deg)); }
+  .is-computer .hero-screen { width: min(40vw, 78svh); height: auto; aspect-ratio: 16 / 10; }
+  :is(.is-phone, .is-second) .hero-screen { --tall: 54svh; border-radius: 30px; }
+}
+/* A phone on its side: the line moves up beside the name, and the word takes its place. */
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .hero-stage { --pad: 24px; --bar: 70px; --top: 68px; --line: 47svh; }
+  .hero-lead { top: 21px; right: auto; left: 104px; width: 176px; font-size: 14.5px; letter-spacing: -0.03em; text-align: left; }
+  .hero-bar { padding-top: 10px; }
+  .hero-now { min-height: 48px; }
+  .hero-now b { font-size: 18px; }
+  .hero-now span span { font-size: 13px; }
+  .hero-screen { border-width: 4px; }
+}
+@media (min-width: 900px) {
+  .hero-bar { grid-template-columns: minmax(300px, 0.3fr) minmax(0, 1fr) 48px; column-gap: 32px; padding: 0 28px 0 var(--pad); }
+  .hero-now b { font-size: clamp(19px, 1.35vw, 28px); }
+  .hero-now span span { font-size: clamp(14px, 0.95vw, 20px); white-space: nowrap; }
+  .hero-tabs { position: static; align-self: stretch; gap: 14px; }
+  .hero-tabs button { height: 100%; text-align: left; pointer-events: auto; cursor: pointer; }
+  .hero-tabs button > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: #a9a9b0; font-size: clamp(14px, 1.05vw, 22px); font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; transition: color 0.2s; }
+  .hero-tabs button:is(:hover, [aria-pressed="true"]) > span { color: #ffffff; }
+  .hero-tabs i { top: 0; border-radius: 0; }
+}
+
+/* ---------- the cut ---------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-ground[data-state="on"] { animation: hero-ground 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+  .hero-slot[data-state="on"] .hero-line i { animation: hero-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) calc(0.16s + var(--n) * 0.028s) backwards; }
+  .hero-slot[data-state="out"] .hero-line i { animation: hero-leave 0.3s cubic-bezier(0.6, 0, 0.9, 0.4) calc(var(--n) * 0.012s) forwards; }
+  .hero-slot[data-state="on"] .hero-screen { animation: hero-swing var(--glide) 0.14s backwards; }
+  .hero-slot[data-state="out"] .hero-screen { animation: hero-off 0.42s cubic-bezier(0.6, 0, 0.9, 0.5) forwards; }
+  .hero-me picture { animation: hero-push var(--glide); }
+  .hero-me .is-first { animation: hero-enter 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+  .hero-tabs i[data-state="on"]::before { animation: hero-tick 3.9s linear forwards; animation-play-state: paused; }
+  [data-running="true"] .hero-tabs i[data-state="on"]::before { animation-play-state: running; }
+}
+@keyframes hero-ground { from { transform: translateY(100%); } }
+@keyframes hero-rise { from { transform: translateY(150%); } }
+@keyframes hero-leave { to { transform: translateY(-150%); } }
+@keyframes hero-swing { from { transform: translateX(calc(var(--out) * -34vw)) perspective(1700px) rotateY(calc(var(--out) * 60deg)) scale(0.6); } }
+@keyframes hero-off { to { transform: translateX(calc(var(--out) * 60vw)) perspective(1700px) rotateY(calc(var(--out) * -70deg)) scale(1.1); } }
+@keyframes hero-push { 0% { transform: none; } 9% { transform: scale(1.07); } 100% { transform: none; } }
+@keyframes hero-enter { from { transform: translateY(30%); } }
+@keyframes hero-tick { to { transform: none; } }
+
+/* ---------- leaving: the camera moves in and the layers part ---------- */
+@supports (animation-timeline: view()) { .hero .scrub { animation-range: exit 0% exit 100%; } }
+.hero-words { --kf: hero-words-exit; }
+.hero-side { --kf: hero-side-exit; }
+.hero-me { --kf: hero-me-exit; }
+@keyframes hero-words-exit { to { transform: translate3d(0, 12svh, 0); } }
+@keyframes hero-side-exit { to { transform: translate3d(calc(var(--out) * 42vw), 6svh, 0) scale(1.15); } }
+@keyframes hero-me-exit { to { transform: translate3d(0, 20svh, 0) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero .scrub { animation: none; }
+  .hero-slot[data-state="out"], .hero-ground[data-state="out"] { visibility: hidden; }
+}
+
+.site-header :is(.nav-name, .nav-links, .nav-cta) { transition: color 0.12s 0.36s, background-color 0.12s 0.36s; }
+
+/* The header has no plate of its own up here, so it takes the scene's colour. */
+body:has(.hero[data-tone="light"]) .site-header:not(.is-scrolled, .is-inactive) :is(.nav-name, .nav-links) { color: #ffffff; }
+body:has(.hero[data-tone="light"]) .site-header:not(.is-scrolled, .is-inactive) .nav-cta { background: #ffffff; color: #1d1d1f; }

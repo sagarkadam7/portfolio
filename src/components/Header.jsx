@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import AgentGlyph from "./AgentGlyph.jsx";
 import { navLinks } from "../data/content.js";
 import { openAskAgent } from "../lib/askEvents.js";
 import Word from "../pulse/Word.jsx";
@@ -52,23 +51,23 @@ export default function Header({ menuOpen, onToggleMenu, active }) {
         })}
       </nav>
       <div className="pointer-events-auto flex items-center gap-2 md:hidden">
-      <button
-        type="button"
-        className="mobile-ask-button"
-        onClick={() => openAskAgent()}
-      >
-        <AgentGlyph size={26} /> Ask me
-      </button>
-      <button
-        type="button"
-        className="mobile-ask-button"
-        onClick={onToggleMenu}
-        aria-expanded={menuOpen}
-        aria-controls="mobile-menu"
-      >
-        {menuOpen ? "Close" : "Menu"}
-        {menuOpen ? <X size={15} strokeWidth={3} /> : <Menu size={15} strokeWidth={2.4} />}
-      </button>
+        <button
+          type="button"
+          className="mobile-ask-button"
+          onClick={() => openAskAgent()}
+        >
+          Ask me
+        </button>
+        <button
+          type="button"
+          className="mobile-ask-button"
+          onClick={onToggleMenu}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+        >
+          {menuOpen ? "Close" : "Menu"}
+          {menuOpen ? <X size={15} strokeWidth={3} /> : <Menu size={15} strokeWidth={2.4} />}
+        </button>
       </div>
     </header>
   );

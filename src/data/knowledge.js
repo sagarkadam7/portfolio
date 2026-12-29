@@ -7,216 +7,304 @@ export const CONTACT = {
   github: "https://github.com/sagarkadam7",
 };
 
+// Notes in my own words. `when` catches the ways people really ask for a note; everything else is found by search.
+// `how` is the answer when someone asks how a product was made rather than what it is.
 export const KNOWLEDGE = [
   {
+    id: "bot",
+    title: "What this assistant is",
+    section: "#contact",
+    when: /\b(real (person|human)|are you (an? )?(ai|bot|robot|human|chatbot|llm)|chat ?gpt|am i (talking|speaking|chatting))\b/i,
+    keywords: "",
+    text: "This is my assistant, not me typing. It looks things up in notes I wrote and answers only from those. For the real me, write to sagarkadam8081@gmail.com.",
+  },
+  {
+    id: "thanks",
+    title: "Contact",
+    section: "#contact",
+    when: /^(thanks?|thank you|thx|ok(ay)?|cool|great|nice|awesome|bye|perfect)\b[^?]{0,24}$/i,
+    keywords: "",
+    text: `Glad it helped. If you want to talk about something real, write to me at ${CONTACT.email}.`,
+  },
+  {
+    id: "trust",
+    title: "Keeping AI honest",
+    section: "#skills",
+    when: /hallucinat|(mak(e|es|ing)|made) (things|stuff|it|facts|answers)? ?up\b|\b(trust|reliable|wrong answers?|guardrails?|guess(es|ing)?)\b|(test|check|measure|evaluate|verify)\w* (the |your |an? )?(ai|answers?|llms?|rag|agents?|models?)\b|\btests? for\b|\b(ai|it|model|llm)\b.*\b(right|correct|wrong|accurate|accuracy|mistakes?|errors?)\b/i,
+    keywords: "hallucination hallucinate trust guardrail guardrails reliable accuracy wrong evaluate evaluation evals faithfulness recall honest",
+    text: "I make it look things up first and show where the answer came from. If it doesn't know, it says so. I test it on a fixed set of questions, to see if it finds the right passage and sticks to it. And if it matters, a person decides. AED Inspect works like that: a defibrillator it doesn't recognise goes to a person, not to a guess.",
+  },
+  {
+    id: "availability",
+    title: "Working together",
+    section: "#contact",
+    link: { label: "Email me", href: `mailto:${CONTACT.email}` },
+    when: /\b(salary|ctc|compensation|pay|rates?|charge|cost|price|pricing|budget|notice period|remote(ly)?|relocat\w*|freelanc\w*|contract(or|ing)?|availab\w*|part[- ]time|full[- ]time|visa|joining|join (us|our|my))\b|(looking|open) (for|to) (a |an |new )?(job|role|work|opportunit\w*|offers?)|\bhir(e|ing)\b/i,
+    keywords: "hire hiring salary notice remote relocate freelance contract available opportunity",
+    text: `That's a conversation, not a line in my notes. Write to me at ${CONTACT.email} with what the work is, and I'll answer you myself. Right now I work at Think Health in Pune.`,
+  },
+  {
+    id: "start",
+    title: "How we start",
+    section: "#contact",
+    link: { label: "Email me", href: `mailto:${CONTACT.email}` },
+    when: /how (do|can|would|should) (we|i) (start|begin|get started)|\b(build|make|create|develop) (me |us )?(an? |my |our )?[\w ]{0,30}\b(for (me|us|my|our)|app|website|agent|chatbot|product)\b.*\?*$|\b(i|we)( have|'ve got| got| need| want) an? [\w ]{0,24}\b(idea|project|app|website|site|chatbot|agent|assistant|bot|tool|software)\b/i,
+    not: /\b(did|this|you (built|made|build most)|have you|was|were)\b/i,
+    keywords: "start begin idea",
+    text: `Write to me at ${CONTACT.email} and tell me what has to work. One line is enough. I'll ask what's needed, tell you what I'd build first, and we go from there.`,
+  },
+  {
+    id: "help",
+    title: "What people come to me for",
+    section: "#work",
+    when: /come to you|(what|how) (can|could|do) you (do|offer|help)\b.*\b(for|with|me|us|business|company)\b|\b(services?|why (should|would) (i|we))\b|what makes you|your (strengths?|superpower)/i,
+    keywords: "help service services offer strength",
+    text: "People come to me to take an idea all the way to something others use. I build the AI, the app around it and the website in front of it, and I stay after it goes live. GateSmartX, AED SmartX and AED Inspect all went that way.",
+  },
+  {
+    id: "this-site",
+    title: "This website",
+    section: "#top",
+    when: /\b(this|your) (web ?site|site|portfolio|page)\b/i,
+    not: /\b(websites|think ?health)\b/i,
+    keywords: "portfolio website design",
+    text: "Yes, I built it. It's React, and every page is made ready in advance, so it opens fast. The product screens are the real ones, and this assistant answers from notes I wrote. I work with AI tools beside me, and I decide what stays.",
+  },
+  {
+    id: "experience",
+    title: "My experience",
+    section: "#experience",
+    when: /\b(how (much|many|long)|years?)\b.*\b(experience|working|coding|work)\b|\b(your|work) (experience|background|career|history|journey)\b|\bfresher\b|\b(junior|senior)\b/i,
+    keywords: "experience years career background journey fresher senior junior",
+    text: "I finished my computer engineering degree in May 2026, and I was building before that. I was a React intern at Scalefull, then a full stack and AI intern at SageAlpha, where I built Call IQ. Now I'm the AI full stack engineer at Think Health, and my software runs at 10 five-star hotels.",
+  },
+  {
+    id: "place",
+    title: "Where I am",
+    section: "#experience",
+    when: /\bwhere (are|do|is|r) (you|u|sagar|he|she|they) ?(based|live|living|from|located|stay)?[^a-z]*$|\byour (city|location)\b/i,
+    keywords: "",
+    text: "In Pune, India. I studied here and I work here.",
+  },
+  {
     id: "about",
-    title: "About Sagar",
-    section: "#about",
+    title: "About me",
+    section: "#experience",
+    when: /^(so )?((what('?s| is) )?(your|ur) name|who (is|are|r) (sagar( kadam)?|you|he|she|they|this)|tell me (more )?about (yourself|sagar|you)|introduce yourself|what do you do)\b[^a-z]*$/i,
     keywords:
-      "who sagar about summary intro introduce overview profile background engineer location located based live city pune india remote",
-    text: "Sagar Kadam is an AI Full Stack Engineer in Pune, India. He leads and builds AI products. At Think Health Care & Safety that's thinkhealth.in, AED SmartX, AED Inspect, GateSmartX, ActionReadyX and the CPRSeekho course. Before that he worked on Call IQ at SageAlpha. His main tools are agentic AI, LLMs, RAG, MERN and Next.js.",
+      "who sagar about summary intro introduce overview profile background engineer location located based city pune india",
+    text: "I'm Sagar Kadam, an AI full stack engineer in Pune, India. I build AI products and look after them once people use them. At Think Health that's GateSmartX, AED SmartX, AED Inspect, ActionReadyX, CPRSeekho and thinkhealth.in. Before that I built Call IQ at SageAlpha.",
   },
   {
     id: "now",
-    title: "Where he works now · Think Health",
+    title: "Where I work now",
     section: "#experience",
     link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
+    when: /\b(where (do|does|are) \w+ (work|working)|(current|present) (job|role|work|company|employer)|(work|working|building|build|doing) (on )?((right )?now|these days|today|currently|at the moment)|think health care)\b/i,
     keywords:
-      "current job role now today work working employer company experience think health healthcare care safety full stack engineer present building",
-    text: "Sagar is currently an AI Full Stack Engineer at Think Health Care & Safety in Pune, a health and safety company that supplies AEDs and first-aid kits and runs certified safety training. He leads product and engineering there, from scoping and priorities to build decisions and running things in production. He rebuilt thinkhealth.in and built AED SmartX, AED Inspect, GateSmartX, ActionReadyX and CPRSeekho.",
+      "current job role now today employer company think health healthcare care safety engineer present",
+    text: "I'm the AI full stack engineer at Think Health Care & Safety in Pune. They teach people to save a life, with CPR and first-aid training and defibrillators. I build the software behind it: visitor check-in for hotels, defibrillator checks, evacuations and CPR lessons.",
   },
   {
     id: "products",
-    title: "Products and projects",
+    title: "Everything I built",
     section: "#work",
+    when: /\b(best|favou?rite|proud\w*|biggest|top|all|other|your|what|which) (of )?(your |the )?(projects?|products?|work|apps?|achievements?)\b(?!.*\b(gate|aed|call|cpr|media|interview|react|hotels?)\b)|\b(proud)\b|what (have|did|else) you (built|build|made|make|shipped?)|what (have you|else did you) (built|build|made|shipped)/i,
     keywords:
-      "products product projects project portfolio apps built builds shipped made list examples everything all biggest achievement achievements",
-    text: "At Think Health, Sagar leads and builds GateSmartX (live at 10 five-star hotels), AED SmartX (10,000+ accounts), AED Inspect, ActionReadyX, thinkhealth.in and CPRSeekho. At SageAlpha he built Call IQ. He also made the AI Mock Interview platform and an automated media pipeline. Each one has a card in the Work section.",
-  },
-  {
-    id: "aed-smartx",
-    title: "AED SmartX",
-    section: "#work",
-    link: { label: "aedsmartx.com", href: "https://aedsmartx.com" },
-    keywords:
-      "aed smartx marriott hyatt oberoi hotel hotels clients customers who uses platform saas program management defibrillator device devices inspection supplies expiry alerts training certification compliance site portal dashboard health tech product",
-    text: "AED SmartX is Think Health's AED program-management platform, built by Sagar. Organisations track defibrillators across sites, log inspections, get supply and expiry alerts, and manage training certifications and compliance from one web portal. India's premium hotel chains, including Marriott, Hyatt and Oberoi, use it to manage their AEDs. More than 10,000 accounts are registered on it. It's live at aedsmartx.com.",
-  },
-  {
-    id: "aed-inspect",
-    title: "AED Inspect",
-    section: "#work",
-    link: { label: "inspector.aedsmartx.com", href: "https://inspector.aedsmartx.com" },
-    keywords:
-      "aed inspect ai vision computer multimodal photo photos image label labels inspection automated report pdf emergency ready defibrillator product",
-    text: "AED Inspect is an AI inspection app Sagar built for Think Health. You photograph six parts of a defibrillator; the AI reads every label and reports in about three minutes whether the device would work in an emergency, then emails a PDF report. It's free and live at inspector.aedsmartx.com.",
-  },
-  {
-    id: "thinkhealth-site",
-    title: "thinkhealth.in",
-    section: "#work",
-    link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
-    keywords:
-      "thinkhealth.in think health website site rebuild wix next.js nextjs seo lighthouse performance city pages schema structured data",
-    text: "Sagar rebuilt thinkhealth.in, Think Health's website, moving it from Wix to Next.js. In Lighthouse mobile tests every page scores 100 for SEO, home-page performance went from 55 to 99 and the main content now loads in under 2 seconds instead of 13. He added 8 city pages and rich structured data (Organization, LocalBusiness, Course, FAQ and more).",
+      "products product projects project apps built shipped list examples everything achievement achievements",
+    text: "Start with GateSmartX, which checks visitors in at 10 five-star hotels. Then AED SmartX with 10,000+ accounts, AED Inspect, ActionReadyX, CPRSeekho and thinkhealth.in, all at Think Health. I also built Call IQ at SageAlpha, and an AI mock interview and a media pipeline of my own. Most have a card on this page with a link to open them.",
   },
   {
     id: "gatesmartx",
     title: "GateSmartX",
-    section: "#work",
+    section: "#work-gatesmartx",
     link: { label: "gatesmartx.com", href: "https://gatesmartx.com" },
+    when: /\b(aadh?aar|visitors?)\b/i,
     keywords:
-      "gatesmartx gate smartx premium hotel live client visitor visitors management security guard register whatsapp approval events material pass courier multi-tenant hotel office",
-    text: "GateSmartX, built by Sagar for Think Health, replaces the paper gate register. Visitors, event guests, material passes and couriers are checked in at the gate and approved by the host on WhatsApp in one tap, with a live view of who is on the premises. WhatsApp is the main channel, and Telegram, SMS and email work too. The first 8 Aadhaar digits are hidden before anything is saved, and each client runs its own private copy, so data never mixes. It is live at 10 five-star hotels across India. Site: gatesmartx.com.",
+      "gatesmartx gate smartx premium hotel hotels visitor visitors check-in security guard register paper whatsapp approval pass courier aadhaar privacy data protect safe",
+    text: "GateSmartX replaces the paper register at a hotel gate. The guard checks you in, your host says yes on WhatsApp with one tap, and security can see who is inside. The first 8 Aadhaar digits are hidden before anything is saved. It's live at 10 five-star hotels in India: gatesmartx.com.",
+    how: "GateSmartX is built on Next.js. Approvals go over WhatsApp, so hosts have no app to install, and Telegram, SMS and email work too. The first 8 Aadhaar digits are hidden before anything is saved, and every client runs a private copy, so data never mixes.",
+  },
+  {
+    id: "aed-smartx",
+    title: "AED SmartX",
+    section: "#work-aedsmartx",
+    link: { label: "aedsmartx.com", href: "https://aedsmartx.com" },
+    when: /\bwhat('s| is| are) (an? )?(aeds?|defibrillators?)\b(?! (smart|inspect))|\b(which|what|your|big|any) (hotels?|clients?|customers?|brands?)\b/i,
+    keywords:
+      "aed smartx marriott hyatt oberoi clients customers platform saas program management defibrillator device devices supplies expiry alerts training certification compliance dashboard",
+    text: "An AED is the machine that restarts a heart, and it's useless if its battery or pads are dead. AED SmartX tells a company which ones need checking, what is about to expire and who is trained. Marriott, Hyatt and Oberoi use it, and more than 10,000 accounts are registered: aedsmartx.com.",
+  },
+  {
+    id: "aed-inspect",
+    title: "AED Inspect",
+    section: "#work-aed-inspect",
+    link: { label: "inspector.aedsmartx.com", href: "https://inspector.aedsmartx.com" },
+    keywords:
+      "aed inspect inspector inspection ai vision computer multimodal photo photos picture image camera label labels report pdf ready defibrillator read reads",
+    text: "You take six photos of a defibrillator. The AI reads every label, tells you in about three minutes if it would work in an emergency, and emails you a PDF report. It's free: inspector.aedsmartx.com.",
+    how: "AED Inspect asks for six guided photos and reads one label at a time, so each answer has a photo behind it. If it doesn't recognise the model, a person looks at it instead of the AI guessing. You get a PDF with every check and its photo.",
   },
   {
     id: "actionreadyx",
     title: "ActionReadyX",
-    section: "#work",
-    link: { label: "See it on thinkhealth.in", href: "https://www.thinkhealth.in/solutions" },
+    section: "#work-actionreadyx",
+    when: /\b(fires?|evacuat\w*|emergency (team|response))\b/i,
     keywords:
-      "actionreadyx action ready premium hotel live emergency response team ert evacuation muster assembly point readiness real-time",
-    text: "ActionReadyX, by GateSmartX, is an emergency-response product Sagar built. It answers one question: who can respond right now? It shows a live response-team board, sends a one-tap evacuation alert with the assembly point to everyone on site, and keeps a live muster count until everyone is safe. It's running live at a premium hotel in India.",
+      "actionreadyx action ready emergency response team ert fire alarm evacuation evacuate muster assembly point safe count",
+    text: "ActionReadyX gets everyone out when the alarm goes off. One tap tells everyone where to go. People reply SAFE on WhatsApp, and the count stays open until every name is accounted for. On a normal day it shows who on the team is on site. It's live at a premium hotel in India.",
+  },
+  {
+    id: "thinkhealth-site",
+    title: "thinkhealth.in",
+    section: "#work-thinkhealth",
+    link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
+    when: /think ?health(\.in)?('s)? ?(web ?site|site)|thinkhealth\.in|\b(wix|lighthouse)\b/i,
+    keywords:
+      "thinkhealth website site rebuild rebuilt wix next.js seo google lighthouse performance speed fast score",
+    text: "I moved Think Health's website from Wix to Next.js. On a phone it took 13 seconds to load, and now it takes under 2. The home page went from 55 to 99 for mobile speed, and every page scores 100 for SEO in Lighthouse.",
   },
   {
     id: "cprseekho",
     title: "CPRSeekho",
-    section: "#work",
+    section: "#work-cprseekho",
+    when: /\blearn (cpr|first[- ]aid)\b/i,
     keywords:
-      "cprseekho cpr seekho learning management lms course platform education certificate quiz hinglish mongodb",
-    text: "CPRSeekho is a self-paced CPR learning platform Sagar built for Think Health (Next.js and MongoDB). Learners tap out the compression rhythm, take quizzes graded on the server, and move from a free intro to certified levels, in English and Hinglish. It is preparing for launch.",
+      "cprseekho cpr seekho lesson lessons course certificate quiz hinglish rhythm compression",
+    text: "CPRSeekho teaches CPR on your phone, in English or Hinglish. You tap out the compressions until you have the rhythm, then take a quiz. It starts with a free lesson. I built it for Think Health with Next.js and MongoDB, and it's launching soon.",
   },
   {
     id: "calliq",
-    title: "Call IQ · SageAlpha",
-    section: "#experience",
+    title: "Call IQ",
+    section: "#work-calliq",
     link: { label: "Call IQ", href: "https://witty-grass-0d70a0a10.6.azurestaticapps.net/" },
     keywords:
-      "sagealpha call iq calliq agentic workflow transcription call intelligence follow-up automation azure static web apps react previous prior before intern",
-    text: "Before Think Health, Sagar was a Full Stack & AI Developer Intern at SageAlpha (sagealpha.ai). He built Call IQ across the full stack, from the React screens to the backend and APIs. Call IQ is an AI tool that makes sense of calls, hosted on Azure. He also wired in the agent workflows for multi-step tasks, live transcript insights and automatic follow-ups. It runs on Azure.",
+      "sagealpha call calls iq calliq sales transcript transcription follow-up followup azure before previous",
+    text: "Call IQ reads your sales calls for you. It finds what mattered in the transcript and lines up the follow-ups. I built it at SageAlpha, from the React screens to the servers and the agents behind it, and it's still live on Azure.",
   },
   {
     id: "mock-interview",
     title: "AI Mock Interview",
-    section: "#work",
+    section: "#work-interview",
     link: { label: "Live demo", href: "https://interviewai-web-h2ht.onrender.com" },
     keywords:
-      "mock interview gemini mern jwt speech analytics scoring pdf jspdf render saas full stack project demo",
-    text: "The AI Mock Interview platform runs job-description-aware technical interviews powered by Gemini Pro, with speech analytics, automated scoring and PDF reports. It's a full-stack MERN app with JWT auth, live on Render, with the code on GitHub.",
+      "mock interview interviews practise practice gemini mern jwt speech scoring score pdf render",
+    text: "Paste in a job description and it interviews you for that job, listens to how you speak, scores your answers and gives you a report. It's a MERN app using Gemini, it's live, and the code is on GitHub.",
   },
   {
     id: "media-pipeline",
-    title: "Automated Media Pipeline",
+    title: "Media Pipeline",
     section: "#work",
     keywords:
-      "media pipeline genai orchestration tts text speech avatar avatars youtube oauth human loop approval script publish automation",
-    text: "The Automated Media Pipeline is a script-to-publish GenAI workflow: text-to-speech, AI avatars, human-in-the-loop approval gates, and automated YouTube delivery over OAuth 2.0.",
+      "media pipeline video videos script voice presenter speech avatar avatars youtube oauth publish automation automatically",
+    text: "You write a script and it makes the video. It adds the voice and an AI presenter, waits for a person to say yes, and then puts it on YouTube.",
   },
   {
     id: "web-projects",
     title: "React projects",
     section: "#work",
-    keywords: "react commerce ecommerce storefront projects list learning platform edtech vercel frontend portfolio",
-    text: "He has also shipped React Commerce (a responsive storefront), Projects List (an index of his repos and demos) and a Learning Platform UI. All three are live on Vercel and the code is public.",
+    keywords: "commerce ecommerce storefront shop learning platform vercel small smaller",
+    text: "I also made React Commerce, a small shop; Projects List, an index of my code and demos; and a Learning Platform. All three are live and the code is public.",
   },
   {
     id: "ai-stack",
-    title: "AI stack at a glance",
+    title: "What I build with",
     section: "#skills",
+    when: /\b(tech(nology|nical)? ?(stack|skills?)|technolog(y|ies)|your (stack|skills?)|skill ?set|(programming|coding) languages?)\b/i,
     keywords:
-      "ai stack tech technology technologies skill skills toolkit toolchain expertise strength strengths specialise specialize",
-    text: "Sagar's AI stack at a glance: agents with LangGraph, LangChain and MCP; cloud and local LLMs (Ollama with Llama, Qwen and Mistral, plus OpenAI, Claude and Gemini); RAG with LlamaIndex, pgvector, Pinecone and Chroma; shipped on MERN and Next.js with TypeScript.",
+      "stack tech technology technologies skill skills toolkit expertise language languages",
+    text: "For AI: LangGraph, LangChain and MCP for agents, LlamaIndex with pgvector, Pinecone or Chroma for search, and Claude, Gemini, OpenAI or open models on Ollama. For the app around it: React, Next.js, Node.js, Express, MongoDB and TypeScript.",
   },
   {
     id: "agentic",
-    title: "Agentic AI stack",
+    title: "AI agents",
     section: "#skills",
+    when: /\bagents?\b|\bagentic\b|\b(lang(graph|chain|fuse)|mcp)\b/i,
+    not: /\b(rag|stack)\b/i,
     keywords:
-      "agentic agent agents langgraph langchain mcp model context protocol tool calling function evals observability langfuse human loop multi-step orchestration",
-    text: "Agentic AI is Sagar's core focus: multi-step agents with LangGraph and LangChain, MCP and tool calling, Langfuse for evals and tracing, and human-in-the-loop approval where it matters.",
+      "agentic agent agents langgraph langchain mcp protocol tool calling function observability langfuse tracing human loop approval multi-step",
+    text: "Yes. The agents I built for Call IQ go through a call and work out what to do next. When it matters, a person says yes first. I use LangGraph and LangChain to build them, MCP to give them tools, and Langfuse to see every step they took.",
   },
   {
     id: "llms",
-    title: "LLMs · cloud and local",
+    title: "Which models I use",
     section: "#skills",
+    when: /\bllms?\b|\b(which|what) (ai )?models?\b|\blocal(ly)?\b/i,
+    not: /\brag\b/i,
     keywords:
-      "llm llms model models local ollama llama qwen mistral openai gpt claude anthropic gemini open source self hosted prompt engineering",
-    text: "He works with both cloud and local LLMs: Ollama for running open models like Llama, Qwen and Mistral locally, plus the OpenAI, Claude and Gemini APIs.",
+      "llm llms model models local locally ollama llama qwen mistral openai gpt claude anthropic gemini open source self hosted offline prompt",
+    text: "I pick the model for the job. Sometimes that's Claude, Gemini or OpenAI in the cloud. Sometimes it's Llama, Qwen or Mistral running on your own machine with Ollama, so your data stays with you.",
   },
   {
     id: "rag",
-    title: "RAG pipelines",
+    title: "RAG",
     section: "#skills",
+    when: /\brag\b|\b(vector|embedding)s?\b|\brerank\w*|\b(llama ?index|pinecone|chroma|pg ?vector)\b/i,
     keywords:
-      "rag retrieval augmented generation vector database embedding embeddings llamaindex pgvector pinecone chroma rerank reranking search grounded knowledge",
-    text: "For RAG he builds retrieval pipelines with LlamaIndex, vector stores such as pgvector, Pinecone and Chroma, embeddings and reranking, so answers stay grounded in real data. This assistant is a small RAG system itself.",
+      "rag retrieval augmented generation vector database embedding embeddings llamaindex pgvector pinecone chroma rerank reranking search chunk chunking documents",
+    text: "RAG means the AI looks things up in your documents before it answers. I split by meaning, search by keyword and by meaning together, rerank what comes back, and let it answer only from the best few passages. I use LlamaIndex with pgvector, Pinecone or Chroma. This assistant is a small version: it searches my notes, and says so when the answer isn't there.",
   },
   {
     id: "web",
-    title: "MERN, Next.js & SEO",
+    title: "Web and SEO",
     section: "#skills",
+    when: /\b(react|next\.?js|node(\.?js)?|mongo(db)?|typescript|javascript|mern|seo|front ?end|back ?end|full ?stack)\b/i,
+    not: /\b(commerce|projects)\b/i,
     keywords:
-      "mern mongodb express react node nodejs typescript nextjs next app router vercel ai sdk seo technical core web vitals schema structured data search console frontend backend full stack api rest",
-    text: "On the web side he ships MERN apps (MongoDB, Express, React, Node.js) with TypeScript, and Next.js App Router apps with the Vercel AI SDK. He also handles technical SEO: Core Web Vitals, schema.org structured data and Search Console.",
+      "mern mongodb express react node nodejs typescript javascript nextjs vercel sdk seo core web vitals schema search console frontend backend api rest",
+    text: "Yes, that's my everyday work. I build the whole app: screens in React and Next.js, servers in Node.js and Express, data in MongoDB, all in TypeScript. I work on speed and Google from the first day too. thinkhealth.in scores 99 for mobile speed.",
   },
   {
     id: "tools",
-    title: "AI-native workflow",
+    title: "AI tools I use",
     section: "#skills",
-    keywords: "tool tools claude code cursor copilot github v0 perplexity chatgpt ai coding workflow productivity",
-    text: "His daily AI-native toolkit includes Claude Code, Cursor, GitHub Copilot, v0, Perplexity and ChatGPT.",
+    when: /\b(cursor|copilot|claude code|v0|perplexity)\b|\bai\b.*\b(to|for|when|while) (you )?(code|coding|program\w*|write code)\b|\b(tools?|daily)\b/i,
+    keywords: "tool tools cursor copilot v0 perplexity coding workflow daily",
+    text: "Yes. Claude Code, Cursor and GitHub Copilot are open on my screen every day, with v0, Perplexity and ChatGPT around them. They type fast. I decide what to build and check what comes out.",
   },
   {
     id: "education",
     title: "Education",
-    section: "#about",
+    section: "#experience",
+    when: /\b(stud(y|ied|ies)|college|university|degree|cgpa|gpa|grades?|marks|educat\w*|graduat\w*|school|diploma)\b/i,
     keywords:
-      "education degree college university cgpa gpa grade graduated graduation be btech computer engineering diploma iot internet things genba sopanrao moze pimpri chinchwad pccoe 2026 2023 study",
-    text: "Sagar holds a B.E. in Computer Engineering from Genba Sopanrao Moze College of Engineering (CGPA 8.80, graduated May 2026) and a Diploma in IoT from Pimpri Chinchwad College of Engineering (CGPA 8.36, 2023).",
+      "education degree college university cgpa gpa engineering diploma iot genba sopanrao moze pimpri chinchwad pccoe",
+    text: "I have a B.E. in Computer Engineering from Genba Sopanrao Moze College of Engineering, with a CGPA of 8.80, finished in May 2026. Before that I did a Diploma in IoT at Pimpri Chinchwad College of Engineering, CGPA 8.36, in 2023.",
   },
   {
     id: "earlier",
-    title: "Earlier roles",
+    title: "Earlier work",
     section: "#experience",
+    when: /\b(intern(ship)?s?|open[- ]source)\b/i,
+    not: /\bmodels?\b/i,
     keywords:
-      "internship internships scalefull gssoc girlscript open source contributor react intern experience history earlier year years",
-    text: "Earlier he was a React Intern at Scalefull Technologies and an open-source contributor in GirlScript Summer of Code 2025.",
+      "intern internship internships scalefull gssoc girlscript open source contributor earlier",
+    text: "Before Think Health I was a full stack and AI intern at SageAlpha, and before that a React intern at Scalefull Technologies. I also contributed to open source in GirlScript Summer of Code 2025.",
+  },
+  {
+    id: "leadership",
+    title: "How I lead and work",
+    section: "#experience",
+    when: /\b(team|alone|solo|lead|leads|leader\w*|manage[rds]?|ownership)\b/i,
+    not: /\b(response|emergency|fire)\b/i,
+    keywords:
+      "leadership lead leader team alone manager ownership owner stakeholder clients roadmap priorities decisions responsibility principles process",
+    text: "I lead six products at Think Health. I agree with the business on what is needed, decide what comes first, build it and keep it running. I start from the problem and pick the tech after, and I send short updates so there are no surprises. If something breaks, that's on me.",
   },
   {
     id: "contact",
     title: "Contact",
     section: "#contact",
-    link: { label: "Email Sagar", href: `mailto:${CONTACT.email}` },
-    keywords:
-      "contact email mail hire hiring reach linkedin github connect message talk collaborate resume cv available opportunity freelance",
-    text: `The best way to reach Sagar is email at ${CONTACT.email} or LinkedIn (linkedin.com/in/sagar-kadam-engineer7). His code is on GitHub at github.com/sagarkadam7. He's based in Pune, India and open to conversations.`,
-  },
-  {
-    id: "decisions",
-    title: "Decisions behind the products",
-    section: "#work",
-    keywords: "decision decisions tradeoff trade-off architecture design choice reasoning safeguard privacy demo demos engineering judgement judgment",
-    text: "GateSmartX: hosts approve on WhatsApp, so there is no app to install, and Aadhaar digits are hidden before saving. AED Inspect: six guided photos read one label at a time, and a model it doesn't know goes to a person, not a guess. ActionReadyX: people reply SAFE on WhatsApp and the count stays open until every name is accounted for.",
-  },
-  {
-    id: "principles",
-    title: "How he leads",
-    section: "#contact",
-    keywords: "principle principles how work team approach value values philosophy process culture",
-    text: "How he leads the work: start with the business problem and pick the tech after. Make the call, write down why, and own the result. Keep clients and teammates in the loop, with short updates and no surprises. If there's AI in it, show where answers come from and what happens when it fails. And stay with it from scope to support, so nothing gets dropped.",
-  },
-  {
-    id: "leadership",
-    title: "Leadership & ownership",
-    section: "#experience",
-    keywords:
-      "leadership lead leader leads manage manager management ownership owner own team teams people stakeholder stakeholders client clients roadmap priorities decisions ceo cto founder responsibility senior",
-    text: "At Think Health, Sagar leads six products: thinkhealth.in, AED SmartX, AED Inspect, GateSmartX, ActionReadyX and CPRSeekho. He agrees the scope with the business, decides what comes first, makes the build calls, ships, and keeps them running for clients. When something goes wrong, he's the one who answers for it.",
+    link: { label: "Email me", href: `mailto:${CONTACT.email}` },
+    when: /\b(contact|e-?mail|(phone|your) (number|no)|your (phone|whatsapp|mobile)|reach|linkedin|github|resume|cv|call you|talk to you|get in touch|meet)\b/i,
+    not: /\b(interview|copilot)\b/i,
+    keywords: "contact email mail reach linkedin github connect message talk resume cv",
+    text: `Write to me at ${CONTACT.email}, that's the quickest way. I'm also on LinkedIn (linkedin.com/in/sagar-kadam-engineer7), and my code is at github.com/sagarkadam7.`,
   },
 ];
 
 const STOPWORDS = new Set(
-  "a an the is are was were be been being his he him her sagar kadam what which who whom whose how where when why does do did can could would should will to of in on for with and or at by from about any has have had it its this that these those me you your i my we our tell know show give list some there here also just than then them they as into more most much many very please does doing done worked use uses used using best get got see want like need looking look let make".split(
+  "a an the is are was were be been being his he him her sagar kadam what which who whom whose how where when why does do did can could would should will to of in on for with and or at by from about any has have had it its this that these those me you your i my we our tell know show give list some there here also just than then them they as into more most much many very please does doing done worked use uses used using best get got see want like need looking look let make made built build people someone thing stuff know good long much really explain describe ever again please about simple words simply actually also".split(
     " ",
   ),
 );
@@ -245,6 +333,17 @@ const documentFrequency = new Map();
 docs.forEach((doc) => {
   new Set(doc).forEach((term) => documentFrequency.set(term, (documentFrequency.get(term) || 0) + 1));
 });
+
+// Asked for by name, however it is spelled: "gate smart x", "Gatesmartx?", "call-iq".
+const NAMES = [
+  ["aed-smartx", "aedsmart"], ["aed-inspect", "aedinspect", "inspector"], ["gatesmartx", "gatesmart"], ["actionreadyx", "actionready"],
+  ["cprseekho", "cprseekho", "seekho"], ["calliq", "calliq", "sagealpha"], ["mock-interview", "mockinterview", "interviewai", "interviewapp"],
+  ["media-pipeline", "mediapipeline"], ["earlier", "scalefull", "girlscript", "gssoc"],
+];
+const named = (question) => {
+  const joined = question.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return NAMES.find(([, ...spellings]) => spellings.some((name) => joined.includes(name)))?.[0];
+};
 
 // Rare words say more about a question than common ones.
 const weight = (term) => {
@@ -294,34 +393,33 @@ export function retrieve(query, limit = 3) {
     .slice(0, limit);
 }
 
-const GREETING = /^(hi|hello|hey|yo|hola|namaste|good (morning|afternoon|evening))\b/i;
+const GREETING = /^(hi+|hello|hey|yo|hola|namaste|good (morning|afternoon|evening))\b/i;
+const MAKING = /\bhow\b.*\b(build|built|made|make|works?|reads?|protect|keep)\b|\b(architecture|stack|tech|safe|secure|security|privacy|private|protect\w*)\b/i;
+const POINTS_BACK = /\b(it|its|that|this|there)\b/i;
+const note = (id) => KNOWLEDGE.find((chunk) => chunk.id === id);
 
-export function localAnswer(question) {
-  const trimmed = question.trim();
-  if (GREETING.test(trimmed) && trimmed.split(/\s+/).length <= 4) {
-    const about = KNOWLEDGE.find((chunk) => chunk.id === "about");
-    return {
-      text: `Hi! ${about.text} Ask me about his projects, AI stack, or how to reach him.`,
-      sources: [about],
-    };
+/** `before` is the note the last answer came from, so "who uses it?" still makes sense. */
+export function localAnswer(question, before) {
+  const asked = question.trim().replace(/[\u2018\u2019]/g, "'");
+  if (GREETING.test(asked) && asked.split(/\s+/).length <= 4) {
+    return { text: "Hi! I'm Sagar's assistant, and I answer from notes Sagar wrote. Ask about the products, how the AI in them works, or how to get in touch.", sources: [note("products")] };
   }
 
-  const results = retrieve(trimmed, 3);
+  const say = (chunk) => ({ text: chunk.how && MAKING.test(asked) ? chunk.how : chunk.text, sources: [chunk] });
+  const name = named(asked);
+  if (name) return say(note(name));
+  const meant = KNOWLEDGE.find(({ when, not }) => when?.test(asked) && !not?.test(asked));
+  if (meant) return say(meant);
+  if (before && POINTS_BACK.test(asked)) return say(before);
   // Touching on one word of the question is not the same as answering it.
-  if (!results.length || results[0].score < 1 || coverage(trimmed, results[0].chunk) < 0.36) {
-    return {
-      text: `I don't have that in Sagar's portfolio. I can tell you about his current work at Think Health, his AI stack (agents, LLMs, RAG), his projects, or how to contact him. You can also email him at ${CONTACT.email}.`,
-      sources: [KNOWLEDGE.find((chunk) => chunk.id === "contact")],
-    };
-  }
-
-  const [top, second] = results;
-  const picked = [top.chunk];
-  // Only merge a second passage when it is nearly as relevant; otherwise answers get repetitive.
-  if (second && second.score >= top.score * 0.9) picked.push(second.chunk);
-  return { text: picked.map((chunk) => chunk.text).join(" "), sources: picked };
+  const [top] = retrieve(asked, 1);
+  if (top && top.score >= 1 && coverage(asked, top.chunk) >= 0.36) return say(top.chunk);
+  return {
+    text: `That isn't in my notes, and I'd rather say so than guess. Ask me about the products, how the AI in them works, or write to me at ${CONTACT.email}.`,
+    sources: [note("contact")],
+  };
 }
 
 export function knowledgeAsText() {
-  return KNOWLEDGE.map((chunk) => `## ${chunk.title}\n${chunk.text}`).join("\n\n");
+  return KNOWLEDGE.map(({ title, text, how }) => `## ${title}\n${[text, how].filter(Boolean).join(" ")}`).join("\n\n");
 }

@@ -20,7 +20,7 @@ export const llmsTxt = () =>
     "",
     "## Facts",
     "",
-    ...KNOWLEDGE.filter((chunk) => chunk.id !== "about").map((chunk) => `- **${chunk.title}**: ${chunk.text}`),
+    ...KNOWLEDGE.filter((chunk) => !["about", "bot", "thanks", "contact", "start"].includes(chunk.id)).map((chunk) => `- **${chunk.title}**: ${chunk.text}`),
     "",
     "## Contact",
     "",

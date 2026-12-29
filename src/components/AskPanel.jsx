@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, X } from "lucide-react";
-import { localAnswer, retrieve } from "../data/knowledge.js";
+import { localAnswer } from "../data/knowledge.js";
 import { useDialog } from "../lib/useDialog.js";
 
-const SUGGESTIONS = ["What is Sagar building now?", "How does the RAG here work?", "Tell me about AED Inspect", "How do I hire Sagar?"];
+const SUGGESTIONS = ["What are you building now?", "How does the RAG here work?", "How does AED Inspect work?", "How do I hire you?"];
 
 const LINK_PATTERN =
   /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+|\b(?:[\w-]+\.)+(?:com|in|ai|app|net|dev)(?:\/[^\s)]*)?)/g;
@@ -124,18 +124,17 @@ export default function AskPanel({ open, question, onClose }) {
       setBusy(true);
       setInput("");
 
+      const answer = localAnswer(text, messagesRef.current.at(-1)?.sources?.[0]);
       const history = [...messagesRef.current, { role: "user", text }].map((message) => ({ role: message.role, content: message.text }));
 
       setMessages((current) => [
         ...current,
         { role: "user", text },
-        { role: "assistant", text: "", sources: retrieve(text, 2).map(({ chunk }) => chunk), pending: true },
+        { role: "assistant", text: "", sources: answer.sources, pending: true },
       ]);
 
       if (!(await askRemote(history))) {
         setEngine("local");
-        const answer = localAnswer(text);
-        updateLast({ sources: answer.sources });
         await typeOut(answer.text);
       }
       updateLast({ pending: false });

@@ -1,6 +1,9 @@
 // The hotel arrives as one packed file plus four small light maps. tools/hotel/export.py writes them.
 export const canUnpack = typeof DecompressionStream !== "undefined" && typeof createImageBitmap !== "undefined";
 
+// The model and its light belong together: a new number whenever they are baked again.
+const VERSION = 1;
+
 async function unpack(url, signal) {
   const reply = await fetch(url, { signal });
   if (!reply.ok) throw new Error(`${url} ${reply.status}`);
@@ -63,8 +66,8 @@ function mesh(read, name) {
 
 export async function loadHotel(base, signal) {
   const [file, ...maps] = await Promise.all([
-    unpack(`${base}hotel.bin`, signal),
-    ...["sky", "lamps", "alarm", "sun"].map((name) => picture(`${base}${name}.webp`, signal)),
+    unpack(`${base}hotel.bin?v=${VERSION}`, signal),
+    ...["sky", "lamps", "alarm", "sun"].map((name) => picture(`${base}${name}.webp?v=${VERSION}`, signal)),
   ]);
   const head = new DataView(file).getUint32(0, true);
   const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(file, 4, head)));

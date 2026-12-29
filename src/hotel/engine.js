@@ -70,7 +70,6 @@ export async function createHotel(canvas, { base = "/hotel/", notes = [], signal
     wire: [wireShader.vertex, wireShader.fragment],
     backdrop: [backdrop.vertex, backdrop.fragment],
   };
-  globalThis.hotelTest?.patch?.(sources);
   const programs = Object.fromEntries(Object.entries(sources).map(([name, pair]) => [name, program(...pair)]));
   const background = gl.getExtension("KHR_parallel_shader_compile");
   if (background) {
@@ -350,7 +349,7 @@ void main() { vec2 p = vAt * 0.5 + 0.5; colour = vec4(texture(a, p).r, texture(b
   // ---------- moving parts ----------
   const part = Object.fromEntries(meta.movers.map(([name, ...pivot], i) => [name, { i, pivot, x: 0, y: 0, z: 0, glow: 0, turn: 0, speed: 0, to: {} }]));
   const drawers = Array.from({ length: 25 }, (_, i) => part[`drawer${i}`]);
-  const want = { gate: "shut", tools: [0, 0, 0], voice: 0, letter: null, scan: null, verdict: "good", drawers: {}, hover: null, mood: "dusk", focus: 0 };
+  const want = { gate: "shut", tools: [0, 0, 0], voice: 0, letter: null, scan: null, drawers: {}, hover: null, mood: "dusk", focus: 0 };
   const have = { gate: 0, gateSpeed: 0, tools: [0, 0, 0], letter: -1, cabinet: 0, voice: 0, scan: 0, zone: new Float32Array(16).fill(1), mood: structuredClone(MOODS.dusk), warm: 0 };
   const LETTER_RISE = 11.8;
 
@@ -358,8 +357,9 @@ void main() { vec2 p = vAt * 0.5 + 0.5; colour = vec4(texture(a, p).r, texture(b
   const screen = { width: 1, height: 1, ratio: 1 };
   let regions = [];
   const cam = { want: 0, now: 0, leanX: 0, leanY: 0, toX: 0, toY: 0, pose: null, last: null, leap: null };
-  let quality = 1;
-  const film = { frame: gl.createFramebuffer(), colour: gl.createRenderbuffer(), depth: gl.createRenderbuffer(), samples: Math.min(globalThis.hotelTest?.samples ?? 4, gl.getParameter(gl.MAX_SAMPLES)), width: 0, height: 0 };
+  let quality = 1; // share of the screen's pixels in use now
+  const gear = { quick: 1, sharp: 1, rested: 0, skip: false };
+  const film = { frame: gl.createFramebuffer(), colour: gl.createRenderbuffer(), depth: gl.createRenderbuffer(), samples: Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), width: 0, height: 0 };
   gl.bindFramebuffer(gl.FRAMEBUFFER, film.frame);
   gl.bindRenderbuffer(gl.RENDERBUFFER, film.colour);
   gl.bindRenderbuffer(gl.RENDERBUFFER, film.depth);
@@ -440,7 +440,7 @@ void main() { vec2 p = vAt * 0.5 + 0.5; colour = vec4(texture(a, p).r, texture(b
     const door = want.scan === null ? 0 : 1;
     have.cabinet += (door - have.cabinet) * soft(3.2);
     part.cabinet.turn = have.cabinet > 0.002 ? 20 + have.cabinet * -1.95 : 0;
-    paint("ready_lamp", want.verdict === "bad" ? [1.7, 0.22, 0.1] : [0.22, 1.5, 0.6]);
+    paint("ready_lamp", [0.22, 1.5, 0.6]);
 
     const searching = Object.keys(want.drawers).length > 0;
     drawers.forEach((d, i) => {
@@ -690,23 +690,30 @@ void main() { vec2 p = vAt * 0.5 + 0.5; colour = vec4(texture(a, p).r, texture(b
   let playing = false;
   let request = 0;
   let last = 0;
-  const pace = { slow: 0, fast: 0 };
+  let slow = 0;
+  // Two gears. While the camera moves, a slow machine draws fewer pixels and keeps every frame.
+  // Once it rests, every pixel is drawn, and only every second frame.
   const loop = (at) => {
     request = requestAnimationFrame(loop);
+    const moving = cam.leap || Math.abs(cam.want - cam.now) > 0.002;
+    const resting = !moving && gear.quick < 1 && gear.rested > 0.3;
+    gear.skip = resting && !gear.skip;
+    if (gear.skip) return;
     const gap = (at - last) / 1000;
     last = at;
     const dt = Math.min(0.05, gap);
+    gear.rested = moving ? 0 : gear.rested + dt;
+    quality = resting ? gear.sharp : gear.quick;
     time += dt;
     crowd.step(dt);
     settle(dt);
     draw(dt);
-    // A slow machine gets fewer pixels before it gets fewer frames.
-    if (gap > 0.0215 && gap < 0.2) pace.slow += 1;
-    else pace.slow = Math.max(0, pace.slow - 0.34);
-    if (pace.slow > 9 && quality > 0.56) {
-      quality = Math.max(0.55, quality * 0.86);
-      pace.slow = 0;
-    }
+    if (gap > (resting ? 0.043 : 0.0215) && gap < 0.2) slow += 1;
+    else slow = Math.max(0, slow - 0.34);
+    if (slow < 9) return;
+    slow = 0;
+    if (resting) gear.sharp = Math.max(gear.quick, gear.sharp * 0.86);
+    else gear.quick = Math.max(0.55, gear.quick * 0.86);
   };
 
   const ray = (px, py) => {
@@ -761,7 +768,7 @@ void main() { vec2 p = vAt * 0.5 + 0.5; colour = vec4(texture(a, p).r, texture(b
       const time = async (q) => {
         quality = q;
         let best = Infinity;
-        for (let n = 0; n < 3; n += 1) {
+        for (let n = 0; n < 5; n += 1) {
           await breathe();
           const from = performance.now();
           draw(0);
@@ -772,8 +779,9 @@ void main() { vec2 p = vAt * 0.5 + 0.5; colour = vec4(texture(a, p).r, texture(b
       };
       const [low, high] = [await time(0.5), await time(1)];
       const each = Math.max(0.01, (high - low) / 0.75);
-      quality = clamp(Math.sqrt(Math.max(0, budget - (low - each * 0.25)) / each), 0.5, 1);
+      quality = clamp(Math.sqrt(Math.max(0, budget - (low - each * 0.25)) / each), 0.55, 1);
       if (quality > 0.94) quality = 1;
+      gear.quick = quality;
       return { low, high, quality };
     },
     lean(x, y) {
@@ -781,12 +789,10 @@ void main() { vec2 p = vAt * 0.5 + 0.5; colour = vec4(texture(a, p).r, texture(b
     },
     set(changes) {
       if (changes.expired !== undefined) {
-        ["aed_pads", "aed_screen"].forEach((name) => {
-          const { canvas: small, x, y } = sheet.again(name, { expired: changes.expired });
-          gl.activeTexture(gl.TEXTURE2);
-          gl.bindTexture(gl.TEXTURE_2D, sheetTexture);
-          gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, gl.RGBA, gl.UNSIGNED_BYTE, small);
-        });
+        const { canvas: small, x, y } = sheet.again("aed_pads", { expired: changes.expired });
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, sheetTexture);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, gl.RGBA, gl.UNSIGNED_BYTE, small);
         gl.generateMipmap(gl.TEXTURE_2D);
       }
       if (changes.gate) crowd.gate(changes.gate);

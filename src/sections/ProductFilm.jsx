@@ -34,12 +34,11 @@ export default function ProductFilm({ name }) {
     if (middle > 0 && middle < window.innerWidth) ref.current.play().catch(() => {});
   };
 
-  const cut = near && (window.matchMedia("(max-width: 767px)").matches ? "phone" : "wide");
   return (
     <video
       ref={ref}
-      className="wk-film scrub"
-      src={cut ? `/film/${name}-${cut}.mp4` : undefined}
+      className="wk-film"
+      src={near ? `/film/${name}-wide.mp4` : undefined}
       data-seen={seen}
       onCanPlay={onCanPlay}
       onPlaying={() => setSeen(true)}

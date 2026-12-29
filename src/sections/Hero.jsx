@@ -29,7 +29,7 @@ function Screen({ kind, src }) {
   return (
     <div className={`hero-side is-${kind} scrub`}>
       <div className="hero-screen">
-        <img src={`/img/${src}.webp`} alt="" draggable="false" loading={kind === "computer" ? "lazy" : undefined} fetchPriority="low" />
+        <img src={`/img/${src}.webp`} srcSet={src.startsWith("work/") ? `/img/${src}-860.webp 860w, /img/${src}.webp 1680w` : undefined} sizes="40vw" alt="" draggable="false" loading={kind === "computer" ? "lazy" : undefined} fetchPriority="low" />
       </div>
     </div>
   );

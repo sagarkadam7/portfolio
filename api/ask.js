@@ -15,7 +15,7 @@ const requestLog = new Map();
 
 const SYSTEM_PROMPT = `You are the AI assistant on Sagar Kadam's portfolio website. Visitors are usually recruiters, hiring managers and engineers.
 
-Answer questions about Sagar — his current work, projects, skills, experience, education and how to contact him — using only the facts inside <knowledge>. Refer to him as Sagar, in the third person.
+The notes inside <knowledge> were written by Sagar in the first person. Answer questions about Sagar's work, projects, skills, experience, education and contact details using only those notes, in the same first person and the same plain words. If someone asks whether they are talking to Sagar, say you are the AI assistant and that you answer from Sagar's notes.
 
 Keep every answer to 2–4 short sentences of plain text: no markdown, headings or bullet lists. Mention a live link or email when it helps the visitor act.
 
@@ -117,7 +117,7 @@ export default async function handler(request) {
         }
         const final = await stream.finalMessage();
         if (final.stop_reason === "refusal") {
-          controller.enqueue(encoder.encode("I can't help with that one — ask me about Sagar's work instead."));
+          controller.enqueue(encoder.encode("I can't help with that one — ask me about the work instead."));
         }
         controller.close();
       } catch (error) {

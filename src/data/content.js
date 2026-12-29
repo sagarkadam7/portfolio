@@ -60,7 +60,7 @@ export const places = [
     tone: ["#ffffff", "#1d1d1f"],
     role: "Computer engineer, 2026 (8.80)",
     when: "Diploma in IoT, 2023 (8.36)",
-    body: "I studied here and I work here. I started with small devices. Now my software runs in five-star hotels.",
+    body: "I studied here and I work here. I started with small devices. Now hotels across India run my software.",
     earlier: [
       ["React intern", "Scalefull Technologies"],
       ["Open source", "GirlScript Summer of Code"],

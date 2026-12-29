@@ -12,7 +12,7 @@ const FIRST = 0.35;
 const start = (k) => FIRST + (k - 1) * (1 + HOLD);
 const LENGTH = start(places.length - 1) + 1 + HOLD;
 const during = (from, to) => ({ "--from": (from / LENGTH).toFixed(4), "--to": (to / LENGTH).toFixed(4) });
-const TILT = ["-1.4deg", "2.6deg", "-3.4deg", "4.2deg", "-0.6deg"];
+const TILT = ["0deg", "1.1deg", "-1.3deg", "1.5deg", "0deg"];
 
 function Print({ picture, icon, alt, caption }) {
   return (
@@ -30,7 +30,9 @@ export default function Experience() {
     <section id="experience" className="xp">
       <h2 className="section-title xp-title">Where I’ve been so&nbsp;far.</h2>
       <div className="xp-track" data-scrub="pin" style={{ "--steps": LENGTH }}>
-        <span id="about" className="xp-mark" />
+        {places.map(({ role }, k) => (
+          <span key={role} id={k === places.length - 1 ? "about" : undefined} className="xp-mark rest" style={{ "--at": ((k && start(k) + 1.2) / LENGTH).toFixed(4) }} />
+        ))}
         <div className="xp-stage">
           {places.map(({ name, joined, tone, role, when, now, body, ...print }, k) => {
             const arrive = k ? "scrub" : "";

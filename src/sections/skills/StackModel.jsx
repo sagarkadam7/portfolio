@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import Floats from "./floats.jsx";
-import Plate from "./plates.jsx";
+import Plate, { Screens } from "./plates.jsx";
 
 // Without scripts, or with motion turned off, the layers simply rest one above the other.
 export default function StackModel({ layers, current, stage, onPick }) {
@@ -33,6 +33,7 @@ export default function StackModel({ layers, current, stage, onPick }) {
               <div className="sk-face">
                 <Plate id={id} name={label} />
               </div>
+              {id === "web" && <Screens />}
               <Floats id={id} stage={stage} />
             </div>
           ))}

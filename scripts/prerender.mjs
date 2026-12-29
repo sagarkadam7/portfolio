@@ -19,8 +19,19 @@ const font = assets.find((name) => /^instrument-sans-latin-wght-normal.*\.woff2$
 if (!font) throw new Error("prerender: latin font file not found");
 
 const markup = render();
+// The styles travel inside the page, so the first answer from the server is enough to draw it.
+// The portrait and the font come next; scripts step back until those have arrived.
+const sheet = template.match(/<link rel="stylesheet"[^>]*href="\/assets\/([^"]+)"[^>]*>/);
+if (!sheet) throw new Error("prerender: stylesheet not found in dist/index.html");
+const css = await readFile(resolve(dist, "assets", sheet[1]), "utf8");
+if (css.includes("</style")) throw new Error("prerender: the stylesheet can't be placed inside the page");
+const first = `<link rel="preload" as="image" type="image/avif" href="/img/sagar-studio.avif" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin />
+    <style>${css}</style>`;
 const html = template
-  .replace("</head>", `  <link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin />\n  </head>`)
+  .replace(sheet[0], () => first)
+  .replace('<script type="module"', '<script type="module" fetchpriority="low"')
+  .replaceAll('<link rel="modulepreload"', '<link rel="modulepreload" fetchpriority="low"')
   .replace(placeholder, () => `<div id="root">${markup}</div>`);
 
 const today = new Date().toISOString().slice(0, 10);

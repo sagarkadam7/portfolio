@@ -44,12 +44,12 @@ export default function App() {
       <SectionDock active={activeSection} />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Demos />
         <Work />
-        <Experience />
         <Skills />
+        <Experience />
         <HowIWork />
         <About />
+        <Demos />
         <Contact />
       </main>
       <Footer />

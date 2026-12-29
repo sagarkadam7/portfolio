@@ -1,8 +1,9 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { ASK_OPEN_EVENT } from "../lib/askEvents.js";
+import { lazyPart } from "../lib/lazyPart.js";
 
 // Only downloaded when someone asks something.
-const AskPanel = lazy(() => import("./AskPanel.jsx"));
+const AskPanel = lazyPart(() => import("./AskPanel.jsx"));
 
 export default function AskAgent() {
   const [open, setOpen] = useState(false);

@@ -1,10 +1,10 @@
 import { BriefcaseBusiness, FolderOpen, Layers, Mail, Play } from "lucide-react";
 
 const dockSections = [
-  { id: "demos", label: "Demos", icon: Play },
   { id: "work", label: "Work", icon: FolderOpen },
-  { id: "experience", label: "Experience", icon: BriefcaseBusiness },
   { id: "skills", label: "Skills", icon: Layers },
+  { id: "experience", label: "Experience", icon: BriefcaseBusiness },
+  { id: "demos", label: "Demos", icon: Play },
   { id: "contact", label: "Contact", icon: Mail },
 ];
 

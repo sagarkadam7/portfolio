@@ -22,15 +22,15 @@ export const LINKS = {
 };
 
 export const navLinks = [
-  ["Demos", "#demos"],
   ["Work", "#work"],
-  ["Experience", "#experience"],
   ["Skills", "#skills"],
+  ["Experience", "#experience"],
   ["About", "#about"],
+  ["Demos", "#demos"],
   ["Contact", "#contact"],
 ];
 
-export const mobileNavLinks = [...navLinks.slice(0, 4), ["How I work", "#stack"], ...navLinks.slice(4)];
+export const mobileNavLinks = [...navLinks.slice(0, 3), ["How I work", "#stack"], ...navLinks.slice(3)];
 
 // Every product has a 1280 and a 640 px shot in /img/products. The ones with a public site
 // also have a sharper one and a phone-sized one, captured from the live page.
@@ -200,7 +200,7 @@ export const projects = [
     title: "Automated Media Pipeline",
     tone: ["#ffffff", "#1d1d1f"],
     at: "82% 0",
-    picture: "/img/pipeline-yt.svg",
+    picture: "/img/pipeline-yt.webp",
     host: "Script to YouTube",
     status: "A person approves",
     text: "Give it a script and it makes the video: a voiceover, an AI avatar, a check by a real person, then an automatic upload to YouTube.",

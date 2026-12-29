@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/(img|projects|skills)/(.*)",
+      "source": "/(img|hotel|film|projects|skills)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

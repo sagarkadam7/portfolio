@@ -6,7 +6,7 @@ export const SHOTS = [
   { at: [3.1, 4.2, 5.95], fit: [6.5, 3.3], yaw: 0, pitch: 5, fov: 30, tall: { at: [3.15, 4.4, 5.95], fit: [5.5, 3.6] } },
   { at: [13.4, 2.86, 1.98], fit: [1.5, 1.24], yaw: 9, pitch: 4, fov: 30, tall: { at: [13.4, 2.86, 1.95], fit: [1.12, 0.98] } },
   { at: [17.07, 5.4, 9.55], fit: [8.6, 4.4], yaw: 4, pitch: 10, fov: 32, tall: { at: [17.07, 5.6, 9.5], fit: [6.1, 4.6], yaw: 0 } },
-  { at: [10.9, -6.2, 2.6], fit: [24, 16.5], yaw: 3, pitch: 36, fov: 27, tall: { at: [10.9, -6.6, 2.4], fit: [21, 19], yaw: 0, pitch: 40 } },
+  { at: [10.9, -6.2, 2.6], fit: [24, 16.5], yaw: 3, pitch: 36, fov: 27, tall: { at: [10.9, -0.6, 7.6], fit: [21, 19], yaw: 0, pitch: 40 } },
 ];
 const LAST = SHOTS.length - 1;
 

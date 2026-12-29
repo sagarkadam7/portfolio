@@ -4,35 +4,6 @@ import SwapIcon from "../components/SwapIcon.jsx";
 import { earlierRoles, experience } from "../data/content.js";
 import "./experience.css";
 
-function Results({ items }) {
-  return (
-    <ul className="xp-results">
-      {items.map(({ name, href, text }) => {
-        const body = (
-          <>
-            <span>
-              {name}
-              {href && <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />}
-            </span>
-            <span>{text}</span>
-          </>
-        );
-        return (
-          <li key={name}>
-            {href ? (
-              <a href={href} target="_blank" rel="noreferrer">
-                {body}
-              </a>
-            ) : (
-              <div>{body}</div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 function Sheet({ role }) {
   const [bg, fg] = role.tone ?? ["#e6e6e8", "#1d1d1f"];
   return (
@@ -46,7 +17,6 @@ function Sheet({ role }) {
           <h3>{role.company}</h3>
           <p className="xp-role">{role.role}</p>
           <p className="xp-body">{role.body}</p>
-          {role.results && <Results items={role.results} />}
           {role.links?.map((link) => (
             <a key={link.href} className="xp-link" href={link.href} target="_blank" rel="noreferrer">
               {link.label} <SwapIcon icon={ArrowUpRight} size={17} strokeWidth={2.2} />

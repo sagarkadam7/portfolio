@@ -4,16 +4,7 @@
 
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  /* The one burst of colour: the strips on the landing, and the demo each one opens into. */
-  --ink: #1c0709;
-  --sun-0: #ffdf6e;
-  --sun-1: #ffc63c;
-  --sun-2: #ffab2b;
-  --sun-3: #ff8c26;
-  --sun-4: #ff6d2a;
-  --sun-5: #f6532f;
-  --sun-6: #e2453a;
-  --sun-7: #0b0b0c;
+  --ink: #1b1a18;
 }
 
 * {
@@ -357,7 +348,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 }
 
 /* Asking about my work: a full page of the site, not a chat window. */
-.ask-panel { width: min(620px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; overflow: hidden; background: var(--sun-2); color: var(--ink); transform: translateX(100%); }
+.ask-panel { width: min(620px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; overflow: hidden; background: #f1ece1; color: var(--ink); transform: translateX(100%); }
 .ask-panel[open] { transform: none; }
 .ask-body { display: flex; height: 100%; flex-direction: column; padding: 0 clamp(18px, 6vw, 44px); }
 .ask-body > header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 6px; font-weight: 500; }
@@ -380,7 +371,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .ask-body input { min-width: 0; flex: 1; height: 56px; border: 0; border-radius: 0; outline: 0; background: none; font-size: clamp(20px, 5.4vw, 26px); font-weight: 600; letter-spacing: -0.035em; }
 .ask-body input::placeholder { color: inherit; opacity: 0.68; }
 .ask-body form:focus-within { box-shadow: 0 -3px 0 var(--ink); }
-.ask-body form button { display: grid; width: 56px; height: 56px; flex: none; place-items: center; border-radius: 50%; background: var(--ink); color: var(--sun-2); transition: opacity 0.2s; }
+.ask-body form button { display: grid; width: 56px; height: 56px; flex: none; place-items: center; border-radius: 50%; background: var(--ink); color: #f1ece1; transition: opacity 0.2s; }
 .ask-body form button:disabled { opacity: 0.3; }
 .ask-panel :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .ask-panel input:focus-visible { outline: 0; }

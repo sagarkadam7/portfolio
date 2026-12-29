@@ -5,7 +5,6 @@ import { prefersReducedMotion } from "../lib/device.js";
 // [what, group that triggers it, milliseconds between items, how]
 const REVEALS = [
   [".demos-title", null, 90, "lines"],
-  [".dm-head p", null, 0, "rise"],
   [".xp-title", null, 90, "lines"],
   [".xp-copy > *", ".xp-sheet", 55, "rise"],
   [".xp-earlier li", ".xp-earlier", 110, "rise"],
@@ -26,7 +25,7 @@ function maskWords(title, gap) {
   while (walk.nextNode()) texts.push(walk.currentNode);
   const words = [];
   texts.forEach((text) => {
-    const parts = text.data.split(/(\s+)/).filter(Boolean);
+    const parts = text.data.split(/([^\S\u00a0]+)/).filter(Boolean);
     text.replaceWith(
       ...parts.map((part) => {
         if (!part.trim()) return document.createTextNode(" ");

@@ -9,12 +9,6 @@
 .xp-copy h3 { margin-top: 14px; font-size: clamp(38px, 4.7vw, 112px); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
 .xp-role { margin: 14px 0 0; font-size: clamp(18px, 1.4vw, 30px); font-weight: 600; letter-spacing: -0.02em; }
 .xp-body { max-width: 54ch; margin: 12px 0 0; font-size: clamp(16px, 1.15vw, 24px); line-height: 1.5; opacity: 0.78; text-wrap: pretty; }
-.xp-results { margin-top: clamp(18px, 3svh, 36px); }
-.xp-results li { border-top: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); }
-.xp-results li > * { display: grid; min-height: clamp(44px, 5.4svh, 64px); grid-template-columns: 0.72fr 1fr; align-items: center; gap: 16px; font-size: clamp(15px, 1.1vw, 23px); }
-.xp-results span:first-child { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
-.xp-results svg { transition: transform 0.35s var(--ease-out); }
-.xp-results a:hover svg { transform: translate(3px, -3px); }
 .xp-link { display: inline-flex; min-height: 48px; align-items: center; gap: 8px; align-self: flex-start; margin-top: 18px; font-size: clamp(17px, 1.2vw, 25px); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 .xp-sheet figure { position: relative; margin: 0; overflow: hidden; }
 .xp-sheet figure img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 0 0; }
@@ -57,8 +51,6 @@
   .xp-copy { padding: 26px 16px 40px; }
   .xp-sheet figure { aspect-ratio: 1 / 0.92; }
   .xp-sheet figcaption { padding: 60px 16px 14px; font-size: 13px; }
-  .xp-results li > * { grid-template-columns: 1fr; gap: 0; padding: 9px 0; line-height: 1.35; }
-  .xp-results span:last-child { opacity: 0.78; }
   .xp-earlier { padding: 64px 16px 8px; }
   /* The dock covers the bottom of the screen on phones. */
   @media (prefers-reduced-motion: no-preference) { .xp-sheet { top: min(0px, calc(100svh - 84px - var(--h, 9999px))); } }

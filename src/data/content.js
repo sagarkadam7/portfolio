@@ -1,5 +1,5 @@
 // Everything the page says lives here, so copy changes never touch layout code.
-export const SITE_URL = "https://www.sagarkadam.in";
+export const SITE_URL = "https://sagarkadam.in";
 
 export const PROFILE = {
   name: "Sagar Kadam",

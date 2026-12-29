@@ -16,7 +16,7 @@ export const llmsTxt = () =>
     "",
     "## Products",
     "",
-    ...projects.map((p) => `- ${p.live ? `[${p.title}](${p.live})` : p.title}: ${p.text}`),
+    ...projects.map((p) => `- ${p.live ? `[${p.title}](${p.live})` : p.title}: ${p.kind}. ${p.text}`),
     "",
     "## Facts",
     "",

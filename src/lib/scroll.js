@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { prefersReducedMotion } from "./device.js";
+import { unfoldAll } from "./unfold.js";
 
 // Desktop gets a smooth scroller (see useSmoothScroll.js). Touch screens scroll natively.
 let scroller = null;
@@ -26,6 +27,7 @@ export function scrollToTarget(target, { duration, immediate = false } = {}) {
 export function navigateToSection(hash) {
   const target = document.getElementById(hash.slice(1));
   if (!target) return;
+  unfoldAll();
   if (window.location.hash !== hash) window.history.pushState(null, "", hash);
   const heading = target.querySelector("h1, h2") || target;
   if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");

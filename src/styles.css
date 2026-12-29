@@ -302,6 +302,11 @@ a.nav-glass::before { inset: -6px -14px; }
 }
 @keyframes progress { from { transform: scaleX(0); } }
 
+/* The first screen is drawn before the rest of the page is laid out. lib/unfold.js then prepares the sections one by one. */
+@media (scripting: enabled) {
+  main > section:not(:first-child), main ~ footer { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
+}
+
 /* ---------- scroll-driven motion ----------
    The browser moves these itself, in step with the finger, without waiting for a script.
    A section marked [data-scrub] is the timeline; each part says which stretch of it is its own.

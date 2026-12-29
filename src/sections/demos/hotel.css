@@ -16,7 +16,7 @@
 .ht-shade { position: absolute; inset: 0; pointer-events: none; }
 .ht-open { padding: 96px var(--pad) 40px; }
 .ht-title h2 { margin: 0; font-size: 13.2vw; font-weight: 600; line-height: 0.94; letter-spacing: -0.055em; }
-.ht-title p { max-width: 27ch; margin: 14px 0 0; font-size: 17px; line-height: 1.38; }
+.ht-title p { max-width: 27ch; margin: clamp(16px, 1.7vw, 40px) 0 0; font-size: 17px; line-height: 1.38; }
 .ht-tags, .ht-finder { display: none; }
 .ht-scene { display: grid; gap: 14px; padding: 28px var(--pad); }
 .ht-say h3 { margin: 0; font-size: clamp(23px, 6.7vw, 34px); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }

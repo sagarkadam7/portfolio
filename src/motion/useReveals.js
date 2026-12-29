@@ -9,7 +9,6 @@ const REVEALS = [
   [".xp-copy > *", ".xp-sheet", 55, "rise"],
   [".xp-earlier li", ".xp-earlier", 110, "rise"],
   [".skills-title", null, 90, "lines"],
-  [".hw-title", null, 90, "lines"],
   [".measured > *", ".measured", 80, "rise"],
   [".about-line", ".about-title", 130, "rise"],
   [".about-lead", null, 0, "rise"],

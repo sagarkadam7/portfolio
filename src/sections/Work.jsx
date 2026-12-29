@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ProductShot from "../components/ProductShot.jsx";
 import SwapIcon from "../components/SwapIcon.jsx";
@@ -9,48 +9,18 @@ import { scrollToTarget } from "../lib/scroll.js";
 import ProductFilm from "./ProductFilm.jsx";
 import "./work.css";
 
-const headliners = projects.filter(({ result }) => result);
-const others = projects.filter(({ result }) => !result);
-
-// One long wall that passes sideways while the page scrolls. All widths are in hundredths of the screen.
-// `slow` is how much the wall slows down when a product is in front of you.
-function plan({ title, column, end, slow, stopAtColumns }) {
-  const starts = [...headliners.map((_, k) => title + k * 100), ...others.map((_, k) => title + headliners.length * 100 + k * column)];
-  const wall = starts.at(-1) + column + end;
-  const travel = wall - 100;
-  const stops = starts.map((start, k) => Math.min(travel, k < headliners.length ? start : stopAtColumns ? start - (100 - column) / 2 : start - 4));
-  const rests = [0, ...(stopAtColumns ? stops : stops.slice(0, headliners.length)), travel].filter((stop, k, all) => !k || stop > all[k - 1]);
-  // How far to scroll (0 to 1) for the wall to stand at a given place.
-  const scrollFor = (place) => {
-    const k = Math.max(1, rests.findIndex((rest) => rest >= place));
-    const [from, to] = [rests[k - 1], rests[k]];
-    let [low, high] = [0, 1];
-    for (let n = 0; n < 24; n += 1) {
-      const t = (low + high) / 2;
-      if (from + (to - from) * (t - (slow * Math.sin(2 * Math.PI * t)) / (2 * Math.PI)) < place) low = t;
-      else high = t;
-    }
-    return (from + (to - from) * high) / travel;
-  };
-  const points = rests.slice(1).flatMap((stop, k) =>
-    Array.from({ length: 10 }, (_, step) => {
-      const [t, from] = [step / 10, rests[k]];
-      const at = t - (slow * Math.sin(2 * Math.PI * t)) / (2 * Math.PI);
-      return `${((from + (stop - from) * at) / travel).toFixed(4)} ${(((from + (stop - from) * t) / travel) * 100).toFixed(2)}%`;
-    }),
-  );
-  return { title, column, end, travel, stops, marks: stops.map(scrollFor), curve: `linear(${points.join(", ")}, 1)` };
-}
-const wide = plan({ title: 62, column: 34, end: 32, slow: 0.62, stopAtColumns: false });
-const tall = plan({ title: 80, column: 84, end: 84, slow: 0.62, stopAtColumns: true });
-
-const both = (name, pick) => ({ [`--${name}-w`]: pick(wide), [`--${name}-t`]: pick(tall) });
-const wallStyle = { ...both("title", (p) => p.title), ...both("column", (p) => p.column), ...both("end", (p) => p.end), ...both("travel", (p) => p.travel), ...both("curve", (p) => p.curve) };
-// While a headliner crosses the screen its parts move at different speeds.
-const crossing = (k) => ({
-  ...both("from", ({ stops, travel }) => ((stops[k] - 100) / travel).toFixed(4)),
-  ...both("to", ({ stops, travel }) => ((stops[k] + 100) / travel).toFixed(4)),
-});
+// A deck. Every card slides in from the side and lands on the ones before it, which stay visible as an edge.
+// Time runs in steps: one step for a card to arrive, then a while to look at it.
+const LEAD = -0.14; // the first card already looks round the corner when the title is read
+const deck = projects.reduce((cards, project) => {
+  const start = cards.length ? cards.at(-1).end : LEAD;
+  const hold = project.result ? 1.25 : 0.7;
+  return [...cards, { project, start, land: start + 1, end: start + 1 + hold }];
+}, []);
+const LENGTH = deck.at(-1).end;
+const part = (step) => (step / LENGTH).toFixed(5);
+const during = (from, to) => ({ "--from": part(from), "--to": part(to) });
+const look = ({ land, end }) => land + (end - land) * 0.35; // where a card is best seen
 
 function Links({ title, live, repo, cta, host }) {
   return (
@@ -79,13 +49,33 @@ function Links({ title, live, repo, cta, host }) {
   );
 }
 
-// The result is the headline. The product stands under it, on a computer and on a phone.
-function Headliner({ project, index }) {
-  const { title, image, tone, result, unit, text, stack } = project;
+// The number is dealt out digit by digit while its card comes in.
+function Figure({ text, start }) {
   return (
-    <article className="wk-big" data-stop={index} style={{ "--bg": tone[0], "--fg": tone[1], ...crossing(index) }}>
-      <h3 className="scrub">
-        <b>{result}</b> <span>{unit}</span>
+    <b>
+      <span className="sr-only">{text}</span>
+      <span className="wk-digits" aria-hidden="true">
+        {[...text].map((digit, n) => (
+          <i key={n}>
+            <span className="scrub" style={during(start + 0.4 + n * 0.055, start + 0.85 + n * 0.055)}>{digit}</span>
+          </i>
+        ))}
+      </span>
+    </b>
+  );
+}
+
+// The live site, scrolled through while you look at the card.
+function Page({ src, start, end }) {
+  return <img className="wk-page scrub" style={during(start + 1.05, end + 0.45)} src={`/img/products/${src}.webp`} alt="" loading="lazy" decoding="async" />;
+}
+
+function Headliner({ project, start, end }) {
+  const { title, image, result, unit, text, stack } = project;
+  return (
+    <div className="wk-in wk-big">
+      <h3>
+        <Figure text={result} start={start} /> <span className="wk-unit">{unit}</span>
       </h3>
       <div className="wk-say">
         <h4>{title}</h4>
@@ -94,53 +84,78 @@ function Headliner({ project, index }) {
         <Links {...project} />
       </div>
       <div className="wk-set" aria-hidden="true">
-        <div className="wk-computer scrub">
-          <ProductShot name={image} sizes="(max-aspect-ratio: 1/1) 130vw, 60vw" loading="lazy" />
+        <div className="wk-computer scrub" style={during(start + 0.3, start + 1.1)}>
+          <Page src={`${image}-long`} start={start} end={end} />
         </div>
-        <div className="wk-phone scrub">
-          <img src={`/img/products/${image}-mobile.webp`} alt="" loading="lazy" decoding="async" />
+        <div className="wk-phone scrub" style={during(start + 0.4, start + 1.2)}>
+          <Page src={`${image}-tall`} start={start} end={end} />
         </div>
       </div>
-    </article>
+    </div>
   );
 }
 
-// Everything else is a column in the product's own colour, so its screen has no frame around it.
-function Column({ project, index }) {
-  const { title, image, picture, film, tone, status, text, stack } = project;
+function Other({ project, start, end, near, on }) {
+  const { title, image, picture, film, long, status, text, stack } = project;
   return (
-    <article className="wk-column" data-stop={index} style={{ "--bg": tone[0], "--fg": tone[1] }}>
-      <h3>{title}</h3>
-      <p className="wk-status">{status}</p>
-      <div className="wk-shot" data-kind={film ? "film" : image ? "page" : "drawing"} aria-hidden="true">
-        {film ? <img src={`/img/products/${image}-phone.webp`} alt="" loading="lazy" decoding="async" /> : image ? <ProductShot name={image} sizes="(max-aspect-ratio: 1/1) 150vw, 60vw" loading="lazy" /> : <img src={picture} alt="" loading="lazy" decoding="async" />}
-        {film && <ProductFilm name={`${image}-phone`} />}
+    <div className="wk-in wk-other">
+      <div className="wk-name">
+        <h3>{title}</h3>
+        <p>{status}</p>
       </div>
-      <p>{text}</p>
-      <p className="wk-stack">{stack}</p>
-      <Links {...project} />
-    </article>
+      <div className="wk-say">
+        <p>{text}</p>
+        <p className="wk-stack">{stack}</p>
+        <Links {...project} />
+      </div>
+      <div className="wk-shot scrub" data-kind={film ? "film" : image ? "page" : "drawing"} style={during(start + 0.3, start + 1.1)} aria-hidden="true">
+        {film && <img src={`/img/products/${image}-phone.webp`} alt="" loading="lazy" decoding="async" />}
+        {film && <ProductFilm name={`${image}-phone`} near={near} on={on} />}
+        {!film && long && <Page src={`${image}-long`} start={start} end={end} />}
+        {!film && !long && image && <ProductShot name={image} sizes="(max-aspect-ratio: 1/1) 150vw, 60vw" loading="lazy" />}
+        {picture && <img src={picture} alt="" loading="lazy" decoding="async" />}
+      </div>
+    </div>
   );
 }
 
 export default function Work() {
   const rootRef = useRef(null);
+  const [top, setTop] = useState(null); // the card on top, once the deck is moving
 
-  // Tabbing to a product, pushing the wall with a finger or a sideways wheel all move the page to match.
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
     const root = rootRef.current;
+    const track = root.querySelector(".wk-track");
     const abort = new AbortController();
     const { signal } = abort;
-    const marks = [...root.querySelectorAll(".wk-mark")];
-    const place = (mark) => root.getBoundingClientRect().top + window.scrollY + mark.offsetTop;
+    const start = () => track.getBoundingClientRect().top + window.scrollY;
+    const place = (k) => start() + (look(deck[k]) / LENGTH) * (track.offsetHeight - window.innerHeight);
+
+    // Cards that are fully covered, or not here yet, are not drawn.
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const step = (-track.getBoundingClientRect().top / (track.offsetHeight - window.innerHeight)) * LENGTH;
+      setTop(deck.findLastIndex(({ land }) => step >= land - 0.14));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener("scroll", schedule, { signal, passive: true });
+    window.addEventListener("resize", schedule, { signal });
 
     root.addEventListener("focusin", ({ target }) => {
-      const panel = target.closest("[data-stop]");
-      if (panel && target.matches(":focus-visible")) scrollToTarget(place(marks[+panel.dataset.stop]));
+      const card = target.closest("[data-card]");
+      if (card && !target.closest(".wk-edge") && target.matches(":focus-visible")) scrollToTarget(place(+card.dataset.card));
+    }, { signal });
+    root.addEventListener("click", ({ target }) => {
+      const edge = target.closest(".wk-edge");
+      if (edge) scrollToTarget(place(+edge.closest("[data-card]").dataset.card));
     }, { signal });
 
-    root.addEventListener("wheel", (event) => {
+    track.addEventListener("wheel", (event) => {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
       window.scrollBy({ top: event.deltaX, behavior: "instant" });
@@ -148,59 +163,65 @@ export default function Work() {
 
     let grab = null;
     let pushed = false;
-    root.addEventListener("pointerdown", (event) => {
+    track.addEventListener("pointerdown", (event) => {
       pushed = false;
       if (event.pointerType !== "mouse") grab = { x: event.clientX, from: window.scrollY };
     }, { signal });
-    root.addEventListener("pointermove", (event) => {
+    track.addEventListener("pointermove", (event) => {
       if (!grab) return;
       const across = event.clientX - grab.x;
       if (Math.abs(across) > 10) pushed = true;
       if (pushed) window.scrollTo({ top: grab.from - across, behavior: "instant" });
     }, { signal });
-    root.addEventListener("pointerup", (event) => {
+    track.addEventListener("pointerup", (event) => {
       if (!grab) return;
       const push = Math.sign(grab.x - event.clientX);
       grab = null;
       if (!pushed) return;
-      const top = root.getBoundingClientRect().top + window.scrollY;
-      const stops = [top, ...marks.map(place)];
+      const stops = [start(), ...deck.map((_, k) => place(k))];
       const next = push > 0 ? stops.find((stop) => stop > window.scrollY + 4) : stops.reverse().find((stop) => stop < window.scrollY - 4);
       if (next !== undefined) scrollToTarget(next);
     }, { signal });
     // The browser takes over when the finger goes up or down instead.
-    root.addEventListener("pointercancel", () => { grab = null; }, { signal });
+    track.addEventListener("pointercancel", () => { grab = null; }, { signal });
     // The end of a sideways push is not a tap on what lies underneath.
-    root.addEventListener("click", (event) => pushed && event.preventDefault(), { signal, capture: true });
-    return () => abort.abort();
+    track.addEventListener("click", (event) => pushed && (event.preventDefault(), event.stopPropagation()), { signal, capture: true });
+    return () => {
+      abort.abort();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
+  const state = (k) => (top === null ? undefined : k < top ? "under" : k > top + 1 ? "away" : "here");
+
   return (
-    <section ref={rootRef} id="work" className="wk" data-scrub="pin" style={wallStyle}>
-      {projects.map(({ id }, k) => (
-        <span key={id} id={`work-${id}`} className="wk-mark" style={both("at", ({ marks }) => marks[k].toFixed(4))} />
-      ))}
-      <div className="wk-stage">
-        <div className="wk-wall scrub">
-          <div className="wk-title">
-            <h2 className="section-title">Real products. Go&nbsp;and open&nbsp;them.</h2>
-          </div>
-          {headliners.map((project, k) => (
-            <Headliner key={project.id} project={project} index={k} />
+    <section ref={rootRef} id="work" className="wk">
+      <div className="wk-track" data-scrub="pin" style={{ "--steps": LENGTH }}>
+        {deck.map((card) => (
+          <span key={card.project.id} id={`work-${card.project.id}`} className="wk-mark" style={{ "--at": part(look(card)) }} />
+        ))}
+        <div className="wk-stage">
+          <h2 className="section-title wk-title">Real products. Go&nbsp;and open&nbsp;them.</h2>
+          {deck.map(({ project, start, land, end }, k) => (
+            <article key={project.id} className="wk-card scrub" data-card={k} data-state={state(k)} style={{ "--k": k, "--bg": project.tone[0], "--fg": project.tone[1], ...during(start, land) }}>
+              {k < deck.length - 1 && (
+                <button type="button" className="wk-edge" tabIndex={-1} aria-hidden="true">
+                  <span>{project.title}</span>
+                </button>
+              )}
+              {project.result ? <Headliner project={project} start={start} end={end} /> : <Other project={project} start={start} end={end} near={top !== null && k <= top + 1 && k >= top - 1} on={k === top} />}
+            </article>
           ))}
-          {others.map((project, k) => (
-            <Column key={project.id} project={project} index={headliners.length + k} />
-          ))}
-          <div className="wk-small">
-            <h3>And three small ones.</h3>
-            {smallerBuilds.map(({ title, live }) => (
-              <a key={title} href={live} target="_blank" rel="noreferrer">
-                {title} <ArrowUpRight size={20} strokeWidth={2.2} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
         </div>
       </div>
+      <p className="wk-small">
+        And three small ones:{" "}
+        {smallerBuilds.map(({ title, live }) => (
+          <a key={title} href={live} target="_blank" rel="noreferrer">
+            {title}
+          </a>
+        ))}
+      </p>
     </section>
   );
 }

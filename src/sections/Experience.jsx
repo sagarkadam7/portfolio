@@ -1,6 +1,3 @@
-import { GitMerge } from "lucide-react";
-import BrandIcon from "../components/BrandIcon.jsx";
-import { brandFor } from "../data/brandMarks.js";
 import { places } from "../data/content.js";
 import "./experience.css";
 
@@ -12,14 +9,12 @@ const FIRST = 0.35;
 const start = (k) => FIRST + (k - 1) * (1 + HOLD);
 const LENGTH = start(places.length - 1) + 1 + HOLD;
 const during = (from, to) => ({ "--from": (from / LENGTH).toFixed(4), "--to": (to / LENGTH).toFixed(4) });
-const TILT = ["0deg", "1.1deg", "-1.3deg", "1.5deg", "0deg"];
+const TILT = ["0deg", "1.1deg", "-0.8deg"];
 
-function Print({ picture, icon, alt, caption }) {
+function Print({ picture, alt, caption }) {
   return (
     <>
-      {picture && <img src={picture} alt={alt} loading="lazy" decoding="async" />}
-      {icon === "react" && <BrandIcon icon={brandFor("React")} />}
-      {icon === "merge" && <GitMerge strokeWidth={1.5} aria-hidden="true" />}
+      <img src={picture} alt={alt} loading="lazy" decoding="async" />
       {caption && <figcaption>{caption}</figcaption>}
     </>
   );
@@ -34,7 +29,7 @@ export default function Experience() {
           <span key={role} id={k === places.length - 1 ? "about" : undefined} className="xp-mark rest" style={{ "--at": ((k && start(k) + 1.2) / LENGTH).toFixed(4) }} />
         ))}
         <div className="xp-stage">
-          {places.map(({ name, joined, tone, role, when, now, body, ...print }, k) => {
+          {places.map(({ name, joined, tone, role, when, now, body, earlier, ...print }, k) => {
             const arrive = k ? "scrub" : "";
             return (
               <article key={role} className="xp-place" style={{ "--k": k, "--bg": tone[0], "--fg": tone[1], "--tilt": TILT[k] }}>
@@ -53,9 +48,20 @@ export default function Experience() {
                       {when}
                     </span>
                   </p>
-                  <p className="xp-body">{body}</p>
+                  <div className="xp-body">
+                    <p>{body}</p>
+                    {earlier && (
+                      <ul className="xp-earlier" aria-label="Before that">
+                        {earlier.map(([what, where]) => (
+                          <li key={what}>
+                            <b>{what}</b> {where}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </div>
-                <figure className={`xp-print ${arrive}`} data-kind={print.icon ? "icon" : print.kind} style={{ ...during(start(k) + 0.1, start(k) + 1), "--paper": print.paper?.[0], "--mark": print.paper?.[1] }}>
+                <figure className={`xp-print ${arrive}`} data-kind={print.kind} style={during(start(k) + 0.1, start(k) + 1)}>
                   <Print {...print} />
                 </figure>
               </article>

@@ -124,7 +124,7 @@ function App() {
   );
 }
 
-const SCREENS = ["gatesmartx", "aedsmartx", "aed-inspect", "actionreadyx-tile", "thinkhealth", "calliq"];
+const SCREENS = ["gatesmartx", "aedsmartx", "aed-inspect", "actionreadyx", "thinkhealth", "calliq"];
 
 // The six live products, lying on the last layer. At the end each one is picked up and checked.
 export function Screens() {
@@ -132,7 +132,7 @@ export function Screens() {
     <div className="sk-screens">
       {SCREENS.map((name, n) => (
         <div key={name} className="sk-tile" style={{ "--n": n }}>
-          <img src={`/img/products/${name}-640.webp`} alt="" width="640" height="400" loading="lazy" decoding="async" />
+          <img src={`/img/work/${name}-860.webp`} alt="" width="640" height="400" loading="lazy" decoding="async" />
           <svg className="sk-tick" viewBox="0 0 24 24">
             <path d="M6.5 12.5l3.7 3.7 7.3-8" />
           </svg>

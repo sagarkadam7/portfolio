@@ -1,21 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import ProductShot from "../components/ProductShot.jsx";
 import SwapIcon from "../components/SwapIcon.jsx";
 import { projects, smallerBuilds } from "../data/content.js";
 import { openAskAgent } from "../lib/askEvents.js";
 import { prefersReducedMotion } from "../lib/device.js";
 import { scrollToTarget } from "../lib/scroll.js";
-import ProductFilm from "./ProductFilm.jsx";
 import "./work.css";
 
 // A deck. Every card slides in from the side and lands on the ones before it, which stay visible as an edge.
 // Time runs in steps: one step for a card to arrive, then a while to look at it.
-const LEAD = -0.14; // the first card already looks round the corner when the title is read
+const HOLD = 0.9;
+const LEAD = -0.1; // the first card already looks round the corner while the list is read
 const deck = projects.reduce((cards, project) => {
   const start = cards.length ? cards.at(-1).end : LEAD;
-  const hold = project.result ? 1.25 : 0.7;
-  return [...cards, { project, start, land: start + 1, end: start + 1 + hold }];
+  return [...cards, { project, start, land: start + 1, end: start + 1 + HOLD }];
 }, []);
 const LENGTH = deck.at(-1).end;
 const part = (step) => (step / LENGTH).toFixed(5);
@@ -49,70 +47,33 @@ function Links({ title, live, repo, cta, host }) {
   );
 }
 
-// Footage of the product, cut out of its backdrop.
-function Device({ crop, children }) {
-  const [left, top, width, height, corner, wide, tall] = crop;
-  const share = (value, of) => `${((value / of) * 100).toFixed(3)}%`;
+// One layout for every product: its name, what it is, the real thing on a screen, and where to open it.
+function Card({ project, start }) {
+  const { title, kind, image, phone, fact, text, stack } = project;
+  const src = `/img/work/${image}`;
   return (
-    <div className="wk-device" style={{ "--ratio": width / height, "--corner": corner / width }}>
-      <div style={{ top: share(-top, height), left: share(-left, width), width: share(wide, width), height: share(tall, height) }}>{children}</div>
-    </div>
-  );
-}
-
-// The live site, scrolled through while you look at the card.
-function Page({ src, start, end }) {
-  return <img className="wk-page scrub" style={during(start + 1.05, end + 0.45)} src={`/img/products/${src}.webp`} alt="" loading="lazy" decoding="async" />;
-}
-
-function Headliner({ project, start, end }) {
-  const { title, image, result, unit, text, stack } = project;
-  return (
-    <div className="wk-in wk-big">
-      <h3>
-        <b>{result}</b> <span className="wk-unit">{unit}</span>
-      </h3>
-      <div className="wk-say">
-        <h4>{title}</h4>
-        <p>{text}</p>
-        <p className="wk-stack">{stack}</p>
-        <Links {...project} />
-      </div>
-      <div className="wk-set" aria-hidden="true">
-        <div className="wk-computer scrub" style={during(start + 0.3, start + 1.1)}>
-          <Page src={`${image}-long`} start={start} end={end} />
-        </div>
-        <div className="wk-phone scrub" style={during(start + 0.4, start + 1.2)}>
-          <Page src={`${image}-tall`} start={start} end={end} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Other({ project, start, end, near, on }) {
-  const { title, image, picture, film, long, status, text, stack } = project;
-  return (
-    <div className="wk-in wk-other">
+    <div className="wk-in">
       <div className="wk-name">
         <h3>{title}</h3>
-        <p>{status}</p>
+        <p>{kind}</p>
+      </div>
+      <div className="wk-set" data-solo={!phone || undefined} aria-hidden="true">
+        <div className="wk-computer scrub" style={during(start + 0.3, start + 1.1)}>
+          <img src={`${src}.webp`} srcSet={`${src}-860.webp 860w, ${src}.webp 1680w`} sizes="(max-aspect-ratio: 1/1) 110vw, 60vw" width="1680" height="1050" alt="" loading="lazy" decoding="async" />
+        </div>
+        {phone && (
+          <div className="wk-phone scrub" style={during(start + 0.4, start + 1.2)}>
+            <img src={`${src}-phone.webp`} width="560" height="1212" alt="" loading="lazy" decoding="async" />
+          </div>
+        )}
       </div>
       <div className="wk-say">
+        <p className="wk-fact">
+          {fact[0] && <b>{fact[0]}</b>} {fact[1]}
+        </p>
         <p>{text}</p>
         <p className="wk-stack">{stack}</p>
         <Links {...project} />
-      </div>
-      <div className="wk-shot scrub" data-kind={film ? "film" : image ? "page" : "drawing"} style={during(start + 0.3, start + 1.1)} aria-hidden="true">
-        {film && (
-          <Device crop={film}>
-            <img src={`/img/products/${image}-phone.webp`} alt="" loading="lazy" decoding="async" />
-            <ProductFilm name={`${image}-phone`} near={near} on={on} />
-          </Device>
-        )}
-        {!film && long && <Page src={`${image}-long`} start={start} end={end} />}
-        {!film && !long && image && <ProductShot name={image} sizes="(max-aspect-ratio: 1/1) 150vw, 60vw" loading="lazy" />}
-        {picture && <img src={picture} alt="" loading="lazy" decoding="async" />}
       </div>
     </div>
   );
@@ -217,26 +178,43 @@ export default function Work() {
           <span key={card.project.id} id={`work-${card.project.id}`} className="wk-mark rest" style={{ "--at": part(look(card)) }} />
         ))}
         <div className="wk-stage">
-          <h2 className="section-title wk-title">Real products. Go&nbsp;and open&nbsp;them.</h2>
-          {deck.map(({ project, start, land, end }, k) => (
+          <div className="wk-open">
+            <h2 className="section-title wk-title">Real products. Go&nbsp;and open&nbsp;them.</h2>
+            <ol className="wk-list">
+              {projects.map(({ id, title, kind }) => (
+                <li key={id}>
+                  <a href={`#work-${id}`}>
+                    <b>{title}</b> <span>{kind}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+          {deck.map(({ project, start, land }, k) => (
             <article key={project.id} className="wk-card scrub" data-card={k} data-state={state(k)} style={{ "--k": k, "--bg": project.tone[0], "--fg": project.tone[1], ...during(start, land) }}>
               {k < deck.length - 1 && (
                 <button type="button" className="wk-edge" tabIndex={-1} aria-hidden="true">
                   <span>{project.title}</span>
                 </button>
               )}
-              {project.result ? <Headliner project={project} start={start} end={end} /> : <Other project={project} start={start} end={end} near={top !== null && k <= top + 1 && k >= top - 1} on={k === top} />}
+              <Card project={project} start={start} />
             </article>
           ))}
         </div>
       </div>
       <p className="wk-small">
-        And three small ones:{" "}
-        {smallerBuilds.map(({ title, live }) => (
-          <a key={title} href={live} target="_blank" rel="noreferrer">
-            {title}
-          </a>
-        ))}
+        And four small ones:{" "}
+        {smallerBuilds.map(({ title, live, ask }) =>
+          ask ? (
+            <button key={title} type="button" onClick={() => openAskAgent(ask)}>
+              {title}
+            </button>
+          ) : (
+            <a key={title} href={live} target="_blank" rel="noreferrer">
+              {title}
+            </a>
+          ),
+        )}
       </p>
     </section>
   );

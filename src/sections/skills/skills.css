@@ -150,8 +150,8 @@
   .sk-line b { letter-spacing: -0.02em; }
   .sk-line span { position: absolute; top: calc(100% + 8px); left: calc(var(--n) * -100%); width: 600%; min-height: 2.7em; font-size: 16px; opacity: 0; pointer-events: none; }
   .sk-line [data-now="true"] span { opacity: 1; }
-  .sk-root:not([data-live]) .sk-line { display: block; }
-  .sk-root:not([data-live]) .sk-line span { position: static; opacity: 1; }
+  .sk-root:not([data-ready]) .sk-line { display: block; }
+  .sk-root:not([data-ready]) .sk-line span { position: static; opacity: 1; }
 }
 @media (max-height: 640px) and (max-width: 639px) and (orientation: portrait) {
   .sk-root { --u: min(1.4vw, 0.64svh); }

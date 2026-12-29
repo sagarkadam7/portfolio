@@ -17,6 +17,9 @@ const HOLD = [2100, 2300, 2700, 2700, 2900, 3400]; // how long the RAG layer sho
 export default function Skills() {
   const rootRef = useRef(null);
   const [current, setCurrent] = useState(null);
+  // Known at the start, so the page has its final length before anyone jumps past this section.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   useStackScroll(rootRef, layers.length, setCurrent);
 
   // While the RAG layer is being read it answers one question, stage by stage, over and over.
@@ -45,7 +48,7 @@ export default function Skills() {
     <section id="skills" className="skills-section relative overflow-clip bg-ink px-4 pt-24 text-bone md:px-10 md:pt-32">
       <h2 className="section-title skills-title">I build the whole stack.</h2>
 
-      <div ref={rootRef} className="sk-root" data-live={current === null ? undefined : ""}>
+      <div ref={rootRef} className="sk-root" data-ready={ready ? "" : undefined} data-live={current === null ? undefined : ""}>
         <StackModel layers={layers} current={current ?? layers.length - 1} stage={stage} onPick={pick} />
         <ol className="sk-steps">
           {skillSteps.map(({ id, label, title, body, pipeline, tools, proof }, index) => (

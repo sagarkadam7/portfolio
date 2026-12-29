@@ -1,12 +1,13 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { LINKS } from "../data/content.js";
 import { openAskAgent } from "../lib/askEvents.js";
+import { lazyPart } from "../lib/lazyPart.js";
 import { LENGTH, anchorOf } from "./demos/story.js";
 import { useHotel } from "./demos/useHotel.js";
 import "./demos/hotel.css";
 
-const Paper = lazy(() => import("./demos/papers.jsx"));
+const Paper = lazyPart(() => import("./demos/papers.jsx"));
 
 // Same words and same order as the scenes on the landing. `tag` is where the word hangs on the hotel, in metres.
 const scenes = [

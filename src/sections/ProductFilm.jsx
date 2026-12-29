@@ -38,7 +38,7 @@ export default function ProductFilm({ name }) {
     <video
       ref={ref}
       className="wk-film"
-      src={near ? `/film/${name}-wide.mp4` : undefined}
+      src={near ? `/film/${name}.mp4` : undefined}
       data-seen={seen}
       onCanPlay={onCanPlay}
       onPlaying={() => setSeen(true)}

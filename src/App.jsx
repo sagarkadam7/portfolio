@@ -11,7 +11,7 @@ import { useScrub } from "./lib/useScrub.js";
 import { useSmoothScroll } from "./lib/useSmoothScroll.js";
 import { useReveals } from "./motion/useReveals.js";
 import Contact from "./sections/Contact.jsx";
-import Demos from "./sections/Demos.jsx";
+import Ask from "./sections/Ask.jsx";
 import Experience from "./sections/Experience.jsx";
 import Footer from "./sections/Footer.jsx";
 import Hero from "./sections/Hero.jsx";
@@ -45,7 +45,7 @@ export default function App() {
         <Work />
         <Skills />
         <Experience />
-        <Demos />
+        <Ask />
         <Contact />
       </main>
       <Footer />

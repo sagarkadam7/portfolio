@@ -25,7 +25,7 @@ export const navLinks = [
   ["Work", "#work"],
   ["Skills", "#skills"],
   ["Experience", "#experience"],
-  ["Demos", "#demos"],
+  ["Ask", "#ask"],
   ["Contact", "#contact"],
 ];
 
@@ -45,7 +45,7 @@ export const shot = (name) => ({
 export const places = [
   {
     name: ["Think", "Health"],
-    tone: ["#e2e6ea", "#1d1d1f"],
+    tone: ["#e4e2dd", "#1d1d1f"],
     role: "AI full stack engineer",
     when: "Pune, now",
     now: true,
@@ -68,21 +68,21 @@ export const places = [
   {
     name: ["Scale", "full"],
     joined: true,
-    tone: ["#12395c", "#eef6fd"],
+    tone: ["#1b2b3c", "#eef3f8"],
     role: "React intern",
     when: "Scalefull Technologies",
     body: "We kept building the same pieces of screen again and again. I turned them into parts the whole team could reuse.",
     icon: "react",
-    paper: ["#61dafb", "#0c2a43"],
+    paper: ["#dfe5ea", "#1b2b3c"],
   },
   {
     name: ["GSSoC", "’25"],
-    tone: ["#f28a2e", "#251103"],
+    tone: ["#4b1d1a", "#faeee8"],
     role: "Open source",
     when: "GirlScript Summer of Code, May to Aug 2025",
     body: "I fixed bugs in other people’s code. Then they reviewed mine.",
     icon: "merge",
-    paper: ["#251103", "#f28a2e"],
+    paper: ["#efe0d4", "#4b1d1a"],
   },
   {
     name: ["Pune,", "India"],
@@ -100,7 +100,7 @@ export const projects = [
   {
     id: "aedsmartx",
     title: "AED SmartX",
-    tone: ["#0a3442", "#eef6f7"],
+    tone: ["#0b2a34", "#eef4f5"],
     result: "10,000+",
     unit: "accounts registered",
     phone: true,
@@ -115,7 +115,7 @@ export const projects = [
   {
     id: "gatesmartx",
     title: "GateSmartX",
-    tone: ["#17150f", "#f1e8d5"],
+    tone: ["#15130e", "#efe6d4"],
     result: "10",
     unit: "five-star hotels run it",
     phone: true,
@@ -129,7 +129,7 @@ export const projects = [
   {
     id: "thinkhealth",
     title: "thinkhealth.in",
-    tone: ["#dfe3e6", "#14181c"],
+    tone: ["#e4e2dd", "#17181a"],
     result: "55→99",
     unit: "mobile speed score",
     phone: true,
@@ -144,11 +144,11 @@ export const projects = [
   {
     id: "aed-inspect",
     title: "AED Inspect",
-    tone: ["#0b4350", "#f0fafb"],
+    tone: ["#20382f", "#eef5f0"],
     phone: true,
     whole: "phone",
     image: "aed-inspect",
-    film: true,
+    film: [155, 46, 650, 1355, 93, 960, 1477], // where the screen sits in its footage: left, top, width, height, corner, and the footage itself
     host: "inspector.aedsmartx.com",
     status: "Live, free to use",
     text: "Take six photos of a defibrillator. The AI reads every label, tells you if it would work in an emergency and emails you the report.",
@@ -158,11 +158,11 @@ export const projects = [
   {
     id: "actionreadyx",
     title: "ActionReadyX",
-    tone: ["#f79a1e", "#1c0709"],
+    tone: ["#4b1d1a", "#faeee8"],
     phone: true,
     whole: "always",
     image: "actionreadyx",
-    film: true,
+    film: [37, 52, 886, 1206, 42, 960, 1317], // where the screen sits in its footage: left, top, width, height, corner, and the footage itself
     host: "ActionReadyX",
     status: "Live at a premium hotel",
     text: "The alarm goes off. Who is still inside? One tap tells everyone where to go, and the count keeps running until everyone is safe.",
@@ -185,11 +185,11 @@ export const projects = [
   {
     id: "interview",
     title: "AI Mock Interview",
-    tone: ["#5423c4", "#f6f1ff"],
+    tone: ["#242a42", "#eef0f8"],
     phone: true,
     whole: "always",
     image: "mock-interview",
-    film: true,
+    film: [46, 62, 902, 776, 36, 960, 940], // where the screen sits in its footage: left, top, width, height, corner, and the footage itself
     host: "InterviewAI",
     status: "Live, code on GitHub",
     text: "Paste in a job description. Gemini interviews you for that job, scores your answers and gives you a report to learn from.",
@@ -200,7 +200,7 @@ export const projects = [
   {
     id: "cprseekho",
     title: "CPRSeekho",
-    tone: ["#4d4030", "#fbf5ea"],
+    tone: ["#4a3c2c", "#fbf5ea"],
     at: "20% 0",
     image: "cprseekho",
     host: "CPRSeekho · preview",
@@ -221,6 +221,14 @@ export const projects = [
     stack: "TTS · Avatars · YouTube API",
     cta: { label: "Ask how it works", ask: "How does the media pipeline work?" },
   },
+];
+
+// The questions people ask first. Answered here in my own words; the rest goes to the assistant.
+export const answers = [
+  { q: "What are you building now?", a: "Safety software at Think Health. It checks visitors in at hotel gates, keeps defibrillators ready, runs evacuations and teaches CPR." },
+  { q: "What do people come to you for?", a: "To take an idea all the way to something people use. I build the AI, the app around it, and I stay after it goes live." },
+  { q: "How do you stop AI making things up?", a: "I make it look things up first and show where the answer came from. If it doesn’t know, it says so. If it matters, a person decides." },
+  { q: "How do we start?", a: "Write to me and tell me what has to work. It can be one line. I’m in Pune, and my email is just below." },
 ];
 
 export const smallerBuilds = [

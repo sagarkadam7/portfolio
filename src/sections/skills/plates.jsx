@@ -124,14 +124,32 @@ function App() {
   );
 }
 
-const SCREENS = ["gatesmartx", "aedsmartx", "aed-inspect", "actionreadyx", "thinkhealth", "calliq"];
+const SCREENS = ["gatesmartx", "aedsmartx", "aed-inspect", "actionreadyx-tile", "thinkhealth", "calliq"];
 
-function Screens() {
+// The six live products, lying on the last layer. At the end each one is picked up and checked.
+export function Screens() {
   return (
     <div className="sk-screens">
-      {SCREENS.map((name) => (
-        <img key={name} src={`/img/products/${name}-640.webp`} alt="" width="640" height="400" loading="lazy" decoding="async" />
+      {SCREENS.map((name, n) => (
+        <div key={name} className="sk-tile" style={{ "--n": n }}>
+          <img src={`/img/products/${name}-640.webp`} alt="" width="640" height="400" loading="lazy" decoding="async" />
+          <svg className="sk-tick" viewBox="0 0 24 24">
+            <path d="M6.5 12.5l3.7 3.7 7.3-8" />
+          </svg>
+        </div>
       ))}
+      <div className="sk-ship">
+        <b>
+          <i>
+            {SCREENS.map((name, n) => (
+              <span key={name}>{n + 1}</span>
+            ))}
+          </i>
+        </b>
+        live
+        <span className="sk-tag">AI types</span>
+        <span className="sk-tag sk-tag--yes">I check</span>
+      </div>
     </div>
   );
 }
@@ -141,18 +159,9 @@ const DRAWINGS = { llms: Models, rag: Knowledge, agents: Agents, app: App };
 export default function Plate({ id, name }) {
   const Drawing = DRAWINGS[id];
   return (
-    <>
-      {!Drawing && <Screens />}
-      <svg className="sk-drawing" viewBox="0 0 560 350">
-        {Drawing && <Drawing />}
-        <text className="sk-plate-name" x="36" y="331">{name}</text>
-        {!Drawing && (
-          <g className="sk-live">
-            <circle className="sk-signal" cx="46" cy="322" r="8" />
-            <text className="sk-plate-name" x="66" y="331">Live</text>
-          </g>
-        )}
-      </svg>
-    </>
+    <svg className="sk-drawing" viewBox="0 0 560 350">
+      {Drawing && <Drawing />}
+      <text className="sk-plate-name" x="36" y="331">{name}</text>
+    </svg>
   );
 }

@@ -387,7 +387,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 }
 
 /* ---------- headlines: one voice, one colour, big ---------- */
-.section-title { font-size: clamp(42px, 6.9vw, 164px); font-weight: 600; line-height: 0.96; letter-spacing: -0.05em; text-wrap: balance; }
+.section-title { font-size: clamp(42px, 6.4vw, 150px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
 @media (max-width: 767px) { .section-title { font-size: clamp(42px, 12.4vw, 60px); line-height: 0.98; } }
 
 /* ---------- skills ---------- */
@@ -438,4 +438,27 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   .end-footer { grid-template-columns: 1fr; padding: 24px 16px calc(108px + env(safe-area-inset-bottom, 0px)); }
   .end-footer ul { justify-content: flex-start; }
   .end-top { justify-self: start; }
+}
+
+/* ---------- resting points: on a touch screen every flick glides to a stop on something ----------
+   The browser does this itself, so it stays as smooth as its own scrolling. A mouse has the smooth scroller instead. */
+@media (hover: none) and (pointer: coarse) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y proximity; }
+  /* Held upright, even a hard flick stops at the next card instead of running past it. */
+  @media (orientation: portrait) { html { scroll-snap-type: y mandatory; } }
+  html.is-pushed.is-pushed, html:has(.qa-own input:focus) { scroll-snap-type: none; }
+  .rest { scroll-snap-align: start; scroll-snap-stop: always; }
+  .hero { scroll-snap-align: start; }
+  .xp-title, .qa, .end-copy { scroll-snap-align: start; scroll-snap-stop: always; }
+  .wk-small, .end-footer { scroll-snap-align: end; scroll-snap-stop: always; }
+  .wk-small { scroll-margin-bottom: 96px; }
+  .skills-title { scroll-snap-align: start; scroll-margin-top: 128px; }
+  .sk-step { scroll-snap-align: center; scroll-snap-stop: always; }
+  @media (max-width: 767px) { .skills-title { scroll-margin-top: 88px; } }
+  /* Upright, a step is read right below the model. */
+  @media (max-width: 899px) and (orientation: portrait), (max-width: 639px) { .sk-step { scroll-snap-align: start; scroll-margin-top: 46svh; } }
+  @media (max-height: 780px) and (max-width: 639px) and (orientation: portrait) { .sk-step { scroll-margin-top: 40svh; } }
+  @media (max-height: 640px) and (max-width: 639px) and (orientation: portrait) { .sk-step { scroll-margin-top: 34svh; } }
+  /* Shorter ways between the cards: one flick, one card. */
+  .wk .wk-track, .xp .xp-track { --step: 30svh; }
 }

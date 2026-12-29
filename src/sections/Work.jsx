@@ -49,19 +49,14 @@ function Links({ title, live, repo, cta, host }) {
   );
 }
 
-// The number is dealt out digit by digit while its card comes in.
-function Figure({ text, start }) {
+// Footage of the product, cut out of its backdrop.
+function Device({ crop, children }) {
+  const [left, top, width, height, corner, wide, tall] = crop;
+  const share = (value, of) => `${((value / of) * 100).toFixed(3)}%`;
   return (
-    <b>
-      <span className="sr-only">{text}</span>
-      <span className="wk-digits" aria-hidden="true">
-        {[...text].map((digit, n) => (
-          <i key={n}>
-            <span className="scrub" style={during(start + 0.4 + n * 0.055, start + 0.85 + n * 0.055)}>{digit}</span>
-          </i>
-        ))}
-      </span>
-    </b>
+    <div className="wk-device" style={{ "--ratio": width / height, "--corner": corner / width }}>
+      <div style={{ top: share(-top, height), left: share(-left, width), width: share(wide, width), height: share(tall, height) }}>{children}</div>
+    </div>
   );
 }
 
@@ -75,7 +70,7 @@ function Headliner({ project, start, end }) {
   return (
     <div className="wk-in wk-big">
       <h3>
-        <Figure text={result} start={start} /> <span className="wk-unit">{unit}</span>
+        <b>{result}</b> <span className="wk-unit">{unit}</span>
       </h3>
       <div className="wk-say">
         <h4>{title}</h4>
@@ -109,8 +104,12 @@ function Other({ project, start, end, near, on }) {
         <Links {...project} />
       </div>
       <div className="wk-shot scrub" data-kind={film ? "film" : image ? "page" : "drawing"} style={during(start + 0.3, start + 1.1)} aria-hidden="true">
-        {film && <img src={`/img/products/${image}-phone.webp`} alt="" loading="lazy" decoding="async" />}
-        {film && <ProductFilm name={`${image}-phone`} near={near} on={on} />}
+        {film && (
+          <Device crop={film}>
+            <img src={`/img/products/${image}-phone.webp`} alt="" loading="lazy" decoding="async" />
+            <ProductFilm name={`${image}-phone`} near={near} on={on} />
+          </Device>
+        )}
         {!film && long && <Page src={`${image}-long`} start={start} end={end} />}
         {!film && !long && image && <ProductShot name={image} sizes="(max-aspect-ratio: 1/1) 150vw, 60vw" loading="lazy" />}
         {picture && <img src={picture} alt="" loading="lazy" decoding="async" />}
@@ -163,6 +162,14 @@ export default function Work() {
 
     let grab = null;
     let pushed = false;
+    let settle = 0;
+    // While a finger pushes the cards sideways, the resting points (see styles.css) must not pull back.
+    const free = (on) => {
+      clearTimeout(settle);
+      const set = () => document.documentElement.classList.toggle("is-pushed", on);
+      if (on) set();
+      else settle = setTimeout(set, 900);
+    };
     track.addEventListener("pointerdown", (event) => {
       pushed = false;
       if (event.pointerType !== "mouse") grab = { x: event.clientX, from: window.scrollY };
@@ -170,7 +177,10 @@ export default function Work() {
     track.addEventListener("pointermove", (event) => {
       if (!grab) return;
       const across = event.clientX - grab.x;
-      if (Math.abs(across) > 10) pushed = true;
+      if (!pushed && Math.abs(across) > 10) {
+        pushed = true;
+        free(true);
+      }
       if (pushed) window.scrollTo({ top: grab.from - across, behavior: "instant" });
     }, { signal });
     track.addEventListener("pointerup", (event) => {
@@ -178,16 +188,21 @@ export default function Work() {
       const push = Math.sign(grab.x - event.clientX);
       grab = null;
       if (!pushed) return;
+      free(false);
       const stops = [start(), ...deck.map((_, k) => place(k))];
       const next = push > 0 ? stops.find((stop) => stop > window.scrollY + 4) : stops.reverse().find((stop) => stop < window.scrollY - 4);
       if (next !== undefined) scrollToTarget(next);
     }, { signal });
     // The browser takes over when the finger goes up or down instead.
-    track.addEventListener("pointercancel", () => { grab = null; }, { signal });
+    track.addEventListener("pointercancel", () => {
+      grab = null;
+      if (pushed) free(false);
+    }, { signal });
     // The end of a sideways push is not a tap on what lies underneath.
     track.addEventListener("click", (event) => pushed && (event.preventDefault(), event.stopPropagation()), { signal, capture: true });
     return () => {
       abort.abort();
+      clearTimeout(settle);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -197,8 +212,9 @@ export default function Work() {
   return (
     <section ref={rootRef} id="work" className="wk">
       <div className="wk-track" data-scrub="pin" style={{ "--steps": LENGTH }}>
+        <span className="wk-mark rest" style={{ "--at": 0 }} />
         {deck.map((card) => (
-          <span key={card.project.id} id={`work-${card.project.id}`} className="wk-mark" style={{ "--at": part(look(card)) }} />
+          <span key={card.project.id} id={`work-${card.project.id}`} className="wk-mark rest" style={{ "--at": part(look(card)) }} />
         ))}
         <div className="wk-stage">
           <h2 className="section-title wk-title">Real products. Go&nbsp;and open&nbsp;them.</h2>

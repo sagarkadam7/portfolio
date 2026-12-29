@@ -4,7 +4,7 @@ import { prefersReducedMotion } from "../lib/device.js";
 // What arrives with a little motion when it first scrolls into view.
 // [what, group that triggers it, milliseconds between items, how]
 const REVEALS = [
-  [".demos-title", null, 90, "lines"],
+  [".qa-title", null, 90, "lines"],
   [".xp-title", null, 90, "lines"],
   [".skills-title", null, 90, "lines"],
   [".measured > *", ".measured", 80, "rise"],

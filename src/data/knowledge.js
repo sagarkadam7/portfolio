@@ -31,7 +31,7 @@ export const KNOWLEDGE = [
     section: "#work",
     keywords:
       "products product projects project portfolio apps built builds shipped made list examples everything all biggest achievement achievements",
-    text: "At Think Health, Sagar leads and builds GateSmartX (live at 10 five-star hotels), AED SmartX (10,000+ accounts), AED Inspect, ActionReadyX, thinkhealth.in and CPRSeekho. At SageAlpha he built Call IQ. He also made the AI Mock Interview platform and an automated media pipeline. Each one has a card in the Work section, and four have a demo you can play with.",
+    text: "At Think Health, Sagar leads and builds GateSmartX (live at 10 five-star hotels), AED SmartX (10,000+ accounts), AED Inspect, ActionReadyX, thinkhealth.in and CPRSeekho. At SageAlpha he built Call IQ. He also made the AI Mock Interview platform and an automated media pipeline. Each one has a card in the Work section.",
   },
   {
     id: "aed-smartx",
@@ -194,9 +194,9 @@ export const KNOWLEDGE = [
   {
     id: "decisions",
     title: "Decisions behind the products",
-    section: "#demos",
+    section: "#work",
     keywords: "decision decisions tradeoff trade-off architecture design choice reasoning safeguard privacy demo demos engineering judgement judgment",
-    text: "GateSmartX: hosts approve on WhatsApp, so there is no app to install, and Aadhaar digits are hidden before saving. AED Inspect: six guided photos read one label at a time, and a model it doesn't know goes to a person, not a guess. ActionReadyX: people reply SAFE on WhatsApp and the count stays open until every name is accounted for. You can try working models of all three in the Demos section.",
+    text: "GateSmartX: hosts approve on WhatsApp, so there is no app to install, and Aadhaar digits are hidden before saving. AED Inspect: six guided photos read one label at a time, and a model it doesn't know goes to a person, not a guess. ActionReadyX: people reply SAFE on WhatsApp and the count stays open until every name is accounted for.",
   },
   {
     id: "principles",

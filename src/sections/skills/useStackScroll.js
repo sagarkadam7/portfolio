@@ -21,7 +21,7 @@ const LEAN = Math.sin((TILT * Math.PI) / 180); // how much of a gap shows on scr
  * The whole model follows from one number: the step being read. 0 is the first layer,
  * `count` is the last step, where the stack closes and turns to face the reader.
  */
-function pose(at, count) {
+function pose(at, count, big) {
   const turn = ease((at - count + 0.75) / 0.7);
   let z = 0;
   let height = 0;
@@ -38,9 +38,9 @@ function pose(at, count) {
   return {
     plates,
     lift: (height * LEAN * (1 - turn)) / 2,
-    tilt: mix(TILT, 24, turn),
-    spin: mix(-45, -13, turn),
-    scale: mix(1, 1.1, turn),
+    tilt: mix(TILT, 17, turn),
+    spin: mix(-45, -7, turn),
+    scale: mix(1, big, turn),
   };
 }
 
@@ -50,23 +50,25 @@ export function useStackScroll(rootRef, count, onStep) {
     const root = rootRef.current;
     const steps = [...root.querySelectorAll(".sk-step")];
     const rig = root.querySelector(".sk-rig");
-    const plates = [...root.querySelectorAll(".sk-plate")].map((plate) => [plate, ...plate.children]);
+    const plates = [...root.querySelectorAll(".sk-plate")].map((plate) => [plate, plate.querySelectorAll(".sk-back, .sk-face, .sk-screens")]);
     const still = prefersReducedMotion();
     let centres = [];
     let line = 0; // the height on screen where a step counts as being read
     let shown = null;
     let close = false;
+    let big = 1.1; // how far the finished block can grow in the room it has
 
     const glide = createGlide((at) => {
-      const next = pose(at, count);
+      const next = pose(at, count, big);
       rig.style.transform = `translateY(calc(var(--u) * ${next.lift.toFixed(3)})) rotateX(${next.tilt.toFixed(2)}deg) rotateZ(${next.spin.toFixed(2)}deg) scale(${next.scale.toFixed(4)})`;
-      plates.forEach(([plate, back, face], i) => {
+      plates.forEach(([plate, parts], i) => {
         const { z, opacity, here } = next.plates[i];
         plate.style.transform = `translateZ(calc(var(--u) * ${z.toFixed(3)}))`;
         plate.style.visibility = opacity > 0 ? "visible" : "hidden";
         plate.dataset.here = here;
-        back.style.opacity = opacity;
-        face.style.opacity = opacity;
+        parts.forEach((part) => {
+          part.style.opacity = opacity;
+        });
       });
     });
 
@@ -95,6 +97,8 @@ export function useStackScroll(rootRef, count, onStep) {
       const stage = root.querySelector(".sk-stage").getBoundingClientRect();
       const beside = stage.width < root.clientWidth * 0.8;
       line = window.innerHeight * (beside ? 0.5 : 0.7);
+      const unit = rig.offsetWidth / 56;
+      big = Math.min(1.75, Math.max(1, Math.min((stage.width * 0.95) / (unit * 61), (stage.height * 0.88) / (unit * 43))));
       read();
     };
 

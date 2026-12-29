@@ -6,13 +6,8 @@ import { prefersReducedMotion } from "../lib/device.js";
 const REVEALS = [
   [".demos-title", null, 90, "lines"],
   [".xp-title", null, 90, "lines"],
-  [".xp-copy > *", ".xp-sheet", 55, "rise"],
-  [".xp-earlier li", ".xp-earlier", 110, "rise"],
   [".skills-title", null, 90, "lines"],
   [".measured > *", ".measured", 80, "rise"],
-  [".about-line", ".about-title", 130, "rise"],
-  [".about-lead", null, 0, "rise"],
-  [".about-fact", ".about-facts", 110, "rise"],
   [".end-title", null, 90, "lines"],
   [".end-copy > :not(h2)", ".end-copy", 80, "rise"],
 ];

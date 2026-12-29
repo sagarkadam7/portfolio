@@ -46,7 +46,7 @@ export default function Contact() {
             GitHub <SwapIcon icon={ArrowUpRight} size={19} strokeWidth={2.2} />
           </a>
         </div>
-        <p className="end-where">Pune, India{time && `, ${time}`}. Open to conversations.</p>
+        <p className="end-where">Pune, India{time && `, ${time}`}. Come and say hello.</p>
       </div>
       <div ref={figureRef} className="end-figure">
         <img

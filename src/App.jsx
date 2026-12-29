@@ -10,7 +10,6 @@ import { useEagerImages } from "./lib/useEagerImages.js";
 import { useScrub } from "./lib/useScrub.js";
 import { useSmoothScroll } from "./lib/useSmoothScroll.js";
 import { useReveals } from "./motion/useReveals.js";
-import About from "./sections/About.jsx";
 import Contact from "./sections/Contact.jsx";
 import Demos from "./sections/Demos.jsx";
 import Experience from "./sections/Experience.jsx";
@@ -46,7 +45,6 @@ export default function App() {
         <Work />
         <Skills />
         <Experience />
-        <About />
         <Demos />
         <Contact />
       </main>

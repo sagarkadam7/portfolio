@@ -1,74 +1,65 @@
-import { Fragment, useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
-import SwapIcon from "../components/SwapIcon.jsx";
-import { earlierRoles, experience } from "../data/content.js";
+import { GitMerge } from "lucide-react";
+import BrandIcon from "../components/BrandIcon.jsx";
+import { brandFor } from "../data/brandMarks.js";
+import { places } from "../data/content.js";
 import "./experience.css";
 
-function Sheet({ role }) {
-  const [bg, fg] = role.tone ?? ["#e6e6e8", "#1d1d1f"];
+// One pile of pictures in the middle of the screen. For every place a new colour rises, a new picture
+// lands on the pile, and the name of the place opens around it.
+// Time runs in steps: one to arrive, then a while to read.
+const HOLD = 0.75;
+const FIRST = 0.35;
+const start = (k) => FIRST + (k - 1) * (1 + HOLD);
+const LENGTH = start(places.length - 1) + 1 + HOLD;
+const during = (from, to) => ({ "--from": (from / LENGTH).toFixed(4), "--to": (to / LENGTH).toFixed(4) });
+const TILT = ["-1.4deg", "2.6deg", "-3.4deg", "4.2deg", "-0.6deg"];
+
+function Print({ picture, icon, alt, caption }) {
   return (
-    <article className="xp-sheet" style={{ "--bg": bg, "--fg": fg }}>
-      <div className="xp-inner scrub scrub--cover">
-        <div className="xp-copy">
-          <p className="xp-when">
-            {role.current && <span className="exp-live" aria-hidden="true" />}
-            {role.period}
-          </p>
-          <h3>{role.company}</h3>
-          <p className="xp-role">{role.role}</p>
-          <p className="xp-body">{role.body}</p>
-          {role.links?.map((link) => (
-            <a key={link.href} className="xp-link" href={link.href} target="_blank" rel="noreferrer">
-              {link.label} <SwapIcon icon={ArrowUpRight} size={17} strokeWidth={2.2} />
-            </a>
-          ))}
-        </div>
-        <figure>
-          <img style={{ objectPosition: role.visualPosition }} src={role.visual} alt="" loading="lazy" decoding="async" />
-          <figcaption>{role.caption}</figcaption>
-        </figure>
-      </div>
-      <div className="xp-shade scrub scrub--cover" aria-hidden="true" />
-    </article>
+    <>
+      {picture && <img src={picture} alt={alt} loading="lazy" decoding="async" />}
+      {icon === "react" && <BrandIcon icon={brandFor("React")} />}
+      {icon === "merge" && <GitMerge strokeWidth={1.5} aria-hidden="true" />}
+      {caption && <figcaption>{caption}</figcaption>}
+    </>
   );
 }
 
 export default function Experience() {
-  const rootRef = useRef(null);
-
-  // Each sheet holds still once its last line has been read, so it needs to know its own height.
-  useEffect(() => {
-    const resized = new window.ResizeObserver((entries) => {
-      entries.forEach(({ target }) => target.style.setProperty("--h", `${target.offsetHeight}px`));
-    });
-    rootRef.current.querySelectorAll(".xp-sheet").forEach((sheet) => resized.observe(sheet));
-    return () => resized.disconnect();
-  }, []);
-
   return (
-    <section id="experience" ref={rootRef} className="xp">
-      <h2 className="section-title xp-title">From intern to leading six products.</h2>
-      {experience.map((role, index) => (
-        <Fragment key={role.company}>
-          {/* Marks where the next sheet starts to slide over the one before it. */}
-          {index > 0 && <span className="xp-next" data-scrub="cover" aria-hidden="true" />}
-          <Sheet role={role} />
-        </Fragment>
-      ))}
-      <div className="xp-earlier">
-        <h3>And where it started.</h3>
-        <ul>
-          {earlierRoles.map(({ company, role, period, body }) => (
-            <li key={company}>
-              <h4>{company}</h4>
-              <p>
-                {role}
-                <span>{period}</span>
-              </p>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ul>
+    <section id="experience" className="xp">
+      <h2 className="section-title xp-title">Where I’ve been so&nbsp;far.</h2>
+      <div className="xp-track" data-scrub="pin" style={{ "--steps": LENGTH }}>
+        <span id="about" className="xp-mark" />
+        <div className="xp-stage">
+          {places.map(({ name, joined, tone, role, when, now, body, ...print }, k) => {
+            const arrive = k ? "scrub" : "";
+            return (
+              <article key={role} className="xp-place" style={{ "--k": k, "--bg": tone[0], "--fg": tone[1], "--tilt": TILT[k] }}>
+                <div className={`xp-sheet ${arrive}`} style={during(start(k), start(k) + 0.85)}>
+                  <h3 aria-label={name.join(joined ? "" : " ")}>
+                    {name.map((half, n) => (
+                      <span key={half} className={arrive} data-side={n ? "right" : "left"} style={during(start(k) + 0.45, start(k) + 1.1)} aria-hidden="true">
+                        {half}
+                      </span>
+                    ))}
+                  </h3>
+                  <p className="xp-role">
+                    <b>{role}</b>
+                    <span>
+                      {now && <i className="exp-live" aria-hidden="true" />}
+                      {when}
+                    </span>
+                  </p>
+                  <p className="xp-body">{body}</p>
+                </div>
+                <figure className={`xp-print ${arrive}`} data-kind={print.icon ? "icon" : print.kind} style={{ ...during(start(k) + 0.1, start(k) + 1), "--paper": print.paper?.[0], "--mark": print.paper?.[1] }}>
+                  <Print {...print} />
+                </figure>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

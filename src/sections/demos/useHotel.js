@@ -125,12 +125,19 @@ export function useHotel(trackRef, stageRef, canvasRef) {
     canvas.addEventListener("webglcontextlost", lost, { signal });
     canvas.addEventListener("webglcontextrestored", back, { signal });
 
-    // Nothing downloads until somebody starts to scroll towards it.
-    const approach = () => {
-      const { top, bottom } = track.getBoundingClientRect();
-      if (top > window.innerHeight * 2 || bottom < -window.innerHeight) return;
+    // Nothing downloads until somebody scrolls towards it. Building the hotel is heavy, so it waits for
+    // a pause in the scrolling, unless the hotel is almost on screen.
+    let pause = 0;
+    const begin = () => {
       window.removeEventListener("scroll", approach);
       load();
+    };
+    const approach = () => {
+      clearTimeout(pause);
+      const { top, bottom } = track.getBoundingClientRect();
+      if (top > window.innerHeight * 4 || bottom < -window.innerHeight) return;
+      if (top < window.innerHeight) begin();
+      else pause = setTimeout(begin, 140);
     };
     window.addEventListener("scroll", approach, { passive: true, signal });
 
@@ -151,7 +158,7 @@ export function useHotel(trackRef, stageRef, canvasRef) {
       [watch, wake, sizes].forEach((observer) => observer.disconnect());
       window.removeEventListener("scroll", schedule);
       [frame, drawing].forEach((id) => cancelAnimationFrame(id));
-      [rest, landing, again].forEach((id) => clearTimeout(id));
+      [rest, landing, again, pause].forEach((id) => clearTimeout(id));
       hotel?.play(false);
       stage.hotel = null;
     };

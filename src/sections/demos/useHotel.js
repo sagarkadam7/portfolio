@@ -18,7 +18,9 @@ export function useHotel(trackRef, stageRef, canvasRef) {
     const abort = new AbortController();
     const { signal } = abort;
     let hotel = null;
+    let tries = 0;
     let [frame, rest, landing, drawing, u, visible, loading] = [0, 0, 0, 0, 0, false, false];
+    let [again, turn] = [0, 0]; // a load that belongs to an earlier turn is dropped
     stage.calm = prefersReducedMotion();
 
     const redraw = () => {
@@ -81,27 +83,47 @@ export function useHotel(trackRef, stageRef, canvasRef) {
     const load = async () => {
       if (loading) return;
       loading = true;
+      const mine = (turn += 1);
       try {
         const [{ createHotel }, { createCrowd }, { canUnpack }] = await Promise.all([import("../../hotel/engine.js"), import("../../hotel/crowd.js"), import("../../hotel/load.js")]);
         stage.crowd ??= createCrowd();
         if (!canUnpack) throw new Error("no unpacking here");
         const made = await createHotel(canvas, { crowd: stage.crowd, notes: KNOWLEDGE.map(({ title }) => title), signal, still: stage.calm });
-        if (signal.aborted) return;
+        if (signal.aborted || mine !== turn) return;
         hotel = made;
         fit();
         hotel.go(u, true);
         if (!stage.calm) await hotel.tune();
-        if (signal.aborted) return;
+        if (signal.aborted || mine !== turn) return;
         hotel.onFrame = () => stage.onFrame?.();
         stage.open(hotel);
         if (stage.calm) redraw();
         else hotel.play(visible);
         setMode("live");
       } catch {
-        if (!signal.aborted) setMode("still");
+        if (signal.aborted || mine !== turn) return;
+        setMode("still");
+        // A dropped download gets two more chances. The pictures stand in meanwhile.
+        loading = false;
+        tries += 1;
+        if (tries < 3) again = setTimeout(load, 2500 * tries);
       }
     };
-    canvas.addEventListener("webglcontextlost", () => setMode("still"), { signal });
+    // A busy graphics card can take the hotel away, and give it back later.
+    const lost = (event) => {
+      event.preventDefault();
+      turn += 1;
+      clearTimeout(again);
+      hotel?.play(false);
+      hotel = stage.hotel = null;
+      setMode("still");
+    };
+    const back = () => {
+      loading = false;
+      load();
+    };
+    canvas.addEventListener("webglcontextlost", lost, { signal });
+    canvas.addEventListener("webglcontextrestored", back, { signal });
 
     // Nothing downloads until somebody starts to scroll towards it.
     const approach = () => {
@@ -129,7 +151,7 @@ export function useHotel(trackRef, stageRef, canvasRef) {
       [watch, wake, sizes].forEach((observer) => observer.disconnect());
       window.removeEventListener("scroll", schedule);
       [frame, drawing].forEach((id) => cancelAnimationFrame(id));
-      [rest, landing].forEach((id) => clearTimeout(id));
+      [rest, landing, again].forEach((id) => clearTimeout(id));
       hotel?.play(false);
       stage.hotel = null;
     };

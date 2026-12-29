@@ -1,46 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../lib/device.js";
 
-// Footage of the real product, laid over its picture. It downloads when the product is close
-// and only runs while it is the one being looked at.
-export default function ProductFilm({ name }) {
+// Footage of the real product, laid over its picture. It downloads when its card is next
+// and only runs while that card is the one being looked at.
+export default function ProductFilm({ name, near, on }) {
   const ref = useRef(null);
-  const [near, setNear] = useState(false);
+  const [load, setLoad] = useState(false);
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion() || navigator.connection?.saveData) return undefined;
-    const film = ref.current;
-    const approach = new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && setNear(true), { rootMargin: "20% 60%" });
-    const watch = new IntersectionObserver(
-      ([{ intersectionRatio }]) => {
-        if (intersectionRatio > 0.55) film.play().catch(() => {});
-        else film.pause();
-      },
-      { threshold: [0, 0.3, 0.55, 0.6] },
-    );
-    approach.observe(film);
-    watch.observe(film);
-    return () => {
-      approach.disconnect();
-      watch.disconnect();
-    };
-  }, []);
-
-  // The first look can come before the film has arrived.
-  const onCanPlay = () => {
-    const { left, width } = ref.current.getBoundingClientRect();
-    const middle = left + width / 2;
-    if (middle > 0 && middle < window.innerWidth) ref.current.play().catch(() => {});
-  };
+    if (near && !prefersReducedMotion() && !navigator.connection?.saveData) setLoad(true);
+  }, [near]);
+  useEffect(() => {
+    if (!load) return;
+    if (on) ref.current.play().catch(() => {});
+    else ref.current.pause();
+  }, [load, on]);
 
   return (
     <video
       ref={ref}
       className="wk-film"
-      src={near ? `/film/${name}.mp4` : undefined}
+      src={load ? `/film/${name}.mp4` : undefined}
       data-seen={seen}
-      onCanPlay={onCanPlay}
       onPlaying={() => setSeen(true)}
       muted
       loop

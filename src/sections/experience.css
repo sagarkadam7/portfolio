@@ -1,7 +1,8 @@
 /* Experience: full-width sheets. Each one holds still while the next slides over it. */
-.xp { position: relative; background: #ffffff; color: #1d1d1f; }
+.xp { --round: 32px; position: relative; background: #ffffff; color: #1d1d1f; }
 .xp-title { max-width: 13ch; padding: clamp(88px, 11vw, 190px) 40px clamp(36px, 5vw, 84px); }
-.xp-sheet { position: relative; background: var(--bg); color: var(--fg); overflow: clip; }
+.xp-sheet { position: relative; background: var(--bg); color: var(--fg); border-radius: var(--round) var(--round) 0 0; overflow: clip; }
+.xp-next + .xp-sheet, .xp-earlier { margin-top: calc(var(--round) * -1); }
 .xp-inner { display: grid; grid-template-columns: minmax(0, 1fr) 46vw; min-height: 100svh; }
 .xp-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(64px, 9svh, 120px) clamp(28px, 4vw, 90px) clamp(48px, 7svh, 100px) 40px; }
 .xp-when { display: flex; align-items: center; gap: 10px; margin: 0; font-size: clamp(16px, 1.15vw, 24px); font-weight: 500; }
@@ -12,7 +13,7 @@
 .xp-link { display: inline-flex; min-height: 48px; align-items: center; gap: 8px; align-self: flex-start; margin-top: 18px; font-size: clamp(17px, 1.2vw, 25px); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 .xp-sheet figure { position: relative; margin: 0; overflow: hidden; }
 .xp-sheet figure img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 0 0; }
-.xp-sheet figcaption { position: absolute; inset: auto 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.72)); padding: 80px 28px 24px; color: #ffffff; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.xp-sheet figcaption { position: absolute; inset: auto 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.72)); padding: 80px 28px 52px; color: #ffffff; font-size: 14px; font-weight: 500; line-height: 1.4; }
 .xp-shade { position: absolute; inset: 0; background: #0b0b0c; opacity: 0; pointer-events: none; }
 .xp-sheet :focus-visible { outline-color: currentColor; }
 
@@ -32,7 +33,7 @@
   .xp-sheet { position: sticky; top: min(0px, calc(100svh - var(--h, 9999px))); }
 }
 
-.xp-earlier { position: relative; display: grid; grid-template-columns: 0.62fr 1fr; gap: 28px 56px; background: #ffffff; padding: clamp(72px, 9vw, 150px) 40px clamp(16px, 2vw, 40px); }
+.xp-earlier { position: relative; display: grid; border-radius: var(--round) var(--round) 0 0; grid-template-columns: 0.62fr 1fr; gap: 28px 56px; background: #ffffff; padding: clamp(72px, 9vw, 150px) 40px clamp(16px, 2vw, 40px); }
 .xp-earlier > h3 { max-width: 9ch; font-size: clamp(30px, 3.4vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
 .xp-earlier li + li { margin-top: clamp(32px, 3.6vw, 64px); }
 .xp-earlier h4 { font-size: clamp(22px, 1.9vw, 38px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
@@ -40,6 +41,7 @@
 .xp-earlier p span::before { content: ", "; }
 
 @media (max-width: 899px) {
+  .xp-sheet figcaption { padding-bottom: 24px; }
   .xp-title { padding-inline: 40px; }
   .xp-inner { grid-template-columns: 1fr; min-height: 0; }
   .xp-sheet figure { order: -1; aspect-ratio: 16 / 11; }
@@ -47,6 +49,7 @@
   .xp-earlier { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
+  .xp { --round: 26px; }
   .xp-title { padding: 88px 16px 32px; }
   .xp-copy { padding: 26px 16px 40px; }
   .xp-sheet figure { aspect-ratio: 1 / 0.92; }

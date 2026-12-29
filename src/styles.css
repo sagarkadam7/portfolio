@@ -393,31 +393,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 /* ---------- skills ---------- */
 .skills-section { position: relative; overflow: clip; background: #ffffff; padding: clamp(96px, 12vw, 200px) 40px 0; color: #1d1d1f; }
 
-/* ---------- how I work: one rule in focus at a time, driven by the scroll alone ---------- */
-.hw { background: #ffffff; padding-top: clamp(64px, 8vw, 140px); color: #1d1d1f; }
-.hw-title, .hw-list { margin-inline: 40px; }
-.hw-list { padding: clamp(28px, 5vw, 90px) 0 clamp(80px, 10vw, 180px); }
-.hw-item { display: grid; grid-template-columns: 1fr minmax(0, 34ch); align-items: end; gap: 18px 56px; border-top: 2px solid #1d1d1f; padding: clamp(22px, 2.4vw, 44px) 0 clamp(40px, 5vw, 92px); }
-.hw-item h3 { max-width: 19ch; font-size: clamp(30px, 4.3vw, 100px); font-weight: 600; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
-.hw-item h3 span { color: #6e6e73; }
-.hw-item p { margin: 0; color: #57575c; font-size: clamp(16px, 1.2vw, 24px); line-height: 1.5; }
 .proof { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: clamp(16px, 1.15vw, 23px); font-weight: 600; text-align: left; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hw-item { animation: hw-focus linear; animation-timeline: view(); }
-  }
-}
-@keyframes hw-focus { 0%, 10% { opacity: 0.3; } 32%, 70% { opacity: 1; } 92%, 100% { opacity: 0.3; } }
-
-/* ---------- the page, measured on the visitor's device ---------- */
-.measured { background: #0b0b0c; padding: clamp(80px, 9vw, 170px) 40px; color: #f5f5f7; }
-.measured-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 40px; }
-.measured-intro h3 { width: 100%; max-width: 14ch; font-size: clamp(38px, 5.2vw, 124px); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; }
-.measured-intro p { margin: 0; color: #a7a7ad; font-size: clamp(17px, 1.3vw, 26px); }
-.measured dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px; margin-top: clamp(48px, 6vw, 110px); border-top: 2px solid #f5f5f7; padding-top: 26px; min-height: 150px; }
-.measured dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.measured dt { margin-top: 12px; color: #a7a7ad; font-size: clamp(14px, 1.05vw, 21px); font-weight: 500; }
-.measured dd { font-size: clamp(44px, 6.6vw, 160px); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ---------- about: the photo runs off the edge of the page ---------- */
 .about-section { display: grid; grid-template-columns: minmax(0, 1fr) 46vw; background: #ffffff; color: #1d1d1f; }
@@ -477,7 +453,6 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   .ab-copy { padding-inline: 40px; }
   .ab-photo { order: -1; }
   .ab-frame { height: auto; min-height: 0; aspect-ratio: 1 / 1.05; }
-  .measured dl { grid-template-columns: 1fr 1fr; justify-content: stretch; min-height: 232px; }
 }
 @media (max-width: 1023px) and (orientation: portrait) {
   .end { --pad: 40px; display: block; min-height: 0; }
@@ -487,12 +462,6 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 }
 @media (max-width: 767px) {
   .skills-section { padding: 88px 16px 0; }
-  .hw-title, .hw-list { margin-inline: 16px; }
-  .hw-item { grid-template-columns: 1fr; gap: 14px; padding: 18px 0 38px; }
-  .hw-item h3 { font-size: clamp(30px, 8.8vw, 44px); }
-  .measured { padding: 72px 16px; }
-  .measured dl { gap: 30px 16px; padding-top: 22px; }
-  .measured dd { font-size: clamp(42px, 13vw, 64px); }
   .ab-copy { padding: 56px 16px 80px; }
   .end { --pad: 16px; }
   .end-copy { padding: 80px 16px 12px; }

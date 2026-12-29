@@ -16,7 +16,6 @@ import Demos from "./sections/Demos.jsx";
 import Experience from "./sections/Experience.jsx";
 import Footer from "./sections/Footer.jsx";
 import Hero from "./sections/Hero.jsx";
-import HowIWork from "./sections/HowIWork.jsx";
 import Skills from "./sections/Skills.jsx";
 import Work from "./sections/Work.jsx";
 
@@ -47,7 +46,6 @@ export default function App() {
         <Work />
         <Skills />
         <Experience />
-        <HowIWork />
         <About />
         <Demos />
         <Contact />

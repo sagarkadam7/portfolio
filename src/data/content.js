@@ -30,7 +30,7 @@ export const navLinks = [
   ["Contact", "#contact"],
 ];
 
-export const mobileNavLinks = [...navLinks.slice(0, 3), ["How I work", "#stack"], ...navLinks.slice(3)];
+export const mobileNavLinks = navLinks;
 
 // Every product has a 1280 and a 640 px shot in /img/products. The ones with a public site
 // also have a sharper one and a phone-sized one, captured from the live page.
@@ -161,6 +161,7 @@ export const projects = [
     title: "Call IQ",
     tone: ["#190d23", "#fbeef8"],
     at: "0 0",
+    long: true,
     image: "calliq",
     host: "Call IQ · SageAlpha.ai",
     status: "Live on Azure",
@@ -198,7 +199,7 @@ export const projects = [
   {
     id: "pipeline",
     title: "Automated Media Pipeline",
-    tone: ["#ffffff", "#1d1d1f"],
+    tone: ["#e9e9ec", "#1d1d1f"],
     at: "82% 0",
     picture: "/img/pipeline-yt.webp",
     host: "Script to YouTube",
@@ -293,39 +294,5 @@ export const skillSteps = [
     body: "The tools I use every day to get from an idea to a live product.",
     tools: ["Claude Code", "Cursor", "GitHub Copilot", "v0", "Perplexity", "ChatGPT"],
     proof: { label: "See everything I shipped", href: "#work" },
-  },
-];
-
-// How I lead, and where each one shows.
-export const principles = [
-  {
-    say: "Start with the business problem.",
-    then: "Pick the tech after.",
-    note: "GateSmartX replaced a paper register. Hosts say yes on WhatsApp, so there is no app to install.",
-    proof: { label: "Try the gate", href: "#demos" },
-  },
-  {
-    say: "Make the call, write down why,",
-    then: "and own the result.",
-    note: "Every demo on this page shows the problem, the decision and the safeguard behind it.",
-    proof: { label: "Read the decisions", href: "#demos" },
-  },
-  {
-    say: "Keep clients and teammates in the loop.",
-    then: "Short updates, no surprises.",
-    note: "At Think Health I agree the scope with the business and decide what comes first before I build.",
-    proof: { label: "See the role", href: "#experience" },
-  },
-  {
-    say: "If there’s AI in it, show where answers come from",
-    then: "and what happens when it fails.",
-    note: "The assistant here names the notes it used, and says so when it doesn’t know.",
-    proof: { label: "Try to trip it up", ask: "What is Sagar’s favourite film?" },
-  },
-  {
-    say: "Stay with it from scope to support,",
-    then: "so nothing gets dropped.",
-    note: "I lead six products at Think Health, from the first conversation to keeping them running for clients.",
-    proof: { label: "See them", href: "#work" },
   },
 ];

@@ -1,6 +1,6 @@
 # sagarkadam.in
 
-Portfolio of Sagar Kadam, AI full stack engineer. Live at [www.sagarkadam.in](https://www.sagarkadam.in).
+Portfolio of Sagar Kadam, AI full stack engineer. Live at [sagarkadam.in](https://sagarkadam.in).
 
 ## Worth a look
 

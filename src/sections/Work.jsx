@@ -1,221 +1,142 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import SwapIcon from "../components/SwapIcon.jsx";
 import { projects, smallerBuilds } from "../data/content.js";
 import { openAskAgent } from "../lib/askEvents.js";
-import { prefersReducedMotion } from "../lib/device.js";
-import { scrollToTarget } from "../lib/scroll.js";
+import { useDive } from "./useDive.js";
 import "./work.css";
 
-// A deck. Every card slides in from the side and lands on the ones before it, which stay visible as an edge.
-// Time runs in steps: one step for a card to arrive, then a while to look at it.
-const HOLD = 0.9;
-const LEAD = -0.1; // the first card already looks round the corner while the list is read
-const deck = projects.reduce((cards, project) => {
-  const start = cards.length ? cards.at(-1).end : LEAD;
-  return [...cards, { project, start, land: start + 1, end: start + 1 + HOLD }];
-}, []);
-const LENGTH = deck.at(-1).end;
-const part = (step) => (step / LENGTH).toFixed(5);
-const during = (from, to) => ({ "--from": part(from), "--to": part(to) });
-const look = ({ land, end }) => land + (end - land) * 0.35; // where a card is best seen
+// Three sizes, so you can see what matters: a poster for each big product, a picture for the next four, a line for the rest.
+const posters = projects.filter(({ look }) => look);
+const others = projects.filter(({ look }) => !look);
 
-function Links({ title, live, repo, cta, host }) {
+const src = (name) => `/img/work/${name}.webp`;
+const external = { target: "_blank", rel: "noreferrer" };
+
+// What a screen turns into when you go through it: the colour of the next product.
+const Door = ({ next }) => next && <span className="pj-door" style={{ background: next.look[0] }} />;
+
+function Art({ project, next }) {
+  const { id, screen, phone, things = [] } = project;
   return (
-    <div className="wk-links">
-      {live && (
-        <a href={live} target="_blank" rel="noreferrer">
-          Open {host} <SwapIcon icon={ArrowUpRight} size={18} strokeWidth={2.2} />
-        </a>
+    <div className="pj-art" data-art={id} aria-hidden="true">
+      {screen && (
+        <div className="pj-screen">
+          <img src={src(screen)} srcSet={`${src(`${screen}-860`)} 860w, ${src(screen)} 1680w`} sizes="60vw" alt="" loading="lazy" decoding="async" />
+          <Door next={next} />
+        </div>
       )}
-      {repo && (
-        <a href={repo} target="_blank" rel="noreferrer" aria-label={`${title} code on GitHub`}>
-          Code <SwapIcon icon={ArrowUpRight} size={18} strokeWidth={2.2} />
-        </a>
-      )}
-      {cta?.href && (
-        <a href={cta.href}>
-          {cta.label} <SwapIcon icon={ArrowDown} size={18} strokeWidth={2.2} axis="vertical" />
-        </a>
-      )}
-      {cta?.ask && (
-        <button type="button" onClick={() => openAskAgent(cta.ask)}>
-          {cta.label}
-        </button>
+      {things.map((thing) => (
+        <div key={thing} className={`pj-thing is-${thing}`} data-side={thing === "aed-orange" ? "right" : "left"}>
+          <img src={src(thing)} alt="" loading="lazy" decoding="async" />
+        </div>
+      ))}
+      {phone && (
+        <div className="pj-phone">
+          <img src={src(phone)} alt="" loading="lazy" decoding="async" />
+          <Door next={next} />
+        </div>
       )}
     </div>
   );
 }
 
-// One layout for every product: its name, what it is, the real thing on a screen, and where to open it.
-function Card({ project, start }) {
-  const { title, kind, image, phone, fact, text, stack } = project;
-  const src = `/img/work/${image}`;
+function Poster({ project, next }) {
+  const { title, kind, look, em, ratio = 1.6, fact, text, stack, host, live } = project;
   return (
-    <div className="wk-in">
-      <div className="wk-name">
-        <h3>{title}</h3>
-        <p>{kind}</p>
-      </div>
-      <div className="wk-set" data-solo={!phone || undefined} aria-hidden="true">
-        <div className="wk-computer scrub" style={during(start + 0.3, start + 1.1)}>
-          <img src={`${src}.webp`} srcSet={`${src}-860.webp 860w, ${src}.webp 1680w`} sizes="(max-aspect-ratio: 1/1) 110vw, 60vw" width="1680" height="1050" alt="" loading="lazy" decoding="async" />
-        </div>
-        {phone && (
-          <div className="wk-phone scrub" style={during(start + 0.4, start + 1.2)}>
-            <img src={`${src}-phone.webp`} width="560" height="1212" alt="" loading="lazy" decoding="async" />
-          </div>
-        )}
-      </div>
-      <div className="wk-say">
-        <p className="wk-fact">
-          {fact[0] && <b>{fact[0]}</b>} {fact[1]}
+    <article className="pj-scene pj-card" style={{ "--bg": look[0], "--fg": look[1], "--name-ink": look[2] ?? look[1], "--em": em, "--ratio": ratio }}>
+      <div className="pj-in">
+        <p className="pj-kind">{kind}</p>
+        <h3 className="pj-name">{title}</h3>
+        <Art project={project} next={next} />
+        <p className="pj-fact">
+          <b>{fact[0]}</b> {fact[1]}
         </p>
-        <p>{text}</p>
-        <p className="wk-stack">{stack}</p>
-        <Links {...project} />
+        <div className="pj-say">
+          <p>{text}</p>
+          <p className="pj-stack">{stack}</p>
+          <a className="pj-open" href={live} {...external}>
+            Open <span>{host}</span> <SwapIcon icon={ArrowUpRight} size={18} strokeWidth={2.2} />
+          </a>
+        </div>
       </div>
-    </div>
+    </article>
+  );
+}
+
+function Tile({ project }) {
+  const { id, title, kind, image, text, stack, live } = project;
+  const link = live ? { href: live, ...external } : { href: "#contact" };
+  return (
+    <li id={`work-${id}`}>
+      <a className="pj-tile" {...link}>
+        <span className="pj-shot">
+          <img src={src(`${image}-860`)} width="860" height="538" alt="" loading="lazy" decoding="async" />
+        </span>
+        <h4>
+          {title} <SwapIcon icon={ArrowUpRight} size={22} strokeWidth={2} />
+        </h4>
+        <p className="pj-what">{kind}</p>
+        <p>{text}</p>
+        <p className="pj-stack">{stack}</p>
+      </a>
+    </li>
   );
 }
 
 export default function Work() {
-  const rootRef = useRef(null);
-  const [top, setTop] = useState(null); // the card on top, once the deck is moving
-
-  useEffect(() => {
-    if (prefersReducedMotion()) return undefined;
-    const root = rootRef.current;
-    const track = root.querySelector(".wk-track");
-    const abort = new AbortController();
-    const { signal } = abort;
-    const start = () => track.getBoundingClientRect().top + window.scrollY;
-    const place = (k) => start() + (look(deck[k]) / LENGTH) * (track.offsetHeight - window.innerHeight);
-
-    // Cards that are fully covered, or not here yet, are not drawn.
-    let frame = 0;
-    const read = () => {
-      frame = 0;
-      const step = (-track.getBoundingClientRect().top / (track.offsetHeight - window.innerHeight)) * LENGTH;
-      setTop(deck.findLastIndex(({ land }) => step >= land - 0.14));
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", schedule, { signal, passive: true });
-    window.addEventListener("resize", schedule, { signal });
-
-    root.addEventListener("focusin", ({ target }) => {
-      const card = target.closest("[data-card]");
-      if (card && !target.closest(".wk-edge") && target.matches(":focus-visible")) scrollToTarget(place(+card.dataset.card));
-    }, { signal });
-    root.addEventListener("click", ({ target }) => {
-      const edge = target.closest(".wk-edge");
-      if (edge) scrollToTarget(place(+edge.closest("[data-card]").dataset.card));
-    }, { signal });
-
-    track.addEventListener("wheel", (event) => {
-      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
-      event.preventDefault();
-      window.scrollBy({ top: event.deltaX, behavior: "instant" });
-    }, { signal, passive: false });
-
-    let grab = null;
-    let pushed = false;
-    let settle = 0;
-    // While a finger pushes the cards sideways, the resting points (see styles.css) must not pull back.
-    const free = (on) => {
-      clearTimeout(settle);
-      const set = () => document.documentElement.classList.toggle("is-pushed", on);
-      if (on) set();
-      else settle = setTimeout(set, 900);
-    };
-    track.addEventListener("pointerdown", (event) => {
-      pushed = false;
-      if (event.pointerType !== "mouse") grab = { x: event.clientX, from: window.scrollY };
-    }, { signal });
-    track.addEventListener("pointermove", (event) => {
-      if (!grab) return;
-      const across = event.clientX - grab.x;
-      if (!pushed && Math.abs(across) > 10) {
-        pushed = true;
-        free(true);
-      }
-      if (pushed) window.scrollTo({ top: grab.from - across, behavior: "instant" });
-    }, { signal });
-    track.addEventListener("pointerup", (event) => {
-      if (!grab) return;
-      const push = Math.sign(grab.x - event.clientX);
-      grab = null;
-      if (!pushed) return;
-      free(false);
-      const stops = [start(), ...deck.map((_, k) => place(k))];
-      const next = push > 0 ? stops.find((stop) => stop > window.scrollY + 4) : stops.reverse().find((stop) => stop < window.scrollY - 4);
-      if (next !== undefined) scrollToTarget(next);
-    }, { signal });
-    // The browser takes over when the finger goes up or down instead.
-    track.addEventListener("pointercancel", () => {
-      grab = null;
-      if (pushed) free(false);
-    }, { signal });
-    // The end of a sideways push is not a tap on what lies underneath.
-    track.addEventListener("click", (event) => pushed && (event.preventDefault(), event.stopPropagation()), { signal, capture: true });
-    return () => {
-      abort.abort();
-      clearTimeout(settle);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  const state = (k) => (top === null ? undefined : k < top ? "under" : k > top + 1 ? "away" : "here");
-
+  const trackRef = useRef(null);
+  useDive(trackRef);
   return (
-    <section ref={rootRef} id="work" className="wk">
-      <div className="wk-track" data-scrub="pin" style={{ "--steps": LENGTH }}>
-        <span className="wk-mark rest" style={{ "--at": 0 }} />
-        {deck.map((card) => (
-          <span key={card.project.id} id={`work-${card.project.id}`} className="wk-mark rest" style={{ "--at": part(look(card)) }} />
+    <section id="work" className="pj">
+      <div ref={trackRef} className="pj-dive" style={{ "--count": posters.length }}>
+        <span className="pj-mark rest" style={{ "--k": 0 }} />
+        {posters.map(({ id }, k) => (
+          <span key={id} id={`work-${id}`} className="pj-mark rest" style={{ "--k": k + 1 }} />
         ))}
-        <div className="wk-stage">
-          <div className="wk-open">
-            <h2 className="section-title wk-title">Real products. Go&nbsp;and open&nbsp;them.</h2>
-            <ol className="wk-list">
-              {projects.map(({ id, title, kind }) => (
-                <li key={id}>
-                  <a href={`#work-${id}`}>
-                    <b>{title}</b> <span>{kind}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-          {deck.map(({ project, start, land }, k) => (
-            <article key={project.id} className="wk-card scrub" data-card={k} data-state={state(k)} style={{ "--k": k, "--bg": project.tone[0], "--fg": project.tone[1], ...during(start, land) }}>
-              {k < deck.length - 1 && (
-                <button type="button" className="wk-edge" tabIndex={-1} aria-hidden="true">
-                  <span>{project.title}</span>
-                </button>
-              )}
-              <Card project={project} start={start} />
-            </article>
+        <div className="pj-stage">
+          <header className="pj-scene pj-head">
+            <h2 className="section-title">Real products. Go&nbsp;and open&nbsp;them.</h2>
+            <div className="pj-screen" aria-hidden="true">
+              <Door next={posters[0]} />
+            </div>
+          </header>
+          {posters.map((project, k) => (
+            <Poster key={project.id} project={project} next={posters[k + 1]} />
           ))}
         </div>
       </div>
-      <p className="wk-small">
-        And four small ones:{" "}
-        {smallerBuilds.map(({ title, live, ask }) =>
-          ask ? (
-            <button key={title} type="button" onClick={() => openAskAgent(ask)}>
-              {title}
-            </button>
-          ) : (
-            <a key={title} href={live} target="_blank" rel="noreferrer">
-              {title}
-            </a>
-          ),
-        )}
-      </p>
+
+      <div className="pj-more">
+        <h3>And four more.</h3>
+        <ul className="pj-tiles">
+          {others.map((project) => (
+            <Tile key={project.id} project={project} />
+          ))}
+        </ul>
+        <ul className="pj-lines">
+          {smallerBuilds.map(({ title, text, live, ask }) => {
+            const inside = (
+              <>
+                <b>{title}</b> <span>{text}</span> <SwapIcon icon={ArrowUpRight} size={20} strokeWidth={2} />
+              </>
+            );
+            return (
+              <li key={title}>
+                {ask ? (
+                  <button type="button" onClick={() => openAskAgent(ask)}>
+                    {inside}
+                  </button>
+                ) : (
+                  <a href={live} {...external}>
+                    {inside}
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

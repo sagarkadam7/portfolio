@@ -8,7 +8,7 @@ import { setScroller } from "./scroll.js";
 export function useSmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion() || !hasFinePointer()) return undefined;
-    const lenis = new Lenis({ lerp: 0.105 });
+    const lenis = new Lenis({ lerp: 0.085 });
     let frame = 0;
     const tick = (time) => {
       lenis.raf(time);

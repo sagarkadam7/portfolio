@@ -1,9 +1,9 @@
 /* Where I've been: one pile of pictures, and the name of each place opening around it. */
 .xp { --round: 24px; position: relative; background: #ffffff; color: #1d1d1f; }
-.xp-title { max-width: 11ch; padding: clamp(88px, 11vw, 190px) 40px clamp(36px, 5vw, 84px); }
+.xp-title { padding: clamp(88px, 11vw, 190px) 40px clamp(36px, 5vw, 84px); }
 .xp-place { position: relative; }
 .xp-sheet { border-radius: var(--round) var(--round) 0 0; background: var(--bg); color: var(--fg); }
-.xp-sheet h3 { margin: 0; font-size: var(--fs); font-weight: 500; line-height: 0.92; letter-spacing: -0.055em; white-space: nowrap; }
+.xp-sheet h3 { margin: 0; font-size: var(--fs); font-weight: 600; line-height: 0.92; letter-spacing: -0.055em; white-space: nowrap; }
 .xp-sheet h3 span { display: block; }
 .xp-sheet p { margin: 0; }
 .xp-role { font-size: clamp(17px, 1.35vw, 28px); line-height: 1.35; letter-spacing: -0.015em; }
@@ -47,7 +47,7 @@
 /* ---------- the pile. Without movement the places simply follow each other. ---------- */
 .xp .scrub { animation: none; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .xp-track { position: relative; --step: 50svh; height: calc(100svh + var(--steps) * var(--step)); view-timeline: --scrub block; }
+  .xp-track { position: relative; --step: 50svh; height: calc(100svh + var(--steps) * var(--step)); }
   .xp-mark { position: absolute; width: 1px; height: 1px; top: calc(var(--at) * (100% - 100svh)); }
   .xp-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
   .xp-place { position: static; }
@@ -58,10 +58,7 @@
   .xp-print.scrub { --kf: xp-drop; }
   .xp-sheet h3 .scrub { --kf: xp-open; --by: 46%; }
   .xp-sheet h3 .scrub[data-side="right"] { --by: -46%; }
-  .xp .scrub { animation: var(--kf) 1s cubic-bezier(0.3, 0.1, 0.25, 1) both paused; animation-delay: calc((var(--t, 0) - var(--from, 0)) / (var(--to, 1) - var(--from, 0)) * -1s); }
-  @supports (animation-timeline: view()) {
-    .xp .scrub { animation-duration: auto; animation-delay: 0s; animation-play-state: running; animation-timeline: --scrub; animation-range: contain calc(var(--from) * 100%) contain calc(var(--to) * 100%); }
-  }
+  .xp .scrub { animation: var(--kf) 1s cubic-bezier(0.3, 0.1, 0.25, 1) both paused; animation-delay: calc((var(--t, 0) - var(--from, 0)) / (var(--to, 1) - var(--from, 0)) * -1s); animation-timeline: auto; will-change: transform; }
 }
 @keyframes xp-up { from { transform: translate3d(0, 101%, 0); } to { transform: none; } }
 @keyframes xp-drop { from { transform: translate3d(0, 120svh, 0) rotate(2deg); } to { transform: none; } }

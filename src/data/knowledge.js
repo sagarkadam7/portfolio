@@ -112,7 +112,7 @@ export const KNOWLEDGE = [
     when: /\b(best|favou?rite|proud\w*|biggest|top|all|other|your|what|which) (of )?(your |the )?(projects?|products?|work|apps?|achievements?)\b(?!.*\b(gate|aed|call|cpr|media|interview|react|hotels?)\b)|\b(proud)\b|what (have|did|else) you (built|build|made|make|shipped?)|what (have you|else did you) (built|build|made|shipped)/i,
     keywords:
       "products product projects project apps built shipped list examples everything achievement achievements",
-    text: "Start with GateSmartX, which checks visitors in at 10 five-star hotels. Then AED SmartX with 10,000+ accounts, AED Inspect, ActionReadyX, CPRSeekho and thinkhealth.in, all at Think Health. I also built Call IQ at SageAlpha, and an AI mock interview and a media pipeline of my own. Most have a card on this page with a link to open them.",
+    text: "Start with GateSmartX, which checks visitors in at 10 five-star hotels. Then AED SmartX with 5,000+ accounts, AED Inspect, ActionReadyX, CPRSeekho and thinkhealth.in, all at Think Health. I also built Call IQ at SageAlpha, and an AI mock interview and a media pipeline of my own. Most have a card on this page with a link to open them.",
   },
   {
     id: "gatesmartx",
@@ -133,7 +133,7 @@ export const KNOWLEDGE = [
     when: /\bwhat('s| is| are) (an? )?(aeds?|defibrillators?)\b(?! (smart|inspect))|\b(which|what|your|big|any) (hotels?|clients?|customers?|brands?)\b/i,
     keywords:
       "aed smartx marriott hyatt oberoi clients customers platform saas program management defibrillator device devices supplies expiry alerts training certification compliance dashboard",
-    text: "An AED is the machine that restarts a heart, and it's useless if its battery or pads are dead. AED SmartX tells a company which ones need checking, what is about to expire and who is trained. Marriott, Hyatt and Oberoi use it, and more than 10,000 accounts are registered: aedsmartx.com.",
+    text: "An AED is the machine that restarts a heart, and it's useless if its battery or pads are dead. AED SmartX tells a company which ones need checking, what is about to expire and who is trained. Marriott, Hyatt and Oberoi use it, and more than 5,000 accounts are registered: aedsmartx.com.",
   },
   {
     id: "aed-inspect",

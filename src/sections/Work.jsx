@@ -4,6 +4,7 @@ import SwapIcon from "../components/SwapIcon.jsx";
 import { projects, smallerBuilds } from "../data/content.js";
 import { openAskAgent } from "../lib/askEvents.js";
 import { useDive } from "./useDive.js";
+import { useRise } from "./useRise.js";
 import "./work.css";
 
 // Three sizes, so you can see what matters: a poster for each big product, a picture for the next four, a line for the rest.
@@ -64,22 +65,60 @@ function Poster({ project, next }) {
   );
 }
 
-function Tile({ project }) {
-  const { id, title, kind, image, text, stack, live } = project;
-  const link = live ? { href: live, ...external } : { href: "#contact" };
+// Half a poster: the name, what it is, and the real screen coming up from below as you scroll.
+function Panel({ project }) {
+  const { id, title, kind, image, phone, tone, text, stack, live } = project;
+  const Box = live ? "a" : "div"; // nothing to open yet
   return (
-    <li id={`work-${id}`}>
-      <a className="pj-tile" {...link}>
-        <span className="pj-shot">
-          <img src={src(`${image}-860`)} width="860" height="538" alt="" loading="lazy" decoding="async" />
-        </span>
-        <h4>
-          {title} <SwapIcon icon={ArrowUpRight} size={22} strokeWidth={2} />
-        </h4>
+    <li id={`work-${id}`} className="pj-half" data-kind={phone ? "phone" : "screen"} style={{ "--bg": tone[0], "--fg": tone[1] }}>
+      <Box {...(live && { href: live, ...external })}>
+        <h4>{title}</h4>
+        {live && (
+          <span className="pj-go" aria-hidden="true">
+            <SwapIcon icon={ArrowUpRight} size={24} strokeWidth={2} />
+          </span>
+        )}
         <p className="pj-what">{kind}</p>
-        <p>{text}</p>
-        <p className="pj-stack">{stack}</p>
-      </a>
+        <p>
+          {text} <span>{stack}</span>
+        </p>
+        <div className="pj-rise">
+          <img src={src(phone ?? image)} alt="" loading="lazy" decoding="async" />
+        </div>
+      </Box>
+    </li>
+  );
+}
+
+function Small({ title, text, image, steps, live, ask }) {
+  const inside = (
+    <>
+      {image ? (
+        <img src={src(image)} width="1000" height="625" alt="" loading="lazy" decoding="async" />
+      ) : (
+        <span className="pj-steps">
+          {steps.map((step) => (
+            <span key={step}>{step}</span>
+          ))}
+        </span>
+      )}
+      <b>
+        {title} <SwapIcon icon={ArrowUpRight} size={22} strokeWidth={2} />
+      </b>
+      <span>{text}</span>
+    </>
+  );
+  return (
+    <li>
+      {ask ? (
+        <button type="button" onClick={() => openAskAgent(ask)}>
+          {inside}
+        </button>
+      ) : (
+        <a href={live} {...external}>
+          {inside}
+        </a>
+      )}
     </li>
   );
 }
@@ -87,6 +126,8 @@ function Tile({ project }) {
 export default function Work() {
   const trackRef = useRef(null);
   useDive(trackRef);
+  const halvesRef = useRef(null);
+  useRise(halvesRef);
   return (
     <section id="work" className="pj">
       <div ref={trackRef} className="pj-dive" style={{ "--count": posters.length }}>
@@ -109,32 +150,16 @@ export default function Work() {
 
       <div className="pj-more">
         <h3>And four more.</h3>
-        <ul className="pj-tiles">
+        <ul className="pj-halves" ref={halvesRef}>
           {others.map((project) => (
-            <Tile key={project.id} project={project} />
+            <Panel key={project.id} project={project} />
           ))}
         </ul>
-        <ul className="pj-lines">
-          {smallerBuilds.map(({ title, text, live, ask }) => {
-            const inside = (
-              <>
-                <b>{title}</b> <span>{text}</span> <SwapIcon icon={ArrowUpRight} size={20} strokeWidth={2} />
-              </>
-            );
-            return (
-              <li key={title}>
-                {ask ? (
-                  <button type="button" onClick={() => openAskAgent(ask)}>
-                    {inside}
-                  </button>
-                ) : (
-                  <a href={live} {...external}>
-                    {inside}
-                  </a>
-                )}
-              </li>
-            );
-          })}
+        <h3 className="pj-last">Smaller, but they work.</h3>
+        <ul className="pj-small">
+          {smallerBuilds.map((build) => (
+            <Small key={build.title} {...build} />
+          ))}
         </ul>
       </div>
     </section>

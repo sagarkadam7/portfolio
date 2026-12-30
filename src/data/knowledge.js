@@ -203,8 +203,8 @@ export const KNOWLEDGE = [
     id: "web-projects",
     title: "React projects",
     section: "#work",
-    keywords: "commerce ecommerce storefront shop learning platform vercel small smaller",
-    text: "I also made React Commerce, a small shop; Projects List, an index of my code and demos; and a Learning Platform. All three are live and the code is public.",
+    keywords: "commerce ecommerce storefront shop cab cabs taxi booking vercel small smaller",
+    text: "I also made SB Cabs, where you book a cab from Pune in three steps and it goes out on WhatsApp, and React Commerce, a small shop with a working cart. Both are live and the code is public.",
   },
   {
     id: "ai-stack",

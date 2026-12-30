@@ -387,8 +387,8 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 }
 
 /* ---------- headlines: one voice, one colour, big ---------- */
-.section-title { font-size: clamp(42px, 6.4vw, 150px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
-@media (max-width: 767px) { .section-title { font-size: clamp(42px, 12.4vw, 60px); line-height: 0.98; } }
+.section-title { font-size: clamp(44px, min(8.4vw, 17svh), 210px); font-weight: 600; line-height: 0.92; letter-spacing: -0.055em; text-wrap: balance; }
+@media (max-width: 767px) { .section-title { font-size: clamp(44px, 14.8vw, 96px); } .end-title { font-size: min(12.4vw, 84px); } }
 
 /* ---------- skills ---------- */
 .skills-section { position: relative; overflow: clip; background: #ffffff; padding: clamp(96px, 12vw, 200px) 40px 0; color: #1d1d1f; }
@@ -400,7 +400,8 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .end :focus-visible, .end-footer :focus-visible { outline-color: #ffffff; }
 .end-copy { position: relative; z-index: 2; padding: clamp(80px, 11svh, 150px) 40px calc(23svh + 60px); pointer-events: none; }
 .end-copy :is(a, button) { pointer-events: auto; }
-.end-title { max-width: 8.4em; font-size: clamp(48px, 6.4vw, 150px); }
+.end-title { max-width: 7.4em; }
+@media (min-width: 768px) { .end-title { font-size: clamp(48px, min(7.2vw, 14svh), 180px); } }
 .end-say { max-width: 34ch; margin: clamp(18px, 2vw, 34px) 0 0; color: #c7c7cc; font-size: clamp(18px, 1.4vw, 29px); line-height: 1.4; }
 .end-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: clamp(22px, 3svh, 44px); }
 .end-mail a { font-size: clamp(22px, 2.7vw, 58px); font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: rgba(255, 255, 255, 0.4); transition: text-decoration-color 0.3s; }
@@ -446,12 +447,13 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   html { scroll-snap-type: y proximity; }
   /* Held upright, even a hard flick stops at the next card instead of running past it. */
   @media (orientation: portrait) { html { scroll-snap-type: y mandatory; } }
-  html.is-pushed.is-pushed, html:has(.qa-own input:focus) { scroll-snap-type: none; }
+  html:has(.qa-own input:focus) { scroll-snap-type: none; }
   .rest { scroll-snap-align: start; scroll-snap-stop: always; }
   .hero { scroll-snap-align: start; }
   .xp-title, .qa, .end-copy { scroll-snap-align: start; scroll-snap-stop: always; }
-  .wk-small, .end-footer { scroll-snap-align: end; scroll-snap-stop: always; }
-  .wk-small { scroll-margin-bottom: 96px; }
+  .end-footer { scroll-snap-align: end; scroll-snap-stop: always; }
+  /* Taller than the screen, so it scrolls freely once it is reached. */
+  .pj-more { scroll-snap-align: start; scroll-snap-stop: always; }
   .skills-title { scroll-snap-align: start; scroll-margin-top: 128px; }
   .sk-step { scroll-snap-align: center; scroll-snap-stop: always; }
   @media (max-width: 767px) { .skills-title { scroll-margin-top: 88px; } }
@@ -460,5 +462,5 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   @media (max-height: 780px) and (max-width: 639px) and (orientation: portrait) { .sk-step { scroll-margin-top: 40svh; } }
   @media (max-height: 640px) and (max-width: 639px) and (orientation: portrait) { .sk-step { scroll-margin-top: 34svh; } }
   /* Shorter ways between the cards: one flick, one card. */
-  .wk .wk-track, .xp .xp-track { --step: 30svh; }
+  .xp .xp-track { --step: 30svh; }
 }

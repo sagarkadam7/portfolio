@@ -1,136 +1,169 @@
-/* Work: a deck of products. Cards come in from the side and land on each other.
-   Nothing inside a card reaches past it, so the cards need no clipping: that is what keeps the deck at full speed. */
-.wk { position: relative; background: #ffffff; color: #1d1d1f; }
-.wk-open { padding: 88px 16px 24px; }
-.wk h3 { margin: 0; font-weight: 500; }
-.wk-card { --edge: 0px; position: relative; margin: 0 8px 12px; border-radius: 20px; background: var(--bg); color: var(--fg); container-type: inline-size; }
-.wk-card :focus-visible { outline-color: currentColor; }
-.wk-edge { display: none; }
+/* Work. A poster for each big product: what it is, its name as large as it goes, the thing itself in front of it.
+   Then four with a picture, then four in one line each. */
+.pj { position: relative; background: #ffffff; color: #1d1d1f; }
+.pj h3, .pj h4, .pj p, .pj ul { margin: 0; }
+.pj ul { padding: 0; list-style: none; }
+.pj-head { padding: 88px 16px 28px; }
 
-/* Everything I built, on one screen, before the cards begin. */
-.wk-list { list-style: none; margin: clamp(18px, 3.4svh, 40px) 0 0; padding: 0; }
-.wk-list li { border-top: 1px solid #dcdce0; }
-.wk-list a { display: block; padding: clamp(6px, 1.05svh, 12px) 0; text-decoration: none; }
-.wk-list b { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
-.wk-list span { display: block; color: #55555b; font-size: 14.5px; line-height: 1.3; }
-@media (hover: hover) { .wk-list a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
+/* ---------- a poster ---------- */
+.pj-dive { --gap: 6px; --card: max(calc(100svh - 2 * var(--gap)), 560px); position: relative; }
+.pj-mark { position: absolute; bottom: calc((var(--count) - var(--k) + 1) * (var(--card) + var(--gap)) + var(--gap)); width: 1px; height: 1px; }
+.pj-mark:first-child { top: 0; }
+.pj-door, .pj-head .pj-screen { display: none; }
+.pj-card { position: relative; height: var(--card); margin: 0 var(--gap) var(--gap); border-radius: 26px; background: var(--bg); color: var(--fg); container-type: inline-size; }
+.pj-card :focus-visible { outline-color: currentColor; }
+.pj-in { position: relative; display: flex; height: 100%; flex-direction: column; padding: 24px 16px 92px; }
+.pj-kind { font-size: 18.5px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
+.pj .pj-name { margin-top: 8px; font-size: calc((100cqw - 34px) / var(--em)); font-weight: 600; line-height: 0.9; letter-spacing: -0.055em; text-align: center; white-space: nowrap; color: var(--name-ink); }
 
-.wk-in { display: flex; min-height: 620px; flex-direction: column; padding: 24px 18px 20px; }
-.wk-name h3 { font-size: clamp(34px, 12.4cqw, 76px); line-height: 0.96; letter-spacing: -0.05em; text-wrap: balance; }
-.wk-name p { max-width: 26ch; margin: 10px 0 0; font-size: clamp(19px, 5.4cqw, 34px); line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
-.wk-say p { max-width: 42ch; margin: 6px 0 0; font-size: 16.5px; line-height: 1.42; text-wrap: pretty; }
-.wk .wk-fact { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
-.wk-fact b { font-weight: 600; }
-.wk .wk-stack { font-size: 14px; opacity: 0.8; }
-.wk-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; font-size: 17px; font-weight: 600; }
-.wk-links :is(a, button) { display: inline-flex; min-height: 48px; align-items: center; gap: 7px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; white-space: nowrap; }
+/* Everything in the picture is measured against the picture. */
+.pj-art { position: relative; z-index: 1; min-height: 0; flex: 1; margin: -0.6cqw 0 16px; container-type: size; }
+.pj-art img { display: block; max-width: none; }
+.pj-screen, .pj-phone { position: absolute; overflow: hidden; border: solid #0a0a0b; background: #0a0a0b; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 30px 60px -18px rgba(0, 0, 0, 0.45); }
+.pj-screen img, .pj-phone img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.pj-screen { display: none; }
+.pj-phone { top: 0; left: 50%; height: 100cqh; aspect-ratio: 0.47; margin-left: calc(100cqh * -0.235); border-width: 5px; border-radius: 28px; }
+.pj-thing { position: absolute; z-index: 1; }
+.pj-thing img { width: 118%; height: auto; margin: -9%; }  /* the picture has its own shadow around it */
+.is-aed-orange { right: 0; bottom: -2cqh; width: min(33cqw, 40cqh); }
+.is-aed-green { bottom: -3cqh; left: -2cqw; width: min(44cqw, 52cqh); }
+.is-aed-blue { bottom: 0; left: -1cqw; width: min(66cqw, 82cqh); }
+[data-art="aed-inspect"] .pj-phone { right: 1cqw; left: auto; margin: 0; }
 
-/* The product itself: a computer, and a phone standing in front of it. */
-.wk-set { position: relative; min-height: 0; flex: 1; margin: clamp(12px, 2.4svh, 26px) -18px clamp(12px, 2.2svh, 24px); container-type: size; }
-.wk-set > div { position: absolute; overflow: hidden; border: solid #08090a; background: #08090a; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 60px -20px rgba(0, 0, 0, 0.5); transform-origin: 50% 100%; }
-.wk-set img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 0 0; }
-.wk-computer { --kf: wk-stand; inset: 0 0 9cqh 24cqw; border-width: 6px 0 6px 6px; border-radius: 13px 0 0 13px; }
-.wk-phone { --kf: wk-step; bottom: 0; left: 18px; height: min(88cqh, 92cqw); aspect-ratio: 390 / 844; border-width: 5px; border-radius: 26px; }
-.wk-set[data-solo] .wk-computer { inset: 0 0 0 18px; }
+.pj .pj-fact { display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.pj-fact b { font-size: 46px; font-weight: 450; line-height: 0.9; letter-spacing: -0.035em; }
+.pj-say p { margin-top: 10px; font-size: 16.5px; line-height: 1.38; letter-spacing: -0.005em; text-wrap: pretty; }
+.pj-say .pj-stack { display: none; }
+.pj-open { display: inline-flex; min-height: 50px; align-items: center; gap: 0.32em; margin-top: 14px; padding: 0 22px; border-radius: 99px; background: var(--fg); color: var(--bg); font-size: 17px; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; }
 
-.wk-small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0; padding: 20px 16px 8px; font-size: 17px; }
-.wk-small :is(a, button) { display: inline-flex; min-height: 48px; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
-
-/* Short phones: the whole list still fits on one screen, and one screen is enough on a card. */
-@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
-  .wk .wk-title { font-size: clamp(27px, 9vw, 36px); }
-  .wk-list { margin-top: 12px; }
-  .wk-list a { padding: 4px 0; }
-  .wk-list b { font-size: 16.5px; }
-  .wk-list span { font-size: 13.5px; }
-}
-@container (max-height: 240px) and (max-width: 460px) {
-  .wk-phone { display: none; }
-  .wk-set:not([data-solo]) .wk-computer { inset: 0 0 0 18px; }
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .pj-in { padding-top: 16px; }
+  .pj-fact b { font-size: 36px; }
+  .pj .pj-fact { font-size: 16.5px; }
+  .pj-say p { margin-top: 7px; font-size: 15px; line-height: 1.32; }
+  .pj-open { min-height: 46px; margin-top: 10px; }
+  .pj-art { margin-bottom: 12px; }
 }
 @media (min-width: 700px) and (max-aspect-ratio: 1/1) {
-  .wk-list a { padding: 14px 0; }
-  .wk-list b { font-size: 26px; font-weight: 500; }
-  .wk-list span, .wk-say p, .wk .wk-stack { font-size: 19px; }
-  .wk .wk-fact { font-size: 23px; }
-  .wk-links { font-size: 20px; }
+  .pj-in { padding: 44px 40px 116px; }
+  .pj .pj-name { font-size: calc((100cqw - 92px) / var(--em)); }
+  .pj-kind { font-size: 32px; }
+  .pj-fact b { font-size: 84px; }
+  .pj .pj-fact { font-size: 28px; }
+  .pj-say p { max-width: 44ch; font-size: 21px; }
+  .pj-open { min-height: 60px; font-size: 21px; }
 }
 
-/* ---------- wider than tall ---------- */
+/* ---------- wider than tall: what it is, the name, and the screen between a figure and a few words ---------- */
 @media (min-aspect-ratio: 1/1) {
-  .wk-open { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding: clamp(60px, 9vw, 170px) 40px 40px; }
-  .wk-title { max-width: 9ch; }
-  .wk-list { margin: 0; }
-  .wk-list li:last-child { border-bottom: 1px solid #dcdce0; }
-  .wk-list a { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: clamp(7px, 1.75svh, 24px) 0; }
-  .wk-list b { font-size: clamp(19px, min(1.75vw, 3.6svh), 40px); font-weight: 500; letter-spacing: -0.03em; }
-  .wk-list span { font-size: clamp(14.5px, 1.05vw, 22px); }
-  .wk-card { margin: 0 16px 16px; border-radius: 24px; }
-  .wk-in { display: grid; min-height: 640px; grid-template: auto minmax(0, 1fr) / minmax(0, 33cqw) minmax(0, 1fr); gap: 0 3.4cqw; padding: clamp(18px, 6.4svh, 76px) 0 0 clamp(20px, 2.4vw, 60px); }
-  .wk-name h3 { font-size: clamp(30px, min(5.4cqw, 13svh), 130px); }
-  .wk-name p { max-width: 20ch; margin-top: clamp(8px, 2.2svh, 24px); font-size: clamp(18px, min(1.9cqw, 4.2svh), 46px); }
-  .wk-say { grid-area: 2 / 1; align-self: end; padding-bottom: clamp(12px, 4.6svh, 54px); }
-  .wk-say p { font-size: clamp(15px, 1.15vw, 25px); }
-  .wk .wk-fact { margin-bottom: clamp(6px, 1.6svh, 18px); font-size: clamp(16px, 1.3vw, 28px); font-weight: 500; }
-  .wk-fact b { display: block; margin-left: -0.04em; font-size: clamp(34px, min(5cqw, 11svh), 120px); font-weight: 400; line-height: 0.95; letter-spacing: -0.05em; }
-  .wk .wk-stack { font-size: clamp(14px, 0.9vw, 19px); }
-  .wk-links { font-size: clamp(16px, 1.2vw, 25px); }
-  .wk-set { grid-area: 1 / 2 / 3; margin: 0; }
-  .wk-computer, .wk-set[data-solo] .wk-computer { inset: auto 0 0 auto; width: min(100cqw, 150cqh); height: auto; aspect-ratio: 1.62; border-width: 10px 0 0 10px; border-radius: 20px 0 24px; }
-  .wk-phone { bottom: 0; left: auto; right: 3.4cqw; height: min(60cqh, 48cqw); border-width: 7px 7px 0; border-radius: 34px 34px 0 0; }
-  .wk-small { padding: 20px 40px 0; font-size: clamp(17px, 1.3vw, 20px); }
+  .pj-head { padding: clamp(80px, 10vw, 200px) 40px clamp(28px, 3vw, 60px); }
+  .pj-dive { --gap: 12px; }
+  .pj-card { border-radius: 30px; }
+  .pj-in {
+    --pad: clamp(24px, 2.6cqw, 64px);
+    --kind: clamp(19px, 3.5svh, 46px);
+    --name: min(calc((100cqw - 2 * var(--pad)) / var(--em)), 46svh);
+    --top: calc(4.6svh + var(--kind) * 1.2 + 1.4svh + var(--name) * 0.62);
+    --tall: max(calc(var(--card) - var(--top)), 240px);
+    --wide: min(58cqw, calc(var(--tall) * var(--ratio)));
+    --side: min(calc((100cqw - var(--wide)) / 2 - var(--pad) - 2.4cqw), 25cqw);
+    display: block; padding: 4.6svh 0 0;
+  }
+  .pj-kind { font-size: var(--kind); letter-spacing: -0.035em; }
+  .pj .pj-name { margin-top: 1.4svh; font-size: var(--name); line-height: 0.74; }
+  .pj-art { position: absolute; bottom: 0; left: calc(50% - var(--wide) / 2); width: var(--wide); height: var(--tall); margin: 0; }
+  .pj-screen { inset: 0; display: block; border-width: 11px 11px 0; border-radius: 26px 26px 0 0; box-shadow: none; }  /* a shadow would fall out of the card */
+  .pj-phone { top: auto; right: 2.5cqw; bottom: 0; left: auto; height: 72cqh; margin: 0; aspect-ratio: 0.5; border-width: 7px 7px 0; border-radius: 34px 34px 0 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16); }
+  :is([data-art="aedsmartx"], [data-art="actionreadyx"]) .pj-phone { display: none; }
+  .is-aed-orange { right: -1cqw; bottom: 5cqh; width: 25cqw; }
+  .is-aed-green { bottom: 5cqh; left: -1cqw; width: 32cqw; }
+  .is-aed-blue { bottom: 5cqh; left: 1cqw; width: min(66cqw, 102cqh); }
+  [data-art="aed-inspect"] .pj-phone { right: 5cqw; height: 96cqh; }
+
+  .pj .pj-fact, .pj-say { position: absolute; z-index: 2; bottom: clamp(20px, 4.8svh, 56px); width: var(--side); }
+  .pj .pj-fact { left: var(--pad); display: block; font-size: clamp(16px, 1.35cqw, 30px); }
+  .pj-fact b { display: block; margin-bottom: 0.12em; margin-left: -0.05em; font-size: clamp(38px, 4.9cqw, 116px); font-weight: 450; }
+  .pj-say { right: var(--pad); }
+  .pj-say p { margin-top: 0; font-size: clamp(15px, 1.12cqw, 24px); line-height: 1.4; }
+  .pj-say .pj-stack { display: block; margin-top: 0.7em; font-size: clamp(14px, 0.9cqw, 19px); opacity: 0.78; }
+  .pj-open { margin-top: clamp(12px, 2svh, 24px); padding: 0 clamp(16px, 1.3cqw, 28px); font-size: clamp(15px, 1.05cqw, 22px); }
 }
+
+/* A tablet held sideways: the side columns are narrow. */
+@media (min-aspect-ratio: 1/1) and (max-width: 1180px) { .pj-open > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* A phone held sideways. */
 @media (min-aspect-ratio: 1/1) and (max-height: 520px) {
-  .wk .wk-title { font-size: clamp(34px, 5.4vw, 60px); }
-  .wk-list a { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: 14px; padding: 6px 0; }
-  .wk-list b { font-size: 16px; }
-  .wk-list span { font-size: 14px; }
-  .wk-in { min-height: 330px; }
-  .wk .wk-stack { display: none; }
-  .wk-fact b { display: inline; font-size: inherit; font-weight: 600; letter-spacing: inherit; }
-  .wk-say p { font-size: 14px; line-height: 1.32; }
-  .wk-links { font-size: 14px; }
-  .wk-links :is(a, button) { min-height: 44px; }
+  .pj-dive { --gap: 8px; --card: max(calc(100svh - 2 * var(--gap)), 350px); }
+  .pj-card { border-radius: 22px; }
+  .pj-in { --name: min(calc((100cqw - 2 * var(--pad)) / var(--em)), 30svh); --wide: min(46cqw, calc(var(--tall) * var(--ratio))); --kind: 17px; }
+  .pj-say p { font-size: 14px; line-height: 1.32; }
+  .pj-say .pj-stack { display: none; }
+  .pj-open { min-height: 44px; margin-top: 8px; }
+  .pj-screen { border-width: 6px 6px 0; border-radius: 16px 16px 0 0; }
+  .pj-phone { border-width: 4px 4px 0; border-radius: 18px 18px 0 0; }
+}
+@media (max-width: 350px) { .pj-fact b { font-size: 32px; } .pj .pj-fact { font-size: 15.5px; } }
+
+/* ---------- the next four ---------- */
+.pj-more { padding: 72px 16px 24px; }
+.pj-more > h3 { font-size: clamp(38px, 4.6vw, 104px); font-weight: 600; line-height: 0.95; letter-spacing: -0.055em; }
+.pj-tiles { display: grid; gap: 40px; padding-top: 26px !important; }
+.pj-tile { display: block; color: inherit; text-decoration: none; }
+.pj-shot { display: block; overflow: hidden; border-radius: 16px; background: #ececef; aspect-ratio: 1.6; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.pj-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pj-tile h4 { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; }
+.pj-tile p { margin-top: 8px; color: #55555b; font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+.pj-tile .pj-what { margin-top: 4px; color: #1d1d1f; font-size: 18px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+.pj-tile .pj-stack { font-size: 14px; }
+
+/* ---------- the small ones ---------- */
+.pj-lines { margin-top: 48px !important; border-top: 1px solid #d9d9de; }
+.pj-lines li { border-bottom: 1px solid #d9d9de; }
+.pj-lines :is(a, button) { display: grid; width: 100%; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; padding: 14px 0; color: inherit; text-align: left; text-decoration: none; }
+.pj-lines b { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; }
+.pj-lines b + span { grid-row: 2; color: #55555b; font-size: 15.5px; line-height: 1.35; }
+
+@media (min-width: 640px) {
+  .pj-tiles { grid-template-columns: 1fr 1fr; gap: 44px 28px; }
+  .pj-lines :is(a, button) { grid-template-columns: minmax(180px, 0.33fr) 1fr auto; padding: clamp(13px, 1.1vw, 24px) 0; }
+  .pj-lines b { font-size: clamp(19px, 1.35vw, 30px); }
+  .pj-lines b + span { grid-row: auto; font-size: clamp(16px, 1.1vw, 24px); }
+}
+@media (min-width: 1100px) {
+  .pj-more { padding: clamp(80px, 8vw, 170px) 40px 0; }
+  .pj-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 34px !important; }
+  .pj-tile h4 { font-size: clamp(23px, 1.7vw, 40px); }
+  .pj-tile .pj-what { font-size: clamp(16px, 1.1vw, 25px); }
+  .pj-tile p { font-size: clamp(15px, 0.95vw, 21px); }
+}
+@media (hover: hover) {
+  .pj-shot img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .pj-tile:hover .pj-shot img { transform: scale(1.035); }
+  .pj-lines :is(a, button):hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 }
 
-/* ---------- the deck itself. Without movement the cards simply follow each other. ---------- */
-.wk .scrub { animation: none; }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .wk-track { --step: 50svh; position: relative; height: calc(100svh + var(--steps) * var(--step)); view-timeline: --scrub block; touch-action: pan-y pinch-zoom; }
-  .wk-mark { position: absolute; width: 1px; height: 1px; top: calc(var(--at) * (100% - 100svh)); }
-  .wk-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
-  .wk-open { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 calc(10vw + 14px) 76px 16px; }
-  /* Taller than wide, the cards before it show as edges along the top. */
-  .wk-card { --peek: min(6px, 0.8svh); position: absolute; inset: calc(8px + var(--k) * var(--peek)) 6px 6px; margin: 0; transform-origin: 50% 100%; }
-  .wk-in { height: 100%; min-height: 0; padding-bottom: 84px; }
+/* ---------- going through the screens (useDive.js). Without movement, or on a phone held sideways, the posters simply follow each other. ---------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 521px) {
+  .pj-dive { --gap: 0px; --card: 100svh; --step: 100svh; height: calc(var(--count) * var(--step) + 125svh); }
+  .pj-mark { top: calc(var(--k) * var(--step)); bottom: auto; }
+  /* A phone's address bar comes and goes. The colour reaches the bottom either way. */
+  .pj-stage { position: sticky; top: 0; height: 100lvh; overflow: clip; }
+  .pj-scene { position: absolute; inset: 0; height: auto; margin: 0; border-radius: 0; overflow: clip; transform-origin: 0 0; will-change: transform, opacity; }
+  .pj-scene:not(.pj-head) { opacity: 0; }
+  .pj-scene:not([data-on]) { pointer-events: none; }
+  .pj-in { height: 100svh; }
+  .pj-door { position: absolute; inset: 0; display: block; transform: translateY(101%); will-change: transform; }
+  .pj-thing, .pj-card .pj-phone { will-change: transform; }
 
-  .wk .scrub { animation: var(--kf) 1s linear both paused; animation-delay: calc((var(--t, 0) - var(--from, 0)) / (var(--to, 1) - var(--from, 0)) * -1s); }
-  .wk .wk-card { --kf: wk-land; animation-timing-function: cubic-bezier(0.3, 0.1, 0.25, 1); }
-  .wk :is(.wk-computer, .wk-phone) { animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1); }
-  @supports (animation-timeline: view()) {
-    .wk .scrub { animation-duration: auto; animation-delay: 0s; animation-play-state: running; animation-timeline: --scrub; animation-range: contain calc(var(--from) * 100%) contain calc(var(--to) * 100%); }
-  }
-  /* Not drawn, but still there for the Tab key and for screen readers. */
-  .wk-card[data-state="away"], .wk-card[data-state="under"] .wk-in { opacity: 0; }
-  /* A covered card is drawn as the edge you can see of it, and nothing more. */
-  .wk-card[data-state="under"] { background: none; }
-  .wk-edge { position: absolute; z-index: 1; inset: 0 0 auto; display: block; height: 70px; border-radius: 20px 20px 0 0; pointer-events: none; }
-  .wk-card[data-state="under"] .wk-edge { background: var(--bg); }
-  .wk-edge span { opacity: 0; transition: opacity 0.3s; }
-
-  @media (min-aspect-ratio: 1/1) {
-    .wk-open { align-content: center; padding: 0 calc(10vw + 40px) 0 40px; }
-    /* Wider than tall, they show as spines with the product's name. */
-    .wk-card { --edge: clamp(20px, 2.7vw, 56px); inset: 14px 14px 14px calc(14px + var(--k) * var(--edge)); }
-    .wk-in { padding-bottom: 0; }
-    .wk-edge { inset: 0 auto 0 0; display: grid; width: calc(var(--edge) + 80px); height: auto; grid-template-columns: var(--edge); place-items: start center; padding: 30px 0; border-radius: 24px 0 0 24px; }
-    .wk-edge span { font-size: clamp(13px, 0.95vw, 20px); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; writing-mode: vertical-rl; }
-    .wk-card[data-state="under"] .wk-edge { pointer-events: auto; }
-    .wk-card[data-state="under"] .wk-edge span { opacity: 1; }
-    .wk-card[data-state="under"] .wk-edge:hover span { text-decoration: underline; text-underline-offset: 4px; }
-  }
-  @media (min-aspect-ratio: 1/1) and (max-height: 520px) { .wk-card { inset-block: 6px; border-radius: 20px; } .wk-edge { padding: 18px 0; border-radius: 20px 0 0 20px; } }
+  /* The way in. */
+  .pj-head { --from: calc(clamp(64px, 10svh, 120px) + 2.76 * min(14.8vw, 96px) + 30px); --see: calc(100svh - var(--from)); --wide: 78vw; padding: clamp(64px, 10svh, 120px) 16px 0; background: #ffffff; text-align: center; }
+  .pj-head .pj-screen { top: var(--from); bottom: 0; left: calc(50% - var(--wide) / 2); display: block; width: var(--wide); border-width: 7px 7px 0; border-radius: 40px 40px 0 0; }
+  .pj-head .pj-door { transform: none; }
+  @media (min-width: 768px) { .pj-head { --from: calc(clamp(64px, 10svh, 120px) + 1.84 * 8.4vw + 52px); --wide: 66vw; } }
 }
-@keyframes wk-land { from { transform: translate3d(104%, 0, 0); } to { transform: none; } }
-@keyframes wk-stand { from { transform: perspective(1600px) rotateX(-20deg) scale(0.94); } to { transform: perspective(1600px); } }
-@keyframes wk-step { from { transform: translate3d(40%, 0, 0); } to { transform: none; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
+  .pj-dive { --step: 90svh; }
+  .pj-head { --size: clamp(44px, min(8.4vw, 15svh), 210px); --from: calc(clamp(40px, 9svh, 110px) + 1.84 * var(--size) + 5.5svh); --wide: min(64vw, calc(var(--see) * 1.8)); padding: clamp(40px, 9svh, 110px) 40px 0; }
+  .pj-head .section-title { font-size: var(--size); }
+  .pj-head .pj-screen { border-width: 11px 11px 0; border-radius: 26px 26px 0 0; }
+}

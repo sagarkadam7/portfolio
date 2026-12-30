@@ -1,4 +1,7 @@
+import { useEffect, useRef } from "react";
 import { places } from "../data/content.js";
+import { prefersReducedMotion } from "../lib/device.js";
+import { followStops } from "../lib/stops.js";
 import "./experience.css";
 
 // One pile of pictures in the middle of the screen. For every place a new colour rises, a new picture
@@ -21,10 +24,21 @@ function Print({ picture, alt, caption }) {
 }
 
 export default function Experience() {
+  const trackRef = useRef(null);
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+    const track = trackRef.current;
+    const stops = followStops(track, [...track.querySelectorAll(".xp-mark")], (at) => {
+      const k = Math.floor(at);
+      track.style.setProperty("--t", k === places.length - 1 ? 1 : ((start(k + 1) + (at - k) * 1.1) / LENGTH).toFixed(5));
+    });
+    return stops.stop;
+  }, []);
+
   return (
     <section id="experience" className="xp">
       <h2 className="section-title xp-title">Where I’ve been so&nbsp;far.</h2>
-      <div className="xp-track" data-scrub="pin" style={{ "--steps": LENGTH }}>
+      <div ref={trackRef} className="xp-track" style={{ "--steps": LENGTH }}>
         {places.map(({ role }, k) => (
           <span key={role} id={k === places.length - 1 ? "about" : undefined} className="xp-mark rest" style={{ "--at": ((k && start(k) + 1.2) / LENGTH).toFixed(4) }} />
         ))}

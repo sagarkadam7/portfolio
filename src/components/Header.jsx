@@ -1,72 +1,63 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
 import { navLinks } from "../data/content.js";
-import { openAskAgent } from "../lib/askEvents.js";
 import Word from "../pulse/Word.jsx";
 
-export default function Header({ menuOpen, onToggleMenu, active }) {
+// On the landing the name and the links sit in the corners. Further down they come together in one slim bar,
+// which steps aside while you read and is back when you scroll up or reach for the top of the screen. A phone gets the pill instead (Pill.jsx).
+export default function Header({ menuOpen, onOpenMenu, active }) {
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(null); // null until the page has moved
 
   useEffect(() => {
     let lastY = window.scrollY;
-    setScrolled(lastY > 60);
+    let timer = 0;
+    let isOver = false; // the mouse is up there
+    const isDown = () => window.scrollY > 160;
+    const show = () => {
+      setHidden(false);
+      clearTimeout(timer);
+      timer = setTimeout(() => !isOver && isDown() && setHidden(true), 2000);
+    };
+    const onMove = ({ clientY }) => {
+      const wasOver = isOver;
+      isOver = clientY < 88;
+      if (isOver !== wasOver && isDown()) show();
+    };
+    if (lastY > 60) setScrolled(true);
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 60);
+      setScrolled((was) => y > 60 || (was === null ? null : false));
       if (Math.abs(y - lastY) < 6) return;
-      setHidden(y > lastY && y > 160);
+      if (y > lastY && y > 160 && !isOver) setHidden(true);
+      else show();
       lastY = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onMove);
+    };
   }, []);
 
   return (
-    <header
-      inert={menuOpen}
-      className={`site-header pointer-events-none fixed left-0 top-0 z-50 flex w-full items-center justify-between px-5 py-5 text-bone md:px-10 ${
-        hidden && !menuOpen ? "is-hidden" : ""
-      } ${scrolled && !menuOpen ? "is-scrolled" : ""} ${menuOpen ? "is-inactive" : ""}`}
-    >
-      <a className="nav-glass nav-name pointer-events-auto" href="#top">
-        <span className="sr-only">Sagar Kadam, back to the top</span>
-        <Word text="SAGAR" />
-        <Word text="KADAM" />
-      </a>
-      <nav className="nav-glass pointer-events-auto nav-links hidden gap-9 font-medium md:flex" aria-label="Main navigation">
-        {navLinks.map(([label, href]) => {
-          const isActive = active === href.slice(1);
-          return (
-            <a
-              key={href}
-              className={href === "#contact" ? "nav-cta" : "nav-link"}
-              href={href}
-              aria-current={isActive ? "true" : undefined}
-            >
+    <header inert={menuOpen} className={`site-header ${hidden ? "is-hidden" : ""} ${scrolled ? "is-scrolled" : scrolled === false ? "is-back" : ""} ${menuOpen ? "is-open" : ""}`}>
+      <div className="nav-bar">
+        <a className="nav-name" href="#top">
+          <span className="sr-only">Sagar Kadam, back to the top</span>
+          <Word text="SAGAR" />
+          <Word text="KADAM" />
+        </a>
+        <nav className="nav-links" aria-label="Main navigation">
+          {navLinks.map(([label, href]) => (
+            <a key={href} className={href === "#contact" ? "nav-cta" : "nav-link"} href={href} aria-current={active === href.slice(1) ? "true" : undefined}>
               {label}
-              {href !== "#contact" && <span className={`nav-underline ${isActive ? "is-active" : ""}`} aria-hidden="true" />}
             </a>
-          );
-        })}
-      </nav>
-      <div className="pointer-events-auto flex items-center gap-2 md:hidden">
-        <button
-          type="button"
-          className="mobile-ask-button"
-          onClick={() => openAskAgent()}
-        >
-          Ask me
-        </button>
-        <button
-          type="button"
-          className="mobile-ask-button"
-          onClick={onToggleMenu}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-        >
-          {menuOpen ? "Close" : "Menu"}
-          {menuOpen ? <X size={15} strokeWidth={3} /> : <Menu size={15} strokeWidth={2.4} />}
+          ))}
+        </nav>
+        <button type="button" className="nav-open" onClick={onOpenMenu} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label="Open the menu">
+          <i className="two-lines" aria-hidden="true" />
         </button>
       </div>
     </header>

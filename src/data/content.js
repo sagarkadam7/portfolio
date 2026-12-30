@@ -29,8 +29,6 @@ export const navLinks = [
   ["Contact", "#contact"],
 ];
 
-export const mobileNavLinks = navLinks;
-
 // Where I've worked and studied, newest first. The name is in two halves: it opens around the picture.
 export const places = [
   {

@@ -8,8 +8,6 @@ let scroller = null;
 export const setScroller = (instance) => {
   scroller = instance;
 };
-export const pauseScroll = () => scroller?.stop();
-export const resumeScroll = () => scroller?.start();
 
 export function scrollToTarget(target, { duration, immediate = false } = {}) {
   const element = typeof target === "string" ? document.querySelector(target) : target;
@@ -18,8 +16,8 @@ export function scrollToTarget(target, { duration, immediate = false } = {}) {
   if (scroller) {
     // Further away takes a little longer, so a long jump is a glide and not a blur.
     const distance = Math.abs(typeof element === "number" ? element - window.scrollY : element.getBoundingClientRect().top);
-    const seconds = duration ?? Math.min(1.7, 0.7 + distance / 9000);
-    scroller.scrollTo(element, { duration: seconds, easing: (t) => 1 - (1 - t) ** 4, immediate });
+    const seconds = duration ?? Math.min(1.9, 0.9 + distance / 9000);
+    scroller.scrollTo(element, { duration: seconds, immediate });
   } else if (typeof element === "number") window.scrollTo({ top: element, behavior });
   else element.scrollIntoView({ behavior });
 }

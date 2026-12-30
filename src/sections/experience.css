@@ -47,7 +47,7 @@
 /* ---------- the pile. Without movement the places simply follow each other. ---------- */
 .xp .scrub { animation: none; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .xp-track { position: relative; --step: 50svh; height: calc(100svh + var(--steps) * var(--step)); }
+  .xp-track { position: relative; --step: 76svh; height: calc(100svh + var(--steps) * var(--step)); }
   .xp-mark { position: absolute; width: 1px; height: 1px; top: calc(var(--at) * (100% - 100svh)); }
   .xp-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
   .xp-place { position: static; }

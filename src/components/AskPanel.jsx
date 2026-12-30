@@ -167,7 +167,6 @@ export default function AskPanel({ open, question, onClose }) {
       ref={dialogRef}
       className="ask-panel"
       aria-label="Ask about my work"
-      data-lenis-prevent
       onClose={onClose}
       // The dialog's own box is only hit when the click lands on the backdrop.
       onClick={(event) => event.target === dialogRef.current && onClose()}

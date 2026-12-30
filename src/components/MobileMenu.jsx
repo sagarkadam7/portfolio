@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
-import { PROFILE, mobileNavLinks } from "../data/content.js";
+import { PROFILE, navLinks } from "../data/content.js";
 import { navigateToSection } from "../lib/scroll.js";
 import { useDialog } from "../lib/useDialog.js";
 
-export default function MobileMenu({ open, onClose }) {
+/** The pill, opened up. It closes at the same spot, so the thumb never has to travel. */
+export default function MobileMenu({ open, onClose, active }) {
   const dialogRef = useDialog(open);
 
   // Turning a tablet sideways brings the full navigation back, so the menu steps away.
@@ -21,34 +22,30 @@ export default function MobileMenu({ open, onClose }) {
     dialogRef.current.close();
     navigateToSection(href);
   };
+  const onTap = (event) => event.target === dialogRef.current && onClose();
 
   return (
-    <dialog ref={dialogRef} id="mobile-menu" className="mobile-menu" aria-label="Site menu" onClose={onClose}>
-      <div className="flex items-center justify-between">
-        <span className="text-[15px] font-semibold tracking-tight">Sagar Kadam</span>
-        <button type="button" className="mobile-ask-button" onClick={onClose}>
-          <X size={16} aria-hidden="true" /> Close
-        </button>
-      </div>
-      <nav className="mobile-menu-links" aria-label="Mobile navigation">
-        {mobileNavLinks.map(([label, href], index) => (
-          <a key={href} href={href} style={{ "--i": index }} onClick={(event) => go(event, href)}>
-            {label}
-          </a>
-        ))}
-      </nav>
-      <div className="mt-auto grid gap-1 pt-6 text-[15px] font-medium">
-        <a href={`mailto:${PROFILE.email}`} className="py-2.5">
-          {PROFILE.email}
-        </a>
-        <div className="flex gap-6 text-muted">
-          <a className="py-2.5" href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+    <dialog ref={dialogRef} id="mobile-menu" className="menu" aria-label="Menu" onClose={onClose} onClick={onTap}>
+      <div className="menu-in">
+        <nav aria-label="Mobile navigation">
+          {navLinks.map(([label, href], index) => (
+            <a key={href} href={href} style={{ "--i": index }} aria-current={active === href.slice(1) ? "true" : undefined} onClick={(event) => go(event, href)}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <p>
+          <a href={`mailto:${PROFILE.email}`}>Email</a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
           </a>
-          <a className="py-2.5" href={PROFILE.github} target="_blank" rel="noreferrer">
+          <a href={PROFILE.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
-        </div>
+        </p>
+        <button type="button" className="menu-close" onClick={onClose}>
+          Close <X size={18} strokeWidth={2.2} aria-hidden="true" />
+        </button>
       </div>
     </dialog>
   );

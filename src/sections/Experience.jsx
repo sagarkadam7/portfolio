@@ -7,7 +7,7 @@ import "./experience.css";
 // One pile of pictures in the middle of the screen. For every place a new colour rises, a new picture
 // lands on the pile, and the name of the place opens around it.
 // Time runs in steps: one to arrive, then a while to read.
-const HOLD = 0.75;
+const HOLD = 0.45;
 const FIRST = 0.35;
 const start = (k) => FIRST + (k - 1) * (1 + HOLD);
 const LENGTH = start(places.length - 1) + 1 + HOLD;

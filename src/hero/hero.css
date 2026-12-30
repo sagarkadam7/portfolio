@@ -122,8 +122,8 @@
   .hero-slot[data-state="out"], .hero-ground[data-state="out"] { visibility: hidden; }
 }
 
-.site-header :is(.nav-name, .nav-links, .nav-cta) { transition: color 0.12s 0.36s, background-color 0.12s 0.36s; }
+.site-header:not(.is-scrolled) :is(.nav-bar, .nav-cta) { transition: color 0.12s 0.36s, background-color 0.12s 0.36s; }
 
 /* The header has no plate of its own up here, so it takes the scene's colour. */
-body:has(.hero[data-tone="light"]) .site-header:not(.is-scrolled, .is-inactive) :is(.nav-name, .nav-links) { color: #ffffff; }
-body:has(.hero[data-tone="light"]) .site-header:not(.is-scrolled, .is-inactive) .nav-cta { background: #ffffff; color: #1d1d1f; }
+body:has(.hero[data-tone="light"]) .site-header:not(.is-scrolled) .nav-bar { color: #ffffff; }
+body:has(.hero[data-tone="light"]) .site-header:not(.is-scrolled) .nav-cta { background: #ffffff; color: #1d1d1f; }

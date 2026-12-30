@@ -162,7 +162,7 @@
   @media (min-width: 768px) { .pj-head { --from: calc(clamp(64px, 10svh, 120px) + 1.84 * 8.4vw + 52px); --wide: 66vw; } }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
-  .pj-dive { --step: 90svh; }
+  .pj-dive { --step: 125svh; height: calc(var(--count) * var(--step) + 110svh); }
   .pj-head { --size: clamp(44px, min(8.4vw, 15svh), 210px); --from: calc(clamp(40px, 9svh, 110px) + 1.84 * var(--size) + 5.5svh); --wide: min(64vw, calc(var(--see) * 1.8)); padding: clamp(40px, 9svh, 110px) 40px 0; }
   .pj-head .section-title { font-size: var(--size); }
   .pj-head .pj-screen { border-width: 11px 11px 0; border-radius: 26px 26px 0 0; }

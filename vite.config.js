@@ -5,7 +5,6 @@ import react from "@vitejs/plugin-react";
 // between deploys, so a content change only re-downloads the small app file.
 const vendor = {
   react: ["react", "react-dom", "scheduler"],
-  scroll: ["lenis"],
 };
 
 export default defineConfig(({ isSsrBuild }) => ({

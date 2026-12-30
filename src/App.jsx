@@ -2,8 +2,8 @@ import { useCallback, useRef, useState } from "react";
 import AskAgent from "./components/AskAgent.jsx";
 import Header from "./components/Header.jsx";
 import MobileMenu from "./components/MobileMenu.jsx";
+import Pill from "./components/Pill.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
-import SectionDock from "./components/SectionDock.jsx";
 import { useSectionLinks } from "./lib/scroll.js";
 import { useCurrentSection } from "./lib/useCurrentSection.js";
 import { useEagerImages } from "./lib/useEagerImages.js";
@@ -23,7 +23,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const activeSection = useCurrentSection();
   const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const toggleMenu = useCallback(() => setMenuOpen((open) => !open), []);
+  const openMenu = useCallback(() => setMenuOpen(true), []);
 
   useSectionLinks();
   useEagerImages();
@@ -37,9 +37,9 @@ export default function App() {
         Skip to content
       </a>
       <ScrollProgress />
-      <Header menuOpen={menuOpen} onToggleMenu={toggleMenu} active={activeSection} />
-      <MobileMenu open={menuOpen} onClose={closeMenu} />
-      <SectionDock active={activeSection} />
+      <Header menuOpen={menuOpen} onOpenMenu={openMenu} active={activeSection} />
+      <MobileMenu open={menuOpen} onClose={closeMenu} active={activeSection} />
+      <Pill active={activeSection} open={menuOpen} onOpen={openMenu} />
       <main id="main" tabIndex={-1}>
         <Hero />
         <Work />

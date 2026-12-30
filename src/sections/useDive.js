@@ -37,7 +37,7 @@ function measure(scene) {
   const left = box.x + (box.width - fit * W) / 2;
   let top = box.y + (box.height - fit * H) / 2;
   if (isCut) top = upright ? box.y + inset : box.y + box.height - fit * H;
-  return { scene, near, door: way.querySelector(".pj-door"), fit, x: left / (1 - fit), y: top / (1 - fit) };
+  return { scene, near, door: way.querySelector(".pj-door"), top: box.y - top, tall: box.height, fit, x: left / (1 - fit), y: top / (1 - fit) };
 }
 
 // away: -1 not there yet, 0 in place, 1 gone past the camera
@@ -71,19 +71,21 @@ export function useDive(trackRef) {
       const way = clamp(at - k);
       const here = set[k];
       const zoom = way ** 1.5;
-      // The next product's colour slides up over the screen first, then its poster shows on it.
-      const turn = k === 0 ? 0 : (1 - clamp((way - 0.1) / 0.24)) ** 3;
-      const swap = k === 0 ? 1 : clamp((way - 0.24) / 0.16);
+      // The next product comes up over the screen like a turned page: its colour (the door) and its poster, cut at the same line.
+      const turn = k === 0 ? 0 : (1 - clamp((way - 0.05) / 0.4)) ** 2;
+      const cut = Math.max(0, (here.top + turn * here.tall) / here.fit);
       const current = Math.round(at);
       set.forEach((one, i) => {
         one.scene.toggleAttribute("data-on", i === current);
         if (i === k) {
           put(one, here, here.fit ** -zoom, 1);
-          one.near.forEach((part) => setNear(part, clamp(way / 0.36) ** 2));
-          if (one.door) one.door.style.transform = `translate3d(0, ${(turn * 101).toFixed(2)}%, 0)`;
+          one.scene.style.clipPath = "";
+          one.near.forEach((part) => setNear(part, clamp(way / 0.26) ** 1.6));
+          if (one.door) one.door.style.transform = `translate3d(0, ${(turn * 100).toFixed(2)}%, 0)`;
         } else if (i === k + 1) {
           // Barely there rather than hidden, so the browser has it ready before it is needed.
-          put(one, here, here.fit ** (1 - zoom), Math.max(0.002, swap));
+          put(one, here, here.fit ** (1 - zoom), turn < 1 ? 1 : 0.002);
+          one.scene.style.clipPath = turn > 0 && turn < 1 ? `inset(${cut.toFixed(1)}px 0 0)` : "";
           one.near.forEach((part) => setNear(part, -((1 - clamp((way - 0.5) / 0.5)) ** 3)));
           if (one.door) one.door.style.transform = "translate3d(0, 101%, 0)";
         } else one.scene.style.opacity = 0;
@@ -99,7 +101,7 @@ export function useDive(trackRef) {
       }
       stops?.stop();
       stops = null;
-      set.forEach(({ scene, near, door }) => [scene, door, ...near.map(({ part }) => part)].forEach((part) => part && Object.assign(part.style, { transform: "", opacity: "" })));
+      set.forEach(({ scene, near, door }) => [scene, door, ...near.map(({ part }) => part)].forEach((part) => part && Object.assign(part.style, { transform: "", opacity: "", clipPath: "" })));
       set = [];
     };
 

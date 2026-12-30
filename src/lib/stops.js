@@ -1,20 +1,23 @@
-const LEAN = 0.13; // how far things move with the scroll before they go
+import { hasFinePointer } from "./device.js";
 
-// A pinned section goes from stop to stop. Around a stop it leans with the scroll, and halfway it goes to the next one.
-// So it always ends on something and never between two.
+const REST = 0.07; // around a stop it stands still for a moment
+
+// Everything moves with the scroll the whole way, a little slower near a stop and a little faster in between.
 function aim(at, last) {
   const from = Math.min(last, Math.floor(at));
   if (from === last) return last;
-  const way = at - from;
-  return way < 0.5 ? from + LEAN * (way * 2) ** 2 : from + 1 - LEAN * ((1 - way) * 2) ** 2;
+  const way = Math.min(1, Math.max(0, (at - from - REST) / (1 - 2 * REST)));
+  return from + (way + way * way * (3 - 2 * way)) / 2;
 }
 
 /**
  * Tells `paint` which stop the section is at: 0 is the first, 1.5 is halfway from the second to the third.
- * It gets there at its own calm pace, the same for a slow wheel and a hard flick.
+ * It follows the scroll closely. A mouse wheel is already smoothed (useSmoothScroll.js); a finger gets a softer follow,
+ * so a hard flick doesn't rush it.
  * `marks` are the elements in `track` that say where each stop is.
  */
-export function followStops(track, marks, paint, pace = 4.4) {
+export function followStops(track, marks, paint) {
+  const pace = hasFinePointer() ? 16 : 7;
   const last = marks.length - 1;
   let at = 0;
   let goal = 0;

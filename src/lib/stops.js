@@ -16,8 +16,8 @@ function aim(at, last) {
  * so a hard flick doesn't rush it.
  * `marks` are the elements in `track` that say where each stop is.
  */
-export function followStops(track, marks, paint) {
-  const pace = hasFinePointer() ? 16 : 7;
+export function followStops(track, marks, paint, soft = 7) {
+  const pace = hasFinePointer() ? 16 : soft;
   const last = marks.length - 1;
   let at = 0;
   let goal = 0;

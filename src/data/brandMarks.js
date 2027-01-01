@@ -1,8 +1,7 @@
 import {
   siClaude,
-  siCursor,
   siExpress,
-  siGithubcopilot,
+  siGithub,
   siGooglegemini,
   siGooglesearchconsole,
   siLangchain,
@@ -15,12 +14,11 @@ import {
   siNextdotjs,
   siNodedotjs,
   siOllama,
-  siPerplexity,
   siPostgresql,
   siQwen,
   siReact,
+  siRender,
   siTypescript,
-  siV0,
   siVercel,
 } from "simple-icons";
 
@@ -45,11 +43,10 @@ const BY_SKILL = {
   "Vercel AI SDK": siVercel,
   "Core Web Vitals": siLighthouse,
   "Search Console": siGooglesearchconsole,
-  "Claude Code": siClaude,
-  Cursor: siCursor,
-  "GitHub Copilot": siGithubcopilot,
-  v0: siV0,
-  Perplexity: siPerplexity,
+  Vercel: siVercel,
+  Render: siRender,
+  GitHub: siGithub,
+  Lighthouse: siLighthouse,
 };
 
 export const brandFor = (skill) => BY_SKILL[skill];

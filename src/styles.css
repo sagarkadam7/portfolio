@@ -346,6 +346,8 @@ dialog[open]::backdrop { background: rgba(29, 29, 31, 0.3); }
   .pj-more { scroll-snap-align: start; scroll-snap-stop: always; }
   .pj-half { scroll-snap-align: center; scroll-snap-stop: always; }
   .pj-last, .pj-small li { scroll-snap-align: start; }
+  /* One row: only its stops count (useRail.js). */
+  @media (max-width: 899px) and (orientation: portrait) and (min-height: 521px) { .pj-more, .pj-half, .pj-last, .pj-small li { scroll-snap-align: none; } }
   .skills-title { scroll-snap-align: start; scroll-margin-top: 128px; }
   .sk-step { scroll-snap-align: center; scroll-snap-stop: always; }
   @media (max-width: 767px) { .skills-title { scroll-margin-top: 88px; } }

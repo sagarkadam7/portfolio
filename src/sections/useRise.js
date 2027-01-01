@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { RAIL } from "./useRail.js";
 
 const RISE = 0.46; // how far down a screen starts, as a share of its space
 const FROM = 0.06; // of the panel's way across the window: where it starts to come up…
@@ -8,11 +9,13 @@ const TO = 0.52; // …and where it is all the way up
 export function useRise(listRef) {
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const row = window.matchMedia(RAIL); // there useRail.js moves them
     const parts = [...listRef.current.children].map((panel) => ({ panel, space: panel.querySelector(".pj-rise"), screen: panel.querySelector(".pj-rise img"), near: false, at: null }));
     let frame = 0;
 
     const paint = () => {
       frame = 0;
+      if (row.matches) return parts.forEach((part) => (part.at = null));
       const tall = window.innerHeight;
       const next = parts.map(({ panel, space, near, at }) => {
         if (still.matches) return 0;

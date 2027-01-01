@@ -33,8 +33,7 @@
 .sk-ship b { display: block; height: 1em; overflow: clip; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sk-ship i { display: block; font-style: normal; transform: translate3d(0, -5em, 0); }
 .sk-ship i span { display: block; height: 1em; }
-.sk-tag { margin-left: auto; padding: 0.42em 0.8em 0.5em; border-radius: 0.7em; background: #ecebe7; font-size: 0.56em; letter-spacing: -0.02em; }
-.sk-tag--yes { margin-left: 0; background: #1d1d1f; color: #ffffff; }
+.sk-tag { margin-left: auto; padding: 0.42em 0.8em 0.5em; border-radius: 0.7em; background: #1d1d1f; color: #ffffff; font-size: 0.56em; letter-spacing: -0.02em; }
 .is-shipped :is(.sk-tick, .sk-ship) { opacity: 1; }
 .is-shipped .sk-drawing > .sk-plate-name { opacity: 0; }
 

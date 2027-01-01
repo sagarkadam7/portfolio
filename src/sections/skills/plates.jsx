@@ -126,7 +126,7 @@ function App() {
 
 const SCREENS = ["gatesmartx", "aedsmartx", "aed-inspect", "actionreadyx", "thinkhealth", "calliq"];
 
-// The six live products, lying on the last layer. At the end each one is picked up and checked.
+// The six live products, lying on the last layer. At the end each one goes live.
 export function Screens() {
   return (
     <div className="sk-screens">
@@ -147,8 +147,7 @@ export function Screens() {
           </i>
         </b>
         live
-        <span className="sk-tag">AI types</span>
-        <span className="sk-tag sk-tag--yes">I check</span>
+        <span className="sk-tag">Built by me</span>
       </div>
     </div>
   );

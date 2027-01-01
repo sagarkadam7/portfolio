@@ -251,10 +251,10 @@ export const skillSteps = [
   },
   {
     id: "ship",
-    label: "AI-native workflow",
-    title: "I build with AI too",
-    body: "These are open on my screen every day. They type fast. I decide what to build and check what comes out.",
-    tools: ["Claude Code", "Cursor", "GitHub Copilot", "v0", "Perplexity", "ChatGPT"],
+    label: "Production",
+    title: "I launch it and keep it running",
+    body: "Six of these products are live right now. I put them online, keep them fast, and when something breaks, I fix it.",
+    tools: ["Vercel", "Azure", "Render", "GitHub", "Lighthouse", "Langfuse"],
     proof: { label: "See everything I shipped", href: "#work" },
   },
 ];

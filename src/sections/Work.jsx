@@ -4,6 +4,7 @@ import SwapIcon from "../components/SwapIcon.jsx";
 import { projects, smallerBuilds } from "../data/content.js";
 import { openAsk } from "../lib/askEvents.js";
 import { useDive } from "./useDive.js";
+import { useRail } from "./useRail.js";
 import { useRise } from "./useRise.js";
 import "./work.css";
 
@@ -128,6 +129,8 @@ export default function Work() {
   useDive(trackRef);
   const halvesRef = useRef(null);
   useRise(halvesRef);
+  const moreRef = useRef(null);
+  useRail(moreRef);
   return (
     <section id="work" className="pj">
       <div ref={trackRef} className="pj-dive" style={{ "--count": posters.length }}>
@@ -148,19 +151,28 @@ export default function Work() {
         </div>
       </div>
 
-      <div className="pj-more">
-        <h3>And four more.</h3>
-        <ul className="pj-halves" ref={halvesRef}>
-          {others.map((project) => (
-            <Panel key={project.id} project={project} />
-          ))}
-        </ul>
-        <h3 className="pj-last">Smaller, but they work.</h3>
-        <ul className="pj-small">
-          {smallerBuilds.map((build) => (
-            <Small key={build.title} {...build} />
-          ))}
-        </ul>
+      <div ref={moreRef} className="pj-more" style={{ "--count": others.length }}>
+        {[...others, "small"].map((_, k) => (
+          <span key={k} className="pj-stop rest" style={{ "--k": k }} />
+        ))}
+        <div className="pj-pin">
+          <h3>And four more.</h3>
+          <div className="pj-rail">
+            <ul className="pj-halves" ref={halvesRef}>
+              {others.map((project) => (
+                <Panel key={project.id} project={project} />
+              ))}
+            </ul>
+            <div className="pj-others">
+              <h3 className="pj-last">Smaller, but they work.</h3>
+              <ul className="pj-small">
+                {smallerBuilds.map((build) => (
+                  <Small key={build.title} {...build} />
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

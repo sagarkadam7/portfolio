@@ -73,7 +73,7 @@ export const KNOWLEDGE = [
     when: /\b(this|your) (web ?site|site|portfolio|page)\b/i,
     not: /\b(websites|think ?health)\b/i,
     keywords: "portfolio website design",
-    text: "Yes, I built it. It's React, and every page is made ready in advance, so it opens fast. The product screens are the real ones, and this assistant answers from notes I wrote. I work with AI tools beside me, and I decide what stays.",
+    text: "Yes, I built it. It's React, and every page is made ready in advance, so it opens fast. The product screens are the real ones, and this assistant answers from notes I wrote.",
   },
   {
     id: "experience",
@@ -282,12 +282,12 @@ export const KNOWLEDGE = [
   },
   {
     id: "tools",
-    tab: "AI tools",
-    title: "AI tools I use",
+    tab: "My tools",
+    title: "Tools I use",
     section: "#skills",
     when: /\b(cursor|copilot|claude code|v0|perplexity)\b|\bai\b.*\b(to|for|when|while) (you )?(code|coding|program\w*|write code)\b|\b(tools?|daily)\b/i,
     keywords: "tool tools cursor copilot v0 perplexity coding workflow daily",
-    text: "Yes. Claude Code, Cursor and GitHub Copilot are open on my screen every day, with v0, Perplexity and ChatGPT around them. They type fast. I decide what to build and check what comes out.",
+    text: "Claude Code, Cursor and GitHub Copilot, like most engineers today. They save me time on the small things. How a product is designed and built is my call, and if something breaks, that's on me.",
   },
   {
     id: "education",

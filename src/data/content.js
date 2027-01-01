@@ -175,7 +175,7 @@ export const projects = [
 ];
 
 // The questions people ask first. Answered here in my own words; the rest goes to the assistant.
-export const questions = ["What are you building now?", "How do you stop AI making things up?", "How did you build GateSmartX?", "How do we start?"];
+export const questions = ["Who is Sagar Kadam?", "How do you stop AI making things up?", "How did you build GateSmartX?", "How do we start?"];
 
 export const smallerBuilds = [
   {

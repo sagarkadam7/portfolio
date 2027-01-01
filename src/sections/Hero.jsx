@@ -91,7 +91,7 @@ export default function Hero() {
     <section id="top" className="hero" data-scrub="exit" data-tone={scene.fg === "#ffffff" ? "light" : "dark"}>
       <div ref={stageRef} className="hero-stage" data-running={running} style={{ "--fg": scene.fg }}>
         <h1 className="hero-lead">
-          I’m Sagar, an AI full stack engineer. I build
+          I’m Sagar Kadam, an AI full stack engineer. I build
           <span className="sr-only"> {scenes.slice(0, -1).map(label).join(", ")}.</span>
         </h1>
 
@@ -121,8 +121,8 @@ export default function Hero() {
           </div>
           <div className="hero-me scrub" data-depth="20">
             <picture key={now % 2} className={was < 0 ? "is-first" : ""}>
-              <source type="image/avif" srcSet="/img/sagar-studio.avif" />
-              <img src="/img/sagar-studio.webp" alt="" width="885" height="1096" fetchPriority="high" draggable="false" />
+              <source type="image/avif" srcSet="/img/sagar-kadam.avif" />
+              <img src="/img/sagar-kadam.webp" alt="" width="885" height="1096" fetchPriority="high" draggable="false" />
             </picture>
           </div>
         </div>

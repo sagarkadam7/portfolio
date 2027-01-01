@@ -506,14 +506,14 @@ const sentences = (text) => text.replace(/([.!?])\s+(?=[A-Z])/g, "$1\n").split("
 const alike = (token, term) => token === term || (term.length > 4 && token.length > 4 && token.slice(0, 5) === term.slice(0, 5));
 
 /** Cuts a note in three: what comes before the sentence that has most of the question in it, that sentence, and the rest. */
-export function passage(text, terms) {
+export function passage(text, terms, lead = false) {
   const all = sentences(text);
   const worth = all.map((sentence) => {
     const tokens = tokenize(sentence);
     return terms.reduce((sum, term) => sum + (tokens.some((token) => alike(token, term)) ? weight(term) : 0), 0);
   });
   const best = worth.indexOf(Math.max(...worth));
-  if (!worth[best]) return [text, "", ""];
+  if (!worth[best] && !lead) return [text, "", ""];
   return [all.slice(0, best).join(" "), all[best], all.slice(best + 1).join(" ")];
 }
 

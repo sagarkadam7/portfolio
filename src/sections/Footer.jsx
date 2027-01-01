@@ -16,6 +16,9 @@ export default function Footer() {
     <footer id="site-footer" className="end-footer">
       <Visit />
       <ul>
+        <li>
+          <a href="/about">About Sagar Kadam</a>
+        </li>
         {links.map(([label, href]) => (
           <li key={label}>
             <a href={href} target="_blank" rel="noreferrer">

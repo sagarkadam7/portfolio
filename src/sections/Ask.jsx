@@ -34,8 +34,8 @@ function Linked({ text }) {
 }
 
 // The note, with the sentence that answers the question marked.
-function Note({ text, terms }) {
-  const [before, found, after] = passage(text, terms);
+function Note({ text, terms, lead }) {
+  const [before, found, after] = passage(text, terms, lead);
   return (
     <>
       <Linked text={before} /> {found && <mark style={{ "--long": found.length }}><Linked text={found} /></mark>} <Linked text={after} />
@@ -250,7 +250,7 @@ export default function Ask() {
         </div>
         <article ref={sheetRef} className="qa-sheet" aria-live="polite" aria-busy={written === ""}>
           <h3>{turn.miss ? "No note about that" : (source?.title ?? "Hello")}</h3>
-          <p key={count}>{written === "" ? "Reading this note…" : written ? <Linked text={written} /> : <Note text={turn.text} terms={turn.terms} />}</p>
+          <p key={count}>{written === "" ? "Reading this note…" : written ? <Linked text={written} /> : <Note text={turn.text} terms={turn.terms} lead={source?.id === "about"} />}</p>
           <footer>
             {source && (
               <a href={source.link?.href ?? source.section} {...(source.link?.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>

@@ -1,9 +1,11 @@
-import { renderToString } from "react-dom/server";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import App from "./App.jsx";
+import About from "./about/About.jsx";
 import { SITE_URL, projects } from "./data/content.js";
 import { CONTACT, KNOWLEDGE } from "./data/knowledge.js";
 
 export const render = () => renderToString(<App />);
+export const renderAbout = () => renderToStaticMarkup(<About />);
 
 export { SITE_URL };
 

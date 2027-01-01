@@ -51,10 +51,10 @@ export default function Contact() {
       <div ref={figureRef} className="end-figure">
         <img
           className="pl-me"
-          src="/img/sagar-studio.webp"
-          srcSet="/img/sagar-studio-560.webp 560w, /img/sagar-studio.webp 885w"
+          src="/img/sagar-kadam.webp"
+          srcSet="/img/sagar-kadam-560.webp 560w, /img/sagar-kadam.webp 885w"
           sizes="(max-width: 767px) 92vw, 62svh"
-          alt=""
+          alt="Sagar Kadam, AI full stack engineer in Pune"
           width="885"
           height="1096"
           loading="lazy"

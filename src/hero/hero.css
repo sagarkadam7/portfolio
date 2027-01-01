@@ -70,7 +70,7 @@
 /* A phone on its side: the line moves up beside the name, and the word takes its place. */
 @media (min-aspect-ratio: 1/1) and (max-height: 480px) {
   .hero-stage { --pad: 24px; --bar: 70px; --top: 68px; --line: 47svh; }
-  .hero-lead { top: 21px; right: auto; left: 104px; width: 176px; font-size: 14.5px; letter-spacing: -0.03em; text-align: left; }
+  .hero-lead { top: 21px; right: auto; left: 122px; width: 180px; font-size: 14.5px; letter-spacing: -0.03em; text-align: left; }
   .hero-bar { padding-top: 10px; }
   .hero-now { min-height: 48px; }
   .hero-now b { font-size: 18px; }

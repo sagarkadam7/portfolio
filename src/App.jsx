@@ -1,5 +1,4 @@
 import { useCallback, useRef, useState } from "react";
-import AskAgent from "./components/AskAgent.jsx";
 import Header from "./components/Header.jsx";
 import MobileMenu from "./components/MobileMenu.jsx";
 import Pill from "./components/Pill.jsx";
@@ -49,7 +48,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <AskAgent />
     </div>
   );
 }

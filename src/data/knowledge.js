@@ -28,6 +28,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "trust",
+    tab: "Honest AI",
     title: "Keeping AI honest",
     section: "#skills",
     when: /hallucinat|(mak(e|es|ing)|made) (things|stuff|it|facts|answers)? ?up\b|\b(trust|reliable|wrong answers?|guardrails?|guess(es|ing)?)\b|(test|check|measure|evaluate|verify)\w* (the |your |an? )?(ai|answers?|llms?|rag|agents?|models?)\b|\btests? for\b|\b(ai|it|model|llm)\b.*\b(right|correct|wrong|accurate|accuracy|mistakes?|errors?)\b/i,
@@ -36,6 +37,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "availability",
+    tab: "Hiring me",
     title: "Working together",
     section: "#contact",
     link: { label: "Email me", href: `mailto:${CONTACT.email}` },
@@ -45,6 +47,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "start",
+    tab: "First steps",
     title: "How we start",
     section: "#contact",
     link: { label: "Email me", href: `mailto:${CONTACT.email}` },
@@ -55,6 +58,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "help",
+    tab: "What I do",
     title: "What people come to me for",
     section: "#work",
     when: /come to you|(what|how) (can|could|do) you (do|offer|help)\b.*\b(for|with|me|us|business|company)\b|\b(services?|why (should|would) (i|we))\b|what makes you|your (strengths?|superpower)/i,
@@ -63,6 +67,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "this-site",
+    tab: "This website",
     title: "This website",
     section: "#top",
     when: /\b(this|your) (web ?site|site|portfolio|page)\b/i,
@@ -72,6 +77,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "experience",
+    tab: "Experience",
     title: "My experience",
     section: "#experience",
     when: /\b(how (much|many|long)|years?)\b.*\b(experience|working|coding|work)\b|\b(your|work) (experience|background|career|history|journey)\b|\bfresher\b|\b(junior|senior)\b/i,
@@ -80,6 +86,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "place",
+    tab: "Where I am",
     title: "Where I am",
     section: "#experience",
     when: /\bwhere (are|do|is|r) (you|u|sagar|he|she|they) ?(based|live|living|from|located|stay)?[^a-z]*$|\byour (city|location)\b/i,
@@ -88,6 +95,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "about",
+    tab: "About me",
     title: "About me",
     section: "#experience",
     when: /^(so )?((what('?s| is) )?(your|ur) name|who (is|are|r) (sagar( kadam)?|you|he|she|they|this)|tell me (more )?about (yourself|sagar|you)|introduce yourself|what do you do)\b[^a-z]*$/i,
@@ -97,6 +105,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "now",
+    tab: "My job now",
     title: "Where I work now",
     section: "#experience",
     link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
@@ -107,6 +116,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "products",
+    tab: "All my work",
     title: "Everything I built",
     section: "#work",
     when: /\b(best|favou?rite|proud\w*|biggest|top|all|other|your|what|which) (of )?(your |the )?(projects?|products?|work|apps?|achievements?)\b(?!.*\b(gate|aed|call|cpr|media|interview|react|hotels?)\b)|\b(proud)\b|what (have|did|else) you (built|build|made|make|shipped?)|what (have you|else did you) (built|build|made|shipped)/i,
@@ -116,6 +126,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "gatesmartx",
+    tab: "GateSmartX",
     title: "GateSmartX",
     section: "#work-gatesmartx",
     link: { label: "gatesmartx.com", href: "https://gatesmartx.com" },
@@ -127,6 +138,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "aed-smartx",
+    tab: "AED SmartX",
     title: "AED SmartX",
     section: "#work-aedsmartx",
     link: { label: "aedsmartx.com", href: "https://aedsmartx.com" },
@@ -137,8 +149,10 @@ export const KNOWLEDGE = [
   },
   {
     id: "aed-inspect",
+    tab: "AED Inspect",
     title: "AED Inspect",
     section: "#work-aed-inspect",
+    when: /\b(aeds?|defibrillators?) (checks?|inspections?|photos?|reports?)\b|\b(checks?|checking|inspect\w*) (a |an |my |our |the )?(aeds?|defibrillators?)\b/i,
     link: { label: "inspector.aedsmartx.com", href: "https://inspector.aedsmartx.com" },
     keywords:
       "aed inspect inspector inspection ai vision computer multimodal photo photos picture image camera label labels report pdf ready defibrillator read reads",
@@ -147,6 +161,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "actionreadyx",
+    tab: "ActionReadyX",
     title: "ActionReadyX",
     section: "#work-actionreadyx",
     when: /\b(fires?|evacuat\w*|emergency (team|response))\b/i,
@@ -156,6 +171,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "thinkhealth-site",
+    tab: "thinkhealth.in",
     title: "thinkhealth.in",
     section: "#work-thinkhealth",
     link: { label: "thinkhealth.in", href: "https://www.thinkhealth.in" },
@@ -166,6 +182,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "cprseekho",
+    tab: "CPRSeekho",
     title: "CPRSeekho",
     section: "#work-cprseekho",
     when: /\blearn (cpr|first[- ]aid)\b/i,
@@ -175,6 +192,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "calliq",
+    tab: "Call IQ",
     title: "Call IQ",
     section: "#work-calliq",
     link: { label: "Call IQ", href: "https://witty-grass-0d70a0a10.6.azurestaticapps.net/" },
@@ -184,6 +202,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "mock-interview",
+    tab: "Mock interview",
     title: "AI Mock Interview",
     section: "#work-interview",
     link: { label: "Live demo", href: "https://interviewai-web-h2ht.onrender.com" },
@@ -193,6 +212,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "media-pipeline",
+    tab: "Media pipeline",
     title: "Media Pipeline",
     section: "#work",
     keywords:
@@ -201,6 +221,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "web-projects",
+    tab: "React projects",
     title: "React projects",
     section: "#work",
     keywords: "commerce ecommerce storefront shop cab cabs taxi booking vercel small smaller",
@@ -208,6 +229,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "ai-stack",
+    tab: "My stack",
     title: "What I build with",
     section: "#skills",
     when: /\b(tech(nology|nical)? ?(stack|skills?)|technolog(y|ies)|your (stack|skills?)|skill ?set|(programming|coding) languages?)\b/i,
@@ -217,6 +239,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "agentic",
+    tab: "AI agents",
     title: "AI agents",
     section: "#skills",
     when: /\bagents?\b|\bagentic\b|\b(lang(graph|chain|fuse)|mcp)\b/i,
@@ -227,6 +250,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "llms",
+    tab: "AI models",
     title: "Which models I use",
     section: "#skills",
     when: /\bllms?\b|\b(which|what) (ai )?models?\b|\blocal(ly)?\b/i,
@@ -237,6 +261,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "rag",
+    tab: "RAG",
     title: "RAG",
     section: "#skills",
     when: /\brag\b|\b(vector|embedding)s?\b|\brerank\w*|\b(llama ?index|pinecone|chroma|pg ?vector)\b/i,
@@ -246,6 +271,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "web",
+    tab: "Web and SEO",
     title: "Web and SEO",
     section: "#skills",
     when: /\b(react|next\.?js|node(\.?js)?|mongo(db)?|typescript|javascript|mern|seo|front ?end|back ?end|full ?stack)\b/i,
@@ -256,6 +282,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "tools",
+    tab: "AI tools",
     title: "AI tools I use",
     section: "#skills",
     when: /\b(cursor|copilot|claude code|v0|perplexity)\b|\bai\b.*\b(to|for|when|while) (you )?(code|coding|program\w*|write code)\b|\b(tools?|daily)\b/i,
@@ -264,6 +291,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "education",
+    tab: "Education",
     title: "Education",
     section: "#experience",
     when: /\b(stud(y|ied|ies)|college|university|degree|cgpa|gpa|grades?|marks|educat\w*|graduat\w*|school|diploma)\b/i,
@@ -273,6 +301,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "earlier",
+    tab: "Earlier work",
     title: "Earlier work",
     section: "#experience",
     when: /\b(intern(ship)?s?|open[- ]source)\b/i,
@@ -283,6 +312,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "leadership",
+    tab: "How I lead",
     title: "How I lead and work",
     section: "#experience",
     when: /\b(team|alone|solo|lead|leads|leader\w*|manage[rds]?|ownership)\b/i,
@@ -293,6 +323,7 @@ export const KNOWLEDGE = [
   },
   {
     id: "contact",
+    tab: "Contact",
     title: "Contact",
     section: "#contact",
     link: { label: "Email me", href: `mailto:${CONTACT.email}` },
@@ -304,7 +335,7 @@ export const KNOWLEDGE = [
 ];
 
 const STOPWORDS = new Set(
-  "a an the is are was were be been being his he him her sagar kadam what which who whom whose how where when why does do did can could would should will to of in on for with and or at by from about any has have had it its this that these those me you your i my we our tell know show give list some there here also just than then them they as into more most much many very please does doing done worked use uses used using best get got see want like need looking look let make made built build people someone thing stuff know good long much really explain describe ever again please about simple words simply actually also".split(
+  "whats hows whos wheres a an the is are was were be been being his he him her sagar kadam what which who whom whose how where when why does do did can could would should will to of in on for with and or at by from about any has have had it its this that these those me you your i my we our tell know show give list some there here also just than then them they as into more most much many very please does doing done worked use uses used using best get got see want like need looking look let make made built build people someone thing stuff know good long much really explain describe ever again please about simple words simply actually also".split(
     " ",
   ),
 );
@@ -402,7 +433,7 @@ const note = (id) => KNOWLEDGE.find((chunk) => chunk.id === id);
 export function localAnswer(question, before) {
   const asked = question.trim().replace(/[\u2018\u2019]/g, "'");
   if (GREETING.test(asked) && asked.split(/\s+/).length <= 4) {
-    return { text: "Hi! I'm Sagar's assistant, and I answer from notes Sagar wrote. Ask about the products, how the AI in them works, or how to get in touch.", sources: [note("products")] };
+    return { hello: true, text: "Hi! I'm Sagar's assistant, and I answer from notes Sagar wrote. Ask about the products, how the AI in them works, or how to get in touch.", sources: [] };
   }
 
   const say = (chunk) => ({ text: chunk.how && MAKING.test(asked) ? chunk.how : chunk.text, sources: [chunk] });
@@ -415,9 +446,75 @@ export function localAnswer(question, before) {
   const [top] = retrieve(asked, 1);
   if (top && top.score >= 1 && coverage(asked, top.chunk) >= 0.36) return say(top.chunk);
   return {
+    miss: true,
     text: `That isn't in my notes, and I'd rather say so than guess. Ask me about the products, how the AI in them works, or write to me at ${CONTACT.email}.`,
     sources: [note("contact")],
   };
+}
+
+/** The notes as a visitor can look through them. The other two are only manners. */
+export const NOTES = KNOWLEDGE.filter(({ tab }) => tab);
+
+const vocabulary = [...documentFrequency.keys()];
+
+// How many letters apart two words are, counted up to `most`.
+function apart(a, b, most) {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let row = Array.from({ length: b.length + 1 }, (_, n) => n);
+  for (let i = 1; i <= a.length; i += 1) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j += 1) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+
+// The word someone is still typing ("gatesm"), or mistyped ("defibrilator").
+function meantBy(word) {
+  if (word.length < 3 || documentFrequency.has(word)) return [];
+  const coming = vocabulary.filter((term) => term.startsWith(word));
+  if (coming.length || word.length < 6) return coming.slice(0, 5);
+  const most = word.length > 8 ? 2 : 1;
+  return vocabulary.filter((term) => term[0] === word[0] && apart(word, term, most) <= most).slice(0, 2);
+}
+
+/**
+ * What the search finds for a question, also while it is still being typed: the answer, the note it
+ * comes from followed by the next best ones, and the words that led there.
+ */
+export function search(question, before) {
+  // Words my notes don't know are read as the nearest one they do.
+  const meant = [];
+  const asked = question
+    .trim()
+    .split(/\s+/)
+    .map((word) => {
+      const tokens = tokenize(word);
+      const near = tokens.length === 1 ? meantBy(tokens[0]) : [];
+      meant.push(...near);
+      return near[0] ?? word;
+    })
+    .join(" ");
+  const query = [asked, ...meant].join(" ");
+  const answer = localAnswer(asked, before);
+  const found = retrieve(query, KNOWLEDGE.length).map(({ chunk }) => chunk);
+  const notes = [...new Set([...(answer.miss ? [] : answer.sources), ...found])].filter(({ tab }) => tab);
+  return { answer, notes: notes.slice(0, 4), count: notes.length, terms: termsOf(query) };
+}
+
+const sentences = (text) => text.replace(/([.!?])\s+(?=[A-Z])/g, "$1\n").split("\n");
+const alike = (token, term) => token === term || (term.length > 4 && token.length > 4 && token.slice(0, 5) === term.slice(0, 5));
+
+/** Cuts a note in three: what comes before the sentence that has most of the question in it, that sentence, and the rest. */
+export function passage(text, terms) {
+  const all = sentences(text);
+  const worth = all.map((sentence) => {
+    const tokens = tokenize(sentence);
+    return terms.reduce((sum, term) => sum + (tokens.some((token) => alike(token, term)) ? weight(term) : 0), 0);
+  });
+  const best = worth.indexOf(Math.max(...worth));
+  if (!worth[best]) return [text, "", ""];
+  return [all.slice(0, best).join(" "), all[best], all.slice(best + 1).join(" ")];
 }
 
 export function knowledgeAsText() {

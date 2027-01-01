@@ -1,6 +1,7 @@
 // Runs after `vite build`. Renders the app to HTML so visitors, search engines and
 // link previews get the full page before any JavaScript arrives, then writes the
 // sitemap and llms.txt from the same source.
+import { createHash } from "node:crypto";
 import { readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
@@ -28,11 +29,14 @@ if (css.includes("</style")) throw new Error("prerender: the stylesheet can't be
 const first = `<link rel="preload" as="image" type="image/avif" href="/img/sagar-studio.avif" fetchpriority="high" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin />
     <style>${css}</style>`;
-const html = template
+const page = template
   .replace(sheet[0], () => first)
   .replace('<script type="module"', '<script type="module" fetchpriority="low"')
   .replaceAll('<link rel="modulepreload"', '<link rel="modulepreload" fetchpriority="low"')
   .replace(placeholder, () => `<div id="root">${markup}</div>`);
+// The page carries its own version, so an old copy of it can tell that it is old (see src/lib/fresh.js).
+const build = createHash("sha256").update(page).digest("hex").slice(0, 12);
+const html = page.replace("<html ", `<html data-build="${build}" `);
 
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -43,6 +47,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 
 await Promise.all([
   writeFile(resolve(dist, "index.html"), html),
+  writeFile(resolve(dist, "version.txt"), `${build}\n`),
   writeFile(resolve(dist, "sitemap.xml"), sitemap),
   writeFile(resolve(dist, "llms.txt"), llmsTxt()),
 ]);

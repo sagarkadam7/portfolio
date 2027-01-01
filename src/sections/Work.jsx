@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import SwapIcon from "../components/SwapIcon.jsx";
 import { projects, smallerBuilds } from "../data/content.js";
-import { openAskAgent } from "../lib/askEvents.js";
+import { openAsk } from "../lib/askEvents.js";
 import { useDive } from "./useDive.js";
 import { useRise } from "./useRise.js";
 import "./work.css";
@@ -111,7 +111,7 @@ function Small({ title, text, image, steps, live, ask }) {
   return (
     <li>
       {ask ? (
-        <button type="button" onClick={() => openAskAgent(ask)}>
+        <button type="button" onClick={() => openAsk(ask)}>
           {inside}
         </button>
       ) : (

@@ -9,6 +9,8 @@ const vendor = {
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
+  // Vercel knows while building if the assistant has a key. Without one, nobody waits for it.
+  define: { __CLAUDE__: JSON.stringify(Boolean(process.env.ANTHROPIC_API_KEY)) },
   server: {
     port: 5173,
   },

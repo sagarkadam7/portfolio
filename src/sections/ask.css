@@ -1,36 +1,78 @@
-/* Ask: questions on one side, the answer in large type on the other. */
-.qa { display: grid; min-height: 100svh; grid-template: auto 1fr auto / minmax(0, 5fr) minmax(0, 8fr); gap: clamp(36px, 6svh, 80px) 5vw; background: #e4e2dd; padding: clamp(88px, 13svh, 170px) 40px clamp(36px, 6svh, 72px); color: #1d1d1f; }
-.qa-title { grid-column: 1 / -1; }
-.qa-list { display: flex; flex-direction: column; align-items: flex-start; }
-.qa-list button { width: 100%; min-height: 56px; border-bottom: 1px solid rgba(29, 29, 31, 0.18); padding: 14px 0; color: #5b5a57; font-size: clamp(18px, 1.45vw, 30px); line-height: 1.3; letter-spacing: -0.015em; text-align: left; transition: color 0.25s; }
+/* Ask: the question on one side, my notes as a file of sheets on the other. */
+.qa { --p: clamp(7px, 1.32svh, 15px); --tab: calc(var(--p) * 2.9); display: grid; min-height: 100svh; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 5vw; background: #dcd9d2; padding: clamp(76px, 12svh, 150px) 40px clamp(28px, 5svh, 60px); color: #1d1d1f; }
+.qa-say { display: flex; min-width: 0; flex-direction: column; }
+.qa-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* The headline is where you type. */
+.qa .qa-title { --big: clamp(60px, min(7.5vw, 16.2svh), 200px); margin: 0; font-size: var(--big); text-wrap: initial; }
+.qa-me { display: block; cursor: text; }
+.qa-own { position: relative; border-bottom: 2px solid #1d1d1f; }
+.qa-any, .qa-caret { position: absolute; top: 0; left: 0; pointer-events: none; }
+.qa-any { left: 0.07em; color: #6f6c65; transition: opacity 0.2s, transform 0.5s var(--ease-out); }
+/* Steps aside for the caret, and leaves when you start. */
+.qa-own:focus-within .qa-any { transform: translate3d(0.03em, 0, 0); }
+.qa-title:not([data-size="empty"]) .qa-any { opacity: 0; transform: translate3d(0.5em, 0, 0); }
+.qa-caret { top: 0.1em; left: 0.01em; width: max(3px, 0.035em); height: 0.84em; background: #1d1d1f; }
+.qa-title:not([data-size="empty"]) .qa-caret, .qa-own:focus-within .qa-caret { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .qa-caret { animation: qa-blink 1.1s steps(1) infinite; } }
+@keyframes qa-blink { 50% { opacity: 0; } }
+/* Always as tall as two lines of a question, so nothing below it moves. */
+.qa-own textarea { display: block; width: 100%; height: calc(var(--big) * 1.14); resize: none; overflow: hidden; border: 0; border-radius: 0; outline: none; background: none; padding: 0; color: inherit; font: inherit; font-size: var(--big); line-height: 0.96; letter-spacing: inherit; caret-color: #1d1d1f; }
+[data-size="typed"] textarea { padding-right: calc(var(--big) * 0.62); font-size: calc(var(--big) * 0.43); line-height: 1.16; letter-spacing: -0.045em; }
+[data-size="small"] textarea { padding-right: calc(var(--big) * 0.62); font-size: max(16px, calc(var(--big) * 0.29)); line-height: 1.2; letter-spacing: -0.035em; }
+.qa-own textarea::selection { background: #1d1d1f; color: #ffffff; }
+/* The button comes with the first letter. */
+.qa-own button { position: absolute; right: 0; bottom: calc(var(--big) * 0.17); display: grid; width: max(46px, calc(var(--big) * 0.46)); height: max(46px, calc(var(--big) * 0.46)); place-items: center; border-radius: 50%; background: #1d1d1f; color: #ffffff; transition: transform 0.35s var(--ease-out), opacity 0.2s, visibility 0.2s; }
+.qa-own button svg { width: 48%; height: 48%; }
+[data-size="empty"] .qa-own button { opacity: 0; transform: scale(0.5); visibility: hidden; }
+@media (hover: hover) { .qa-own button:hover { transform: translate3d(5px, 0, 0); } }
+.qa-found { margin: 14px 0 0; color: #55534e; font-size: clamp(15px, 1vw, 22px); font-variant-numeric: tabular-nums; }
+.qa-list { margin: auto 0 0; padding: 20px 0 0; }
+.qa-list button { width: 100%; min-height: clamp(44px, 6svh, 68px); border-top: 1px solid rgba(29, 29, 31, 0.2); color: #55534e; font-size: clamp(16px, 1.2vw, 27px); line-height: 1.25; letter-spacing: -0.015em; text-align: left; transition: color 0.25s; }
 .qa-list button:hover, .qa-list [aria-pressed="true"] { color: #1d1d1f; }
-.qa-list [aria-pressed="true"] { border-color: #1d1d1f; }
-.qa-answers { display: grid; }
-.qa-answers p { grid-area: 1 / 1; margin: 0; font-size: clamp(28px, min(4.1vw, 7.4svh), 96px); line-height: 1.1; letter-spacing: -0.045em; text-wrap: pretty; visibility: hidden; }
-.qa-answers [data-on="true"] { visibility: visible; }
-.qa-own { position: relative; grid-column: 1 / -1; }
-.qa-own label { display: block; color: #5b5a57; font-size: clamp(16px, 1.1vw, 22px); }
-.qa-own input { width: 100%; height: clamp(60px, 5vw, 104px); border: 0; border-bottom: 1.5px solid #1d1d1f; border-radius: 0; background: none; padding: 0 64px 0 0; color: inherit; font: inherit; font-size: clamp(22px, 2.3vw, 52px); letter-spacing: -0.03em; }
-.qa-own input::placeholder { color: #6d6b67; opacity: 1; }
-.qa-own input:focus { outline: none; border-bottom-width: 3px; }
-.qa-own button { position: absolute; right: 0; bottom: 6px; display: grid; width: 48px; height: 48px; place-items: center; }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .qa-answers [data-on="true"] span { animation: qa-word 0.5s ease calc(var(--n) * 22ms) backwards; }
-}
-@keyframes qa-word { from { opacity: 0; } }
+.qa-list [aria-pressed="true"] { font-weight: 600; }
+
+/* The file. Further back is a little narrower and darker. */
+.qa-file { display: flex; min-width: 0; flex-direction: column; }
+.qa-tabs { position: relative; height: calc(var(--p) * 30 + var(--tab)); flex: none; user-select: none; }
+.qa-tab { --paper: color-mix(in srgb, #f6f4ef var(--shade), #cbc7be); position: absolute; top: calc(var(--k) * var(--p)); right: calc((29 - var(--k)) * 0.11%); left: calc((29 - var(--k)) * 0.11%); height: calc(var(--tab) + var(--p) * 3); pointer-events: none; transition: transform 0.5s var(--ease-out); }
+.qa-tab::before { position: absolute; inset: var(--tab) 0 0; border-top: 1px solid rgba(29, 29, 31, 0.13); border-radius: 10px 10px 0 0; background: var(--paper); content: ""; }
+.qa-tab span { position: absolute; top: 0; left: calc(var(--c4) * 24.6% + 0.8%); display: block; overflow: hidden; width: 24.6%; height: calc(var(--tab) + 1px); border: 1px solid rgba(29, 29, 31, 0.13); border-bottom: 0; border-radius: 9px 9px 0 0; background: var(--paper); padding: 0 0.8em; color: #45433f; font-size: clamp(12px, calc(var(--p) * 1.25), 19px); font-weight: 500; line-height: calc(var(--tab) * 0.94); letter-spacing: -0.015em; text-overflow: ellipsis; white-space: nowrap; pointer-events: auto; cursor: pointer; }
+.qa-tab[data-rank] { transform: translate3d(0, calc(var(--p) * -1), 0); }
+.qa-tab[data-rank="0"] { transform: translate3d(0, calc(var(--p) * -2.6), 0); }
+.qa-tab[data-rank] span { border-color: #1d1d1f; background: #1d1d1f; color: #ffffff; }
+.qa-tab[data-rank]:not([data-rank="0"]) span { border-color: #6b6862; background: #6b6862; }
+@media (hover: hover) { .qa-tab:not([data-rank]):has(span:hover) { transform: translate3d(0, calc(var(--p) * -0.8), 0); } }
+
+/* The sheet in front. */
+.qa-sheet { position: relative; display: flex; flex: 1; flex-direction: column; border-radius: 16px; background: #ffffff; box-shadow: 0 -1px 0 rgba(29, 29, 31, 0.1), 0 -14px 34px -20px rgba(29, 29, 31, 0.4); padding: clamp(20px, 3.2svh, 44px) clamp(22px, 2.3vw, 52px) clamp(14px, 2svh, 28px); margin-top: calc(var(--tab) * -1); scroll-margin: 24px 0; }
+.qa-sheet h3 { margin: 0; color: #55534e; font-size: clamp(16px, 1.15vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
+.qa-sheet > p { margin: clamp(8px, 1.4svh, 18px) 0 auto; font-size: clamp(19px, min(1.92vw, 3.3svh), 46px); line-height: 1.34; letter-spacing: -0.025em; text-wrap: pretty; overflow-wrap: anywhere; }
+.qa-sheet > p a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.16em; }
+.qa-sheet mark { margin: 0 -0.12em; border-radius: 0.16em; background: linear-gradient(#f6e196, #f6e196) 0 0 / 100% 100% no-repeat; padding: 0.06em 0.12em; color: inherit; }
+.qa-sheet footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; margin-top: 12px; font-size: clamp(15px, 1vw, 22px); }
+.qa-sheet footer a { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-weight: 600; }
+.qa-sheet footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.qa-sheet footer p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0; color: #55534e; }
+.qa-sheet footer button { min-height: 44px; color: #1d1d1f; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+/* One stroke of the marker, along the sentence and around its corners. */
+@media (prefers-reduced-motion: no-preference) { .qa-sheet mark { animation: qa-mark calc(var(--long) * 7ms + 0.2s) cubic-bezier(0.4, 0, 0.3, 1) 0.6s backwards; } }
+@keyframes qa-mark { from { background-size: 0% 100%; } }
+
 @media (max-width: 899px) {
-  .qa { grid-template: auto 1fr auto auto / minmax(0, 1fr); gap: 36px; padding-bottom: 130px; }
-  .qa-answers p { font-size: clamp(28px, 6.6vw, 58px); }
-  .qa-list button { min-height: 64px; font-size: 22px; }
-  .qa-answers { order: 1; }
-  .qa-list { order: 2; }
-  .qa-own { order: 3; }
+  .qa { --p: clamp(7px, 0.9svh, 10px); grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px; padding-bottom: 112px; grid-template-rows: auto 1fr; }
+  .qa .qa-title { --big: clamp(52px, min(16.4vw, 24svh), 120px); }
+  /* The ready questions are one row you can push aside. */
+  .qa-list { display: flex; overflow-x: auto; gap: 8px; margin: 10px -40px 0; padding: 0 40px; scrollbar-width: none; }
+  .qa-list li { flex: none; }
+  .qa-list button { min-height: 44px; border: 1px solid rgba(29, 29, 31, 0.28); border-radius: 12px; padding: 0 14px; font-size: 16px; white-space: nowrap; }
+  .qa-list [aria-pressed="true"] { border-color: #1d1d1f; font-weight: 500; }
+  .qa-sheet > p { font-size: clamp(17px, 2.9vw, 27px); }
 }
 @media (max-width: 767px) {
-  .qa { gap: 24px; padding: clamp(44px, 9svh, 84px) 16px 112px; }
-  .qa-title { font-size: min(12.2vw, 7.4svh); }
-  .qa-answers p { font-size: min(7.7vw, 4.1svh); }
-  .qa-list button { min-height: 46px; padding: 8px 0; font-size: 17px; }
-  .qa-own label { font-size: 15px; }
-  .qa-own input { height: 54px; font-size: 20px; }
+  .qa { --p: clamp(5.4px, 0.65svh, 7px); --tab: calc(var(--p) * 3.6); gap: 16px; padding: clamp(36px, 6.6svh, 64px) 16px 92px; }
+  .qa-found { margin-top: 8px; font-size: 14.5px; }
+  .qa-list { margin: 8px -16px 0; padding: 0 16px; }
+  .qa-tab span { left: calc(var(--c3) * 32.8% + 0.8%); width: 32.8%; border-radius: 7px 7px 0 0; padding: 0 0.6em; font-size: 12px; line-height: calc(var(--p) * 3); letter-spacing: -0.02em; }
+  .qa-sheet { padding: 18px 18px 8px; scroll-margin-bottom: 8px; }
+  .qa-sheet > p { line-height: 1.36; letter-spacing: -0.018em; }
 }

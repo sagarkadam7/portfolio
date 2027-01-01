@@ -1,5 +1,9 @@
-export const ASK_OPEN_EVENT = "ask-agent:open";
+import { navigateToSection } from "./scroll.js";
 
-export function openAskAgent(question) {
-  window.dispatchEvent(new CustomEvent(ASK_OPEN_EVENT, { detail: { question } }));
+export const ASK_EVENT = "ask";
+
+// Takes the visitor to the Ask section, with a question already on its way if there is one.
+export function openAsk(question) {
+  navigateToSection("#ask");
+  window.dispatchEvent(new CustomEvent(ASK_EVENT, { detail: { question } }));
 }

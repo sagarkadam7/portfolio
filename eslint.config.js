@@ -6,12 +6,16 @@ import reactRefresh from "eslint-plugin-react-refresh";
 export default [
   { ignores: ["dist", "dist-server"] },
   js.configs.recommended,
+  { files: ["vite.config.js"], languageOptions: { globals: { process: "readonly" } } },
   { files: ["public/sw.js"], languageOptions: { globals: { self: "readonly", caches: "readonly" } } },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {
       ecmaVersion: 2022,
       globals: {
+        __CLAUDE__: "readonly",
+        AbortSignal: "readonly",
+        TextDecoderStream: "readonly",
         document: "readonly",
         window: "readonly",
         navigator: "readonly",

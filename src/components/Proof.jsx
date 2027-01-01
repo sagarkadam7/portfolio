@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import SwapIcon from "./SwapIcon.jsx";
-import { openAskAgent } from "../lib/askEvents.js";
+import { openAsk } from "../lib/askEvents.js";
 
 // Every claim on the page ends in somewhere to check it: a live site, a section or the assistant.
 export default function Proof({ label, href, ask }) {
@@ -11,7 +11,7 @@ export default function Proof({ label, href, ask }) {
   );
   if (ask) {
     return (
-      <button type="button" className="proof" onClick={() => openAskAgent(ask)}>
+      <button type="button" className="proof" onClick={() => openAsk(ask)}>
         {body}
       </button>
     );

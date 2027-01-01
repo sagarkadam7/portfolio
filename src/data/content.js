@@ -175,12 +175,7 @@ export const projects = [
 ];
 
 // The questions people ask first. Answered here in my own words; the rest goes to the assistant.
-export const answers = [
-  { q: "What are you building now?", a: "Safety software at Think Health. It checks visitors in at hotel gates, keeps defibrillators ready, runs evacuations and teaches CPR." },
-  { q: "What do people come to you for?", a: "To take an idea all the way to something people use. I build the AI, the app around it, and I stay after it goes live." },
-  { q: "How do you stop AI making things up?", a: "I make it look things up first and show where the answer came from. If it doesn’t know, it says so. If it matters, a person decides." },
-  { q: "How do we start?", a: "Write to me and tell me what has to work. It can be one line. I’m in Pune, and my email is just below." },
-];
+export const questions = ["What are you building now?", "How do you stop AI making things up?", "How did you build GateSmartX?", "How do we start?"];
 
 export const smallerBuilds = [
   {

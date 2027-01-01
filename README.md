@@ -1,40 +1,37 @@
+<p align="center">
+  <a href="https://sagarkadam.in"><img src="docs/cover.webp" width="100%" alt="Sagar Kadam, AI full stack engineer in Pune. sagarkadam.in"></a>
+</p>
+
 # sagarkadam.in
 
-Portfolio of Sagar Kadam, AI full stack engineer. Live at [sagarkadam.in](https://sagarkadam.in).
+My own website. It shows the products I built, lets you open them, and answers questions about me from notes I wrote.
+
+**[Open it](https://sagarkadam.in)**
 
 ## Worth a look
 
-- **A landing cut like a title sequence** ([`src/hero`](src/hero)): one portrait stands still while the scene behind it changes: the word, the colour and real screens of the product. Every move is a transform, so it holds up on old graphics cards. Swipe, tap or use the tabs to change scene.
-- **Ask me anything** ([`src/sections/Ask.jsx`](src/sections/Ask.jsx)): four common questions answered on the page, and an open one that goes to the assistant.
-- **Work is a deck of cards** ([`src/sections/Work.jsx`](src/sections/Work.jsx)): each product slides in from the side and lands on the ones before it, which stay visible as a coloured edge you can click to go back. The scroll deals the cards, and so do a swipe, a sideways wheel and the Tab key. Covered cards are drawn only as their edge, which keeps the deck at 60 frames a second on old graphics cards.
-- **Opens on the first answer** ([`scripts/prerender.mjs`](scripts/prerender.mjs), [`public/sw.js`](public/sw.js)): the styles travel inside the page, so nothing else has to arrive before it is drawn. A copy stays on the device for the next visit, and a lost file never takes the page down.
-- **The stack, in 3D** ([`src/sections/skills`](src/sections/skills)): plain CSS 3D. One function turns the scroll position into the whole model, and the RAG layer walks a real question through split, embed, search, rerank, answer and test.
-- **Ask my AI** ([`api/ask.js`](api/ask.js), [`src/data/knowledge.js`](src/data/knowledge.js)): a question is matched against written notes, and the model answers only from the notes that match. It declines questions the notes don't cover. If the model is unavailable, the same search answers in the browser.
-- **Static HTML first** ([`scripts/prerender.mjs`](scripts/prerender.mjs)): the build renders the whole page to HTML, so it reads before any JavaScript arrives. It also writes `sitemap.xml` and `llms.txt`.
-- **Motion the browser runs** ([`src/lib/useScrub.js`](src/lib/useScrub.js)): scroll scenes are CSS scroll-driven animations on transform and opacity only, so they stay smooth on old graphics cards. A small script covers browsers without them. All of it is skipped when the visitor prefers reduced motion.
+- **The landing** ([`src/hero`](src/hero)): my portrait stands still while the word, the colour and the product screens change behind it.
+- **The products** ([`src/sections/Work.jsx`](src/sections/Work.jsx)): each screen grows as you scroll and turns into the next one. On a phone the smaller projects move sideways while you scroll down.
+- **Ask me anything** ([`src/sections/Ask.jsx`](src/sections/Ask.jsx), [`src/data/knowledge.js`](src/data/knowledge.js)): a real search over my notes, running in the browser. It forgives typos, marks the sentence it used, and says so when the answer isn't there.
+- **How I build with AI** ([`src/sections/skills`](src/sections/skills)): the layers of an AI product in plain CSS 3D. One of them walks a question through split, embed, search, rerank, answer and test.
 
-## Run it
+## Why it opens fast
 
-```sh
+- **The page arrives finished** ([`scripts/prerender.mjs`](scripts/prerender.mjs)). The build writes it as HTML with the styles inside, so you can read it before any script arrives. The same step writes the [About page](https://sagarkadam.in/about), the sitemap and `llms.txt`.
+- **Only transforms and opacity move**, so it stays smooth on an old graphics card. If you prefer less motion, it holds still.
+- **You always get the newest version** ([`src/lib/fresh.js`](src/lib/fresh.js)). An old tab notices that it is old and refreshes itself once.
+
+## Run it on your computer
+
+```bash
 npm install
 npm run dev      # http://localhost:5173
 npm run lint
 npm run build    # writes dist/
 ```
 
-The assistant's model needs `ANTHROPIC_API_KEY` in the Vercel project settings. Without it, answers come from the browser search.
+All the words live in [`src/data`](src/data). React 19, Vite and Tailwind CSS.
 
-## Where things are
+---
 
-| Folder | What it holds |
-| --- | --- |
-| `src/data` | All site text: projects, roles, skills, assistant notes |
-| `src/sections` | One file per page section |
-| `src/components` | Shared pieces: header, menus, chat |
-| `src/hero` | The landing |
-| `src/pulse` | The drawn name in the header and footer |
-| `src/motion` | Entrance animation |
-| `src/lib` | Scrolling, dialog and device helpers |
-| `api` | The assistant endpoint, a Vercel Edge function |
-
-Built with React 19, Vite, Tailwind CSS and Lenis.
+Made by **[Sagar Kadam](https://sagarkadam.in)**, AI full stack engineer in Pune, India.
